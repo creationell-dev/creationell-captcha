@@ -3,7 +3,7 @@
 **Plugin Name:** CreaCaptcha  
 **Plugin URI:** https://github.com/creationell-dev/creationell-captcha  
 **Description:** Datenschutzfreundlicher Proof-of-Work-Captcha, Firewall, Rate-Limiter, Under-Attack-Modus, E-Mail-Obfuskation und Bild-Code-Challenge — vollständig selbst-gehostet ohne externe Dienste.  
-**Version:** 1.2.2  
+**Version:** 1.2.3  
 **Author:** creationell® – die Werbeagentur <marketing@creationell.de>  
 **Author URI:** https://www.creationell.de/  
 **Contributors:** creationell-dev, JPKCom  
@@ -11,7 +11,7 @@
 **Requires at least:** 6.9  
 **Tested up to:** 7.1  
 **Requires PHP:** 8.3  
-**Stable tag:** 1.2.2  
+**Stable tag:** 1.2.3  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Text Domain:** creationell-captcha  
@@ -623,7 +623,7 @@ Die wichtigsten Konstanten, Hooks und Filter im Überblick:
 
 | Konstante | Default | Zweck |
 |-----------|---------|-------|
-| `CREATIONELL_CAPTCHA_VERSION` | `'1.2.2'` | Plugin-Version |
+| `CREATIONELL_CAPTCHA_VERSION` | `'1.2.3'` | Plugin-Version |
 | `CREATIONELL_CAPTCHA_FILE` | `__FILE__` | Plugin-Hauptdatei |
 | `CREATIONELL_CAPTCHA_PLUGIN_PATH` | `plugin_dir_path(...)` | Plugin-Ordner |
 | `CREATIONELL_CAPTCHA_PLUGIN_URL` | `plugin_dir_url(...)` | Plugin-URL |
@@ -780,6 +780,26 @@ Drei Wege: (1) Der eingebaute Self-Hosted-Updater zeigt neue Versionen automatis
 ---
 
 ## Changelog
+
+### 1.2.3
+
+Wartungsrelease: Das mitgelieferte Captcha-Widget steht wieder auf dem aktuellen
+Stand. Keine neuen Einstellungen, keine Datenbank-Migration; laufende
+Sicherheitsabfragen bleiben über das Update hinweg gültig.
+
+- Das mitgelieferte Captcha-Widget wurde von 3.3.0 auf 3.5.0 gehoben.
+- Barrierefreiheit: Der Link „Geschützt durch ALTCHA" im Widget ist jetzt per
+  Tab-Taste erreichbar, und Screenreader kündigen an, dass er in einem neuen
+  Tab öffnet. Das gilt für alle mitgelieferten Sprachen. Wer den Footer-Text
+  über „Übersetzungen überschreiben" selbst festgelegt oder das
+  ALTCHA-Branding ausgeblendet hat, sieht keine Änderung.
+- Das Widget erkennt das zugehörige Formular etwas robuster (Felder, die über
+  das HTML-Attribut `form` mit einem Formular verbunden sind, werden jetzt
+  berücksichtigt). Für die vom Plugin geschützten Formulare ändert sich am
+  Ablauf nichts.
+- Die Proof-of-Work-Bibliothek bleibt unverändert auf 2.3.0.
+- Build und Release-Pipeline: aktualisierte Werkzeuge und GitHub-Actions,
+  ohne Auswirkung auf das ausgelieferte Plugin.
 
 ### 1.2.2
 

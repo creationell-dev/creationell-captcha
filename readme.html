@@ -6,7 +6,7 @@ https://github.com/creationell-dev/creationell-captcha<br />
 Proof-of-Work-Captcha, Firewall, Rate-Limiter, Under-Attack-Modus,
 E-Mail-Obfuskation und Bild-Code-Challenge — vollständig selbst-gehostet
 ohne externe Dienste.<br />
-<strong>Version:</strong> 1.2.2<br />
+<strong>Version:</strong> 1.2.3<br />
 <strong>Author:</strong> creationell® – die Werbeagentur <a
 href="mailto:marketing@creationell.de"
 class="email">marketing@creationell.de</a><br />
@@ -17,7 +17,7 @@ work<br />
 <strong>Requires at least:</strong> 6.9<br />
 <strong>Tested up to:</strong> 7.1<br />
 <strong>Requires PHP:</strong> 8.3<br />
-<strong>Stable tag:</strong> 1.2.2<br />
+<strong>Stable tag:</strong> 1.2.3<br />
 <strong>License:</strong> GPL-2.0-or-later<br />
 <strong>License URI:</strong>
 https://www.gnu.org/licenses/gpl-2.0.html<br />
@@ -177,21 +177,21 @@ offiziell signierte ZIP samt SHA-256-Checksum.</p>
 <col style="width: 31%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Ressource</th>
 <th>URL</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Plugin-Dokumentation (Web)</td>
 <td>https://creationell-dev.github.io/creationell-captcha/</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Update-Manifest (JSON)</td>
 <td>https://creationell-dev.github.io/creationell-captcha/plugin_creationell-captcha.json</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>API-Referenz (PHPDoc)</td>
 <td>https://creationell-dev.github.io/creationell-captcha/docs/api/</td>
 </tr>
@@ -214,28 +214,28 @@ Bild-Code-Challenge.</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Captcha aktivieren</td>
 <td>Master-Toggle. Aus = keinerlei PoW-Verifikation; alle anderen Module
 bleiben unbeeinflusst</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Algorithmus</td>
 <td><code>pbkdf2</code> (Standard, kein PHP-Extension-Bedarf) oder
 <code>argon2id</code> (benötigt <code>ext-sodium</code>)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Schwierigkeit</td>
 <td>Anzahl PoW-Iterationen; Standard 50.000 (≈ 1 s auf
 Mittelklasse-Hardware)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Challenge-Gültigkeit</td>
 <td>Sekunden, in denen eine ausgestellte Challenge eingelöst werden kann
 (Replay-Schutz)</td>
@@ -254,59 +254,59 @@ Passwort-Reset.</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Anzeigemodus</td>
 <td><code>standard</code> / <code>floating</code> (schwebend über
 Submit-Button) / <code>overlay</code> / <code>bar</code> /
 <code>invisible</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Interaktionstyp</td>
 <td><code>checkbox</code> / <code>switch</code> /
 <code>native</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Auto-Trigger</td>
 <td><code>none</code> / <code>onload</code> / <code>onsubmit</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Theme</td>
 <td>Eines der acht ALTCHA-v3-Themes</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>ALTCHA-Branding ausblenden</td>
 <td>Versteckt Footer und Logo</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Akzentfarbe</td>
 <td>Color-Picker; wird als CSS-Variable
 <code>--creationell-captcha-primary</code> ausgespielt</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Eigenes CSS</td>
 <td>Wird inline nach dem Theme-CSS ausgegeben — beliebige
 Überschreibungen möglich</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Übersetzungstexte überschreiben</td>
 <td>JSON-Map zum Überschreiben einzelner Widget-Strings</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Floating-Anchor</td>
 <td>CSS-Selektor für den Anker des schwebenden Modus (leer = erster
 Submit-Button)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Floating-Position</td>
 <td><code>auto</code> / <code>top</code> / <code>bottom</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Floating-Offset</td>
 <td>Abstand in Pixel (0–200)</td>
 </tr>
@@ -331,49 +331,49 @@ Schlüssel.</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Code-Challenge aktivieren</td>
 <td>Master-Toggle. Benötigt PHP-GD</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Trigger: Immer</td>
 <td>Spielt die Code-Challenge bei jedem Captcha-Request aus (Test /
 pauschal erhöhte Sicherheit)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Trigger: Under-Attack-Modus</td>
 <td>Greift nur bei aktivem Under-Attack-Modus (außer auf dem
 Interstitial selbst — dort ist sie unterdrückt)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Trigger: Rate-Limit-Schwelle</td>
 <td>Greift, sobald die IP die Rate-Limit-Auslastung von 50–95 %
 überschreitet</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Trigger: Watch-Liste</td>
 <td>IPs/CIDRs, die immer eine Code-Challenge bekommen</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Code-Länge</td>
 <td>4–8 Zeichen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Zeichensatz</td>
 <td>Nur Ziffern / alphanumerisch / alphanumerisch ohne Verwechsler (0-O,
 1-I-l)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Token-Gültigkeit</td>
 <td>60–900 Sekunden</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Anzeige-Modus</td>
 <td><code>standard</code> / <code>overlay</code> /
 <code>bottomsheet</code> (im Modal des Widgets)</td>
@@ -390,18 +390,18 @@ stillschweigend und zeigt eine Warn-Notice.</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Geschützte Pfade</td>
 <td>URL-Pfade mit <code>*</code>-Wildcard. <code>!</code>-Präfix kehrt
 das Muster um (Ausschluss). Eine Zeile pro Muster</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Geschützte Aktionen</td>
 <td>WordPress-Action-Namen für
 <code>admin-post.php</code>/<code>admin-ajax.php</code>
@@ -409,12 +409,12 @@ das Muster um (Ausschluss). Eine Zeile pro Muster</td>
 <code>*</code> und <code>!</code> werden unterstützt. Überschreibt den
 <code>is_admin</code>-Bypass</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Inject-Pfade</td>
 <td>Pfade, auf denen die Sicherheitsabfrage automatisch vor jedem
 <code>&lt;/form&gt;</code> eingefügt wird (idempotent)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Bei eingeloggten Usern überspringen</td>
 <td>Bypass für angemeldete User mit
 <code>edit_posts</code>-Capability</td>
@@ -434,47 +434,47 @@ Form-Plugin-Integrationen.</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Contact Form 7 schützen</td>
 <td>Aktiv, wenn CF7 installiert ist. Auto-Inject vor Submit, Verify über
 <code>wpcf7_spam</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Forminator schützen</td>
 <td>Aktiv, wenn Forminator installiert ist. Auto-Inject + Verify über
 <code>forminator_custom_form_submit_errors</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>WPForms schützen</td>
 <td>Aktiv, wenn WPForms installiert ist. Auto-Inject vor Submit, Verify
 über <code>wpforms_process</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>WooCommerce schützen</td>
 <td>Master-Toggle. Aktiv, wenn WooCommerce installiert ist</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>→ Checkout schützen</td>
 <td>Auto-Inject auf <code>woocommerce_review_order_before_submit</code>,
 Verify auf <code>woocommerce_after_checkout_validation</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>→ My-Account-Login schützen</td>
 <td>Auto-Inject auf <code>woocommerce_login_form_end</code>, Verify auf
 <code>woocommerce_process_login_errors</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>→ Registrierung schützen</td>
 <td>Auto-Inject auf <code>woocommerce_register_form</code>, Verify auf
 <code>woocommerce_registration_errors</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>→ Lost-Password schützen</td>
 <td>Render-only — Server-Verify läuft über das Kern-Modul
 <code>protect_password_reset</code></td>
@@ -505,36 +505,36 @@ IP-Ermittlung”</h4>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Proxy-Modus</td>
 <td>Aktivieren, wenn die Site hinter einem Reverse-Proxy / CDN
 liegt</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Forwarded-Header</td>
 <td><code>X-Forwarded-For</code> (Standard) / <code>X-Real-IP</code> /
 <code>CF-Connecting-IP</code> / <code>True-Client-IP</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Vertrauenswürdige Proxies</td>
 <td>IP-/CIDR-Liste, eine pro Zeile. Nur diese Hops dürfen den
 Forwarded-Header setzen</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Cloudflare-IPs vertrauen</td>
 <td>Cloudflare-v4 + v6-Ranges automatisch laden</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Cloudflare-Auto-Refresh</td>
 <td>Täglicher Cron-Refresh aus den offiziellen Cloudflare-Listen</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Private Netze vertrauen</td>
 <td>RFC1918 + ULA als trusted Hops behandeln</td>
 </tr>
@@ -550,26 +550,26 @@ Trust-Liste ergänzen.</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Firewall aktivieren</td>
 <td>Master-Toggle</td>
 </tr>
-<tr class="even">
+<tr>
 <td>IP-Blockliste</td>
 <td>Eine pro Zeile, exakt oder CIDR (v4 + v6)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>IP-Erlaubnisliste</td>
 <td>Global wirksam: umgeht Firewall, Rate-Limiter, Captcha und
 Under-Attack</td>
 </tr>
-<tr class="even">
+<tr>
 <td>User-Agent-Blockliste</td>
 <td>Wildcard-Muster (z. B. <code>*bot*</code>,
 <code>*scanner*</code>)</td>
@@ -585,18 +585,18 @@ Under-Attack-Modus umgehen.</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>User-Agent-Erlaubnisliste</td>
 <td>Wildcard-Muster für Allow-listing (z. B. eigene
 Monitoring-Bots)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Cookie-Bypass</td>
 <td>Liste im Format <code>name=wert</code>, eine pro Zeile</td>
 </tr>
@@ -612,30 +612,30 @@ UA-Bypass / Cookie-Bypass).</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Rate-Limit aktivieren</td>
 <td>Master-Toggle</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Maximale Anfragen</td>
 <td>Fixed-Window-Limit pro IP, Standard 30</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Zeitfenster</td>
 <td>Sekunden des Fensters, Standard 300</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Wirkungsbereich</td>
 <td><code>core</code> (nur Kernformulare) / <code>forms</code> (alle
 Formulare) / <code>all</code> (global, alle Anfragen)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>edit_posts</code>-Exemption</td>
 <td>Eingeloggte User mit Schreibrechten ausnehmen</td>
 </tr>
@@ -650,22 +650,22 @@ Formulare) / <code>all</code> (global, alle Anfragen)</td>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Under-Attack aktivieren</td>
 <td>Master-Toggle. Bei <code>an</code> muss jeder anonyme Besucher eine
 PoW-Sicherheitsabfrage bestehen, bevor er die Site erreicht</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Pass-Dauer</td>
 <td>Lebenszeit des HMAC-signierten Pass-Cookies in Sekunden</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Eingeloggte Besucher ausnehmen</td>
 <td>Standard: aktiv</td>
 </tr>
@@ -683,47 +683,47 @@ der Under-Attack-Modus aktiv ist (sonst ausgegraut).</p>
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Logo-URL</td>
 <td>Bild über der Überschrift, zentriert, Höhe ≤ 128 px. Default: kein
 Logo. Alt-Text = Website-Name. Über <code>.crea-ua-logo</code> im
 Eigenes-CSS-Feld feinjustierbar</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Browser-Tab-Titel</td>
 <td><code>&lt;title&gt;</code>-Tag der Interstitial-Seite. Default:
 „Sicherheitsprüfung”</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Überschrift</td>
 <td>Große H1 mittig auf der Seite. Default: „Die Website wird gerade
 besonders geschützt”</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Hinweistext</td>
 <td>Erläuternder Text unter der Überschrift. Default: „Ihr Browser wird
 kurz geprüft — einen Moment bitte.”</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>NoScript-Hinweis</td>
 <td>Nur sichtbar bei deaktiviertem JS. Default: „Für die
 Sicherheitsprüfung muss JavaScript aktiviert sein.”</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Hintergrundfarbe</td>
 <td>Hex, z. B. <code>#0a0a0a</code>. Default: <code>#f0f0f1</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Textfarbe</td>
 <td>Hex, z. B. <code>#ffffff</code>. Default: <code>#1d2327</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Eigenes CSS</td>
 <td>Beliebige CSS-Regeln. Werden nach dem Default-Stylesheet ausgegeben
 und überschreiben alles. Verfügbare CSS-Variablen:
@@ -742,60 +742,60 @@ und überschreiben alles. Verfügbare CSS-Variablen:
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Event-Log aktivieren</td>
 <td>Schreibt jede Aktion in die Tabelle
 <code>&lt;prefix&gt;creationell_captcha_events</code>. Aggregierte
 Tageszähler laufen immer</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Aufbewahrungsdauer</td>
 <td>Tage, nach denen Event-Log-Einträge gelöscht werden (Default
 30)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>IP-Adressen anonymisieren</td>
 <td>DSGVO-First: trunkiert IPv4 auf das letzte Oktett, IPv6 auf die
 letzten 80 Bit (Default: an)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Request-Body-Fingerprint speichern</td>
 <td>JSON-Map aus Feldnamen und Wertlängen — ohne die Werte selbst.
 Sensitive Feldnamen (<code>password</code>, <code>secret</code>,
 <code>token</code>, <code>iban</code>, <code>api_key</code>,
 <code>cvv</code>, …) werden zusätzlich gehasht</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Erfolgreiche Verifikationen loggen</td>
 <td>Per-Event-Typ-Schalter, Default: an</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Fehlgeschlagene Verifikationen loggen</td>
 <td>Default: an</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Firewall-Blocks loggen</td>
 <td>Default: an</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Rate-Limit-Blocks loggen</td>
 <td>Default: an</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Under-Attack-Abfragen loggen</td>
 <td>Default: an</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Bestandene Under-Attack-Prüfungen loggen</td>
 <td>Default: an</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Ausgestellte Challenges loggen</td>
 <td>Default: <strong>aus</strong> (hochvolumig)</td>
 </tr>
@@ -808,17 +808,17 @@ Sensitive Feldnamen (<code>password</code>, <code>secret</code>,
 <col style="width: 63%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Beschreibung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>E-Mail-Adressen verschleiern</td>
 <td>Master-Toggle</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Verschleierungsmodus</td>
 <td><code>content</code> (Filter auf <code>the_content</code> /
 <code>the_excerpt</code> / <code>widget_text</code> /
@@ -838,14 +838,14 @@ Admin-Bereich umgehen die Obfuskation immer.</p>
 <p>Bettet das ALTCHA-Widget an beliebiger Stelle ein.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Attribut</th>
 <th>Werte</th>
 <th>Default</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>class</code></td>
 <td>CSS-Klassen</td>
 <td>—</td>
@@ -861,9 +861,9 @@ id="creationell_captcha_widget"><code>creationell_captcha_widget()</code></h3>
 nicht in Frage kommt (z. B. in Theme-PHP-Templates):</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>form method<span class="op">=</span><span class="st">&quot;post&quot;</span><span class="op">&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">&lt;!--</span> … <span class="cn">F</span>elder … <span class="op">-</span>-&gt;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">&lt;!--</span> … Felder … <span class="op">-</span>-&gt;</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">&lt;</span><span class="ot">?</span>php creationell_captcha_widget()<span class="ot">;</span> <span class="kw">?&gt;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">&lt;</span>button type<span class="op">=</span><span class="st">&quot;submit&quot;</span><span class="op">&gt;</span><span class="cn">S</span>enden<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">&lt;</span>button type<span class="op">=</span><span class="st">&quot;submit&quot;</span><span class="op">&gt;</span>Senden<span class="op">&lt;/</span>button<span class="op">&gt;</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;/</span>form<span class="op">&gt;</span></span></code></pre></div>
 <p>Bei serverseitiger Verifikation immer auch den Pfad in
 <strong>Geschützte Pfade</strong> eintragen (siehe nächster Abschnitt) —
@@ -958,26 +958,26 @@ der Nutzer abtippt.</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Trigger</th>
 <th>Wirkung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Immer</td>
 <td>Pauschal aktiv bei jedem Captcha-Request</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Under-Attack-Modus</td>
 <td>Greift nur, wenn UA-Modus aktiv ist (außer auf dem Interstitial —
 dort unterdrückt)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Rate-Limit-Schwelle</td>
 <td>Greift ab konfigurierter Auslastung (50–95 %) der IP-Bucket</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Watch-Liste</td>
 <td>IPs/CIDRs, die immer eine Code-Challenge bekommen</td>
 </tr>
@@ -992,19 +992,19 @@ dort unterdrückt)</td>
 <col style="width: 30%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Methode</th>
 <th>Route</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>GET</code></td>
 <td><code>/wp-json/creationell-captcha/v1/code-image?t=&lt;token&gt;</code></td>
 <td>PNG-Bild ausliefern (Cache-Header <code>no-store</code>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>POST</code></td>
 <td><code>/wp-json/creationell-captcha/v1/code-verify</code></td>
 <td>Code prüfen, signierte ALTCHA-Payload zurückgeben</td>
@@ -1077,74 +1077,74 @@ Spalten:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Spalte</th>
 <th>Inhalt</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>id</code></td>
 <td>Auto-Increment</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>event_type</code></td>
 <td><code>verified</code> / <code>failed</code> / <code>firewall</code>
 / <code>ratelimit</code> / <code>underattack</code> /
 <code>underattack_passed</code> / <code>challenge</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>created_at</code></td>
 <td>UTC-Zeitstempel</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>ip</code></td>
 <td>Client-IP (anonymisiert, wenn konfiguriert)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>path</code></td>
 <td>Request-Pfad (REQUEST_URI ohne Query-Args — keine GET-Token im
 Log)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>user_id</code></td>
 <td>WordPress-User-ID (falls eingeloggt)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>user_agent</code></td>
 <td>UA-String</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>referrer</code></td>
 <td>HTTP-Referer</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>plugin</code></td>
 <td>Auslösendes Modul (<code>cf7</code> / <code>forminator</code> /
 <code>wpforms</code> / <code>wc-checkout</code> / …)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>action</code></td>
 <td>Action-Name (bei admin-post/admin-ajax)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>form_id</code></td>
 <td>Plugin-spezifische Form-ID (z. B. WPForms-/Forminator-ID)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>interceptor</code></td>
 <td>Interceptor-Pfadmuster, das gegriffen hat</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>reason</code></td>
 <td>Klartext-Grund (z. B. „IP-Allowlist”, „Replay-Schutz”, „PoW-Hash
 falsch”)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>verification_data</code></td>
 <td>Eingereichter Captcha-Payload (gekürzt)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>request_body</code></td>
 <td>Body-Fingerprint (JSON-Map Feldname → Wertlänge; sensitive Felder
 gehasht)</td>
@@ -1159,13 +1159,13 @@ gehasht)</td>
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Tab</th>
 <th>Inhalt</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Übersicht</td>
 <td>Vier KPI-Kacheln für die letzten 24 h (Captcha gelöst, Abgewehrt =
 Firewall + Rate-Limit, Under-Attack Abfragen/bestanden, Captcha
@@ -1174,11 +1174,11 @@ fehlgeschlagen) plus thematisch gruppierte Vergleichstabellen
 Technisch) über vier Zeitfenster (24 h / 7 Tage / 30 Tage / 90
 Tage)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Verlauf</td>
 <td>Zeitreihen-Plot je Ereignistyp über das gewählte Fenster</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Ereignisse</td>
 <td>Filterbare Tabelle der Detail-Events, seitenweise (50/Seite), mit
 Detail-Modal je Eintrag und CSV-Export der gefilterten Menge</td>
@@ -1210,20 +1210,20 @@ Default-Merge-Ergebnis pro Request</li>
 <col style="width: 56%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Modus</th>
 <th>Wirkung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Content</td>
 <td><code>the_content</code>, <code>the_excerpt</code>,
 <code>widget_text</code>, <code>widget_block_content</code>,
 <code>comment_text</code> durchlaufen
 <code>EmailObfuscator::process()</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Buffer</td>
 <td>Ganzseiten-<code>ob_start()</code> auf
 <code>template_redirect</code> —
@@ -1260,45 +1260,45 @@ automatisierbar. Eine Übersicht aller Befehle:</p>
 <col style="width: 46%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Befehl</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha status</code></td>
 <td>Übersicht: Kill-Switch, Module, Listengrößen, Proxy/CF-Trust,
 Code-Challenge, Watchlist, Form-Plugin-Toggles</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha info</code></td>
 <td>Diagnose: Plugin-Version, Lib-Version, Algorithmus, HMAC-Secrets
 vorhanden, Event-Log-Tabelle</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha stats [--window=24h\|7d\|30d\|90d\|all]</code></td>
 <td>Analytics-Kennzahlen für das gewählte Fenster</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha enable &lt;feature&gt;</code></td>
 <td>Modul/Feature aktivieren (siehe unten)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha disable &lt;feature&gt;</code></td>
 <td>Modul/Feature deaktivieren</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha repair</code></td>
 <td>Selbstheilung: fehlende Secrets generieren, Event-Log-Tabelle
 anlegen, Default-Keys ergänzen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha doctor</code></td>
 <td>Pflicht-Checks: Lib, Secrets, Tabelle, Cron, Konflikte,
 PHP-/GD-/Sodium-Versionen, Settings-Defaults</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha test-bypass [--ip=…] [--ua=…] [--cookie=…]</code></td>
 <td>Simuliert die Bypass-Auswertung; Exit 0 bei Bypass, Exit 1
 sonst</td>
@@ -1323,38 +1323,38 @@ sonst</td>
 <col style="width: 46%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Befehl</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha settings list</code></td>
 <td>Alle Settings mit aktuellen Werten ausgeben</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha settings get &lt;key&gt;</code></td>
 <td>Einen Wert lesen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha settings set &lt;key&gt; &lt;value&gt;</code></td>
 <td>Einen Wert setzen (bool / int / text / color / textblock / list /
 json)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha settings export [--file=…]</code></td>
 <td>JSON-Export aller Settings</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha settings import --file=…</code></td>
 <td>JSON-Import</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha settings reset</code></td>
 <td>Voller Werksreset inklusive aller Listen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha settings load-defaults</code></td>
 <td>Nur Konfigwerte zurücksetzen, Listen bleiben</td>
 </tr>
@@ -1366,49 +1366,49 @@ json)</td>
 <code>list</code>, <code>clear</code>.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Befehl</th>
 <th>Liste</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha blocklist …</code></td>
 <td>IP-Blockliste</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha allowlist …</code></td>
 <td>IP-Erlaubnisliste (global wirksam)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha ua-blocklist …</code></td>
 <td>User-Agent-Blockliste</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha paths …</code></td>
 <td>Geschützte Pfade</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha actions …</code></td>
 <td>Geschützte Aktionen</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha inject-paths …</code></td>
 <td>Inject-Pfade</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha trusted-proxies …</code></td>
 <td>Vertrauenswürdige Proxies</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha bypass-ua …</code></td>
 <td>UA-Bypass-Liste</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha bypass-cookies …</code></td>
 <td>Cookie-Bypass (<code>name=wert</code>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha watchlist …</code></td>
 <td>Code-Challenge-Watchlist</td>
 </tr>
@@ -1421,22 +1421,22 @@ json)</td>
 <col style="width: 46%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Befehl</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha cloudflare refresh</code></td>
 <td>CF-v4/v6-Ranges aktualisieren</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha cloudflare status</code></td>
 <td>Status des CF-Caches (Anzahl Ranges, letzter Refresh, nächster Cron,
 Quelle)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha cloudflare clear</code></td>
 <td>CF-Cache leeren</td>
 </tr>
@@ -1452,27 +1452,27 @@ wurde mit v1.0.1 entfernt — bitte
 <col style="width: 46%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Befehl</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha log list [--fields=…] [--format=…] [--limit=…]</code></td>
 <td>Event-Log-Einträge auflisten; ohne <code>--fields</code>
 4-Spalten-Default, mit <code>--fields=</code> alle 15 Spalten
 verfügbar</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha log show &lt;id&gt;</code></td>
 <td>Einen Event mit allen 15 Spalten anzeigen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>wp creacaptcha log clear</code></td>
 <td>Event-Log komplett leeren</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>wp creacaptcha log prune</code></td>
 <td>Alte Einträge gemäß Aufbewahrungsdauer löschen</td>
 </tr>
@@ -1490,31 +1490,31 @@ der wichtigsten CLI-Aktionen. Fünf Karten:</p>
 <col style="width: 53%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Karte</th>
 <th>Aktion</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Einstellungen exportieren</td>
 <td>Lädt alle Settings als JSON-Datei herunter</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Einstellungen importieren</td>
 <td>JSON-Upload, Validierung gegen das Settings-Schema</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Standardwerte laden</td>
 <td>Konfigwerte auf Default zurücksetzen; <strong>Listen bleiben
 unverändert</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Auf Werkseinstellungen zurücksetzen</td>
 <td>Voller Werksreset inklusive aller Listen (mit Warn-Box und
 Confirm-Dialog)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Cloudflare-IP-Cache</td>
 <td>Status + Buttons „Jetzt aktualisieren” und „Cache leeren”</td>
 </tr>
@@ -1532,64 +1532,64 @@ Confirm-Dialog)</td>
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Konstante</th>
 <th>Default</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_VERSION</code></td>
-<td><code>'1.2.2'</code></td>
+<td><code>'1.2.3'</code></td>
 <td>Plugin-Version</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_FILE</code></td>
 <td><code>__FILE__</code></td>
 <td>Plugin-Hauptdatei</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_PLUGIN_PATH</code></td>
 <td><code>plugin_dir_path(...)</code></td>
 <td>Plugin-Ordner</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_PLUGIN_URL</code></td>
 <td><code>plugin_dir_url(...)</code></td>
 <td>Plugin-URL</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_MIN_PHP</code></td>
 <td><code>'8.3'</code></td>
 <td>PHP-Mindestversion</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_MIN_WP</code></td>
 <td><code>'6.9'</code></td>
 <td>WordPress-Mindestversion</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_DEBUG</code></td>
 <td><code>WP_DEBUG</code></td>
 <td>Aktiviert Debug-Logging</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_DISABLE</code></td>
 <td><em>ungesetzt</em></td>
 <td>Wenn <code>true</code>: globaler Kill-Switch — alle Module aus</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_HMAC_SECRET</code></td>
 <td><em>autogeneriert</em></td>
 <td>Override für das Challenge-HMAC-Secret</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_HMAC_KEY_SECRET</code></td>
 <td><em>autogeneriert</em></td>
 <td>Override für das HMAC-Key-Secret</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>CREATIONELL_CAPTCHA_TRUSTED_PROXIES</code></td>
 <td><em>ungesetzt</em></td>
 <td>Array von zusätzlich vertrauenswürdigen Proxy-CIDRs</td>
@@ -1603,40 +1603,40 @@ Confirm-Dialog)</td>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Hook</th>
 <th>Wann</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_loaded</code></td>
 <td>Nach dem Plugin-Bootstrap, alle Module geladen</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_deactivated</code></td>
 <td>Beim Deaktivieren des Plugins
 (<code>bool $network_deactivating</code> — ob netzwerkweit deaktiviert
 wurde)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_event</code></td>
 <td>Bei jedem Aggregat-Event-Bump (<code>$type</code>,
 <code>$context</code>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_firewall_blocked</code></td>
 <td>Firewall hat eine IP/UA geblockt</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_ratelimit_exceeded</code></td>
 <td>Rate-Limit für eine IP überschritten</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_interceptor_blocked</code></td>
 <td>Interceptor hat eine Submission abgewiesen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_interceptor_passed</code></td>
 <td>Interceptor hat eine Submission durchgelassen</td>
 </tr>
@@ -1649,126 +1649,126 @@ wurde)</td>
 <col style="width: 46%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Filter</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_interceptor_paths</code></td>
 <td>Pfad-Liste runtime modifizieren</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_interceptor_actions</code></td>
 <td>Action-Liste runtime modifizieren</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_interceptor_bypass</code></td>
 <td>Eigene Bypass-Logik anhängen (<code>true</code> = durchlassen)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_interceptor_guarded</code></td>
 <td>Modifiziert die Liste der „immer geschützten” Anker-Pfade</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_firewall_block</code></td>
 <td>Eigene Block-Logik anhängen (<code>true</code> = blocken)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_forminator_autoinject</code></td>
 <td>Forminator-Autoinject je Formular toggeln (<code>bool</code>,
 <code>int $form_id</code>)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_wpforms_autoinject</code></td>
 <td>WPForms-Autoinject je Formular toggeln</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_wc_checkout_autoinject</code></td>
 <td>WooCommerce-Checkout-Autoinject toggeln</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_wc_login_autoinject</code></td>
 <td>WooCommerce-Login-Autoinject toggeln</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_wc_registration_autoinject</code></td>
 <td>WooCommerce-Registrierungs-Autoinject toggeln</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_wc_lost_password_autoinject</code></td>
 <td>WooCommerce-Lost-Password-Autoinject toggeln</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_request_body_sensitive_patterns</code></td>
 <td>Sensitive Feldnamen-Patterns für die Body-Fingerprint-Maskierung
 erweitern</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_doctor_checks</code></td>
 <td>Eigene Doctor-Checks zur WP-CLI-Diagnose ergänzen</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_max_derive_cost</code></td>
 <td>Obergrenze der akzeptierten PBKDF2-Iterationen (<code>cost</code>)
 einer eingehenden Payload (Default 20000)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_max_derive_time_cost</code></td>
 <td>Obergrenze der akzeptierten Argon2id-Zeitkosten
 (<code>cost</code>/opslimit, Default 5)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_max_derive_memory_cost</code></td>
 <td>Obergrenze der akzeptierten Argon2id-Speicherkosten in KiB (Default
 262144)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_argon2id_memory_budget</code></td>
 <td>Gesamtes Speicherbudget in MiB, das der Browser eines Besuchers für
 eine Argon2id-Abfrage nutzen darf; daraus folgt die Obergrenze für die
 Worker-Zahl des Widgets (Default 512)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_max_solution_counter</code></td>
 <td>Obergrenze des akzeptierten Lösungs-Counters einer Payload (Default
 1000)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_max_derive_key_length</code></td>
 <td>Obergrenze der akzeptierten Schlüssellänge (<code>keyLength</code>)
 in Bytes (Default 64)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_code_max_attempts</code></td>
 <td>Fehlversuche je Bild-Code-Token, bevor das Token verbrannt wird
 (Default 5)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_export_max_rows</code></td>
 <td>Obergrenze der Zeilen je CSV-Export des Event-Logs
 (<code>int $max_rows</code>, <code>array $filter</code>; Default
 50000)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_widget_locale_map</code></td>
 <td>WP-Locale-zu-ALTCHA-Locale-Zuordnung erweitern/überschreiben
 (<code>array&lt;string,string&gt; $map</code>)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_widget_locale</code></td>
 <td>Aufgelöste Widget-Sprache im letzten Schritt überschreiben
 (<code>string\|null $resolved</code>, <code>string $wp_locale</code>;
 <code>null</code> erzwingt die Auto-Erkennung des Widgets)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>creationell_captcha_underattack_pass_binding</code></td>
 <td>Besucher-Fingerprint für die Bindung des Under-Attack-Pass-Cookies
 ersetzen (<code>string $binding</code>; <code>''</code> schaltet die
 Bindung ganz ab)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>creationell_captcha_email_buffer_max_bytes</code></td>
 <td>Obergrenze der Antwortgröße, die der E-Mail-Obfuskator im
 Ganzseiten-Puffer-Modus verarbeitet (<code>int $max_bytes</code>,
@@ -1787,24 +1787,24 @@ Grenze auf)</td>
 <col style="width: 30%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Methode</th>
 <th>Route</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>GET</code></td>
 <td><code>/challenge</code></td>
 <td>Neue PoW-Challenge ausstellen</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>GET</code></td>
 <td><code>/code-image?t=&lt;token&gt;</code></td>
 <td>PNG der Bild-Code-Challenge ausliefern</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>POST</code></td>
 <td><code>/code-verify</code></td>
 <td>Eingegebenen Code prüfen, signierte ALTCHA-Payload zurückgeben</td>
@@ -1963,7 +1963,28 @@ hochladen</strong> einspielen. (3) Per WP-CLI:
 URL aus den GitHub-Releases.</p>
 <hr />
 <h2 id="changelog">Changelog</h2>
-<h3 id="section">1.2.2</h3>
+<h3 id="section">1.2.3</h3>
+<p>Wartungsrelease: Das mitgelieferte Captcha-Widget steht wieder auf
+dem aktuellen Stand. Keine neuen Einstellungen, keine
+Datenbank-Migration; laufende Sicherheitsabfragen bleiben über das
+Update hinweg gültig.</p>
+<ul>
+<li>Das mitgelieferte Captcha-Widget wurde von 3.3.0 auf 3.5.0
+gehoben.</li>
+<li>Barrierefreiheit: Der Link „Geschützt durch ALTCHA” im Widget ist
+jetzt per Tab-Taste erreichbar, und Screenreader kündigen an, dass er in
+einem neuen Tab öffnet. Das gilt für alle mitgelieferten Sprachen. Wer
+den Footer-Text über „Übersetzungen überschreiben” selbst festgelegt
+oder das ALTCHA-Branding ausgeblendet hat, sieht keine Änderung.</li>
+<li>Das Widget erkennt das zugehörige Formular etwas robuster (Felder,
+die über das HTML-Attribut <code>form</code> mit einem Formular
+verbunden sind, werden jetzt berücksichtigt). Für die vom Plugin
+geschützten Formulare ändert sich am Ablauf nichts.</li>
+<li>Die Proof-of-Work-Bibliothek bleibt unverändert auf 2.3.0.</li>
+<li>Build und Release-Pipeline: aktualisierte Werkzeuge und
+GitHub-Actions, ohne Auswirkung auf das ausgelieferte Plugin.</li>
+</ul>
+<h3 id="section-1">1.2.2</h3>
 <p>Wartungsrelease rund um die Updates, keine neuen Einstellungen, keine
 Migration.</p>
 <ul>
@@ -1983,7 +2004,7 @@ spätestens 24 Stunden ab.</li>
 <li>Der Update-Prüfer setzt jetzt wie das Plugin selbst WordPress 6.9
 voraus (bisher 6.8).</li>
 </ul>
-<h3 id="section-1">1.2.1</h3>
+<h3 id="section-2">1.2.1</h3>
 <p>Kleine Korrekturen zu 1.2.0, keine neuen Einstellungen, keine
 Migration.</p>
 <ul>
@@ -1996,7 +2017,7 @@ einzigen Worker zurück und wurde deutlich langsamer.</li>
 Standardwert, und die Zeitangaben der Einstellung „Schwierigkeit” nennen
 jetzt auch den Argon2id-Wert.</li>
 </ul>
-<h3 id="section-2">1.2.0</h3>
+<h3 id="section-3">1.2.0</h3>
 <p>Argon2id belegt im Browser eines Besuchers nicht mehr beliebig viel
 Speicher.</p>
 <ul>
@@ -2024,7 +2045,7 @@ unter dem Speicher je Worker wird um diesen einen Worker
 <li>Keine neue Einstellung, keine Datenbank-Migration; PBKDF2 ist nicht
 betroffen.</li>
 </ul>
-<h3 id="section-3">1.1.3</h3>
+<h3 id="section-4">1.1.3</h3>
 <p>Wartungs-Release: Die mitgelieferten Fremdbestandteile stehen wieder
 auf dem aktuellen Stand, und das Plugin ist mit WordPress 7.1.2 geprüft.
 Es gibt keine neuen Einstellungen und keine Datenbank-Migration, an
@@ -2075,7 +2096,7 @@ bleibt bei 7.1.</li>
 keinen der mitgelieferten Bestandteile war die ausgelieferte Version von
 einer veröffentlichten Sicherheitsmeldung betroffen.</li>
 </ul>
-<h3 id="section-4">1.1.2</h3>
+<h3 id="section-5">1.1.2</h3>
 <p>Fehlerbehebung: Der Passwort-Reset, den eine Administratorin oder ein
 Administrator im Backend für ein Benutzerkonto auslöst, funktioniert
 wieder.</p>
@@ -2104,7 +2125,7 @@ Formular benutzen, bleibt die Abfrage bestehen.</li>
 <p>Das Update braucht keine Datenbank-Migration, es gibt keine neuen
 Einstellungen, und an gespeicherten Konfigurationen ändert sich
 nichts.</p>
-<h3 id="section-5">1.1.1</h3>
+<h3 id="section-6">1.1.1</h3>
 <p>Wartungs-Release: Die mitgelieferten Fremdbestandteile stehen wieder
 auf dem aktuellen Stand. Für eine laufende Installation ändert sich
 nichts an der Konfiguration, es gibt keine neuen Einstellungen und keine
@@ -2126,7 +2147,7 @@ keinen der mitgelieferten Bestandteile war die ausgelieferte Version von
 einer veröffentlichten Sicherheitsmeldung betroffen — weder in 1.1.0
 noch davor.</li>
 </ul>
-<h3 id="section-6">1.1.0</h3>
+<h3 id="section-7">1.1.0</h3>
 <p>Sicherheits- und Härtungsrelease. Ein mehrtägiges,
 angriffsorientiertes Audit über die gesamte Codebasis und ein
 anschließendes Schluss-Review haben rund 90 Befunde ergeben; alle sind
@@ -2433,7 +2454,7 @@ Zeilen je CSV-Export des Ereignis-Logs</li>
 der Antwortgröße, die der E-Mail-Obfuskator im Ganzseiten-Puffer-Modus
 verarbeitet</li>
 </ul>
-<h3 id="section-7">1.0.2</h3>
+<h3 id="section-8">1.0.2</h3>
 <ul>
 <li>Fix: Die WPForms-Integration registrierte
 <code>creationell_captcha_wpforms_inject()</code> am Hook
@@ -2444,7 +2465,7 @@ few arguments”) aus und brach die Seitenausgabe ab. Der zweite, ohnehin
 ungenutzte Parameter ist jetzt optional (<code>$form = null</code>) und
 <code>accepted_args</code> auf 1 korrigiert.</li>
 </ul>
-<h3 id="section-8">1.0.1</h3>
+<h3 id="section-9">1.0.1</h3>
 <ul>
 <li>Fix: Contributor-Einträge im Plugin-Detail-Popup erhalten jetzt
 einen <code>display_name</code> — zuvor loggte WordPress-Core eine
@@ -2462,7 +2483,7 @@ war.</li>
 <li>Verbessert: Die Plugin-Banner werden jetzt verlustfrei als AVIF
 kodiert.</li>
 </ul>
-<h3 id="section-9">1.0.0</h3>
+<h3 id="section-10">1.0.0</h3>
 <p>Erstes stabiles Release. CreaCaptcha ist ein vollständig
 selbst-gehosteter Spamschutz für WordPress — ohne externe Dienste, ohne
 Tracking, ohne Lizenz-Gate.</p>
@@ -2494,7 +2515,7 @@ API-Referenz)</li>
 <p>Das Update von v0.30.x erfolgt ohne Datenbank-Migration und ohne
 Breaking Changes — bestehende Einstellungen, Listen und Statistiken
 bleiben unverändert erhalten.</p>
-<h3 id="section-10">0.30.1</h3>
+<h3 id="section-11">0.30.1</h3>
 <p>Wartungsrelease: Release-Infrastruktur umgestellt — keine
 funktionalen Änderungen am Plugin.</p>
 <ul>
@@ -2506,7 +2527,7 @@ unverändert.</li>
 <li>Build-Pipeline gehärtet: GitHub-Actions und phpDocumentor auf feste
 Versionen gepinnt, Build-Staging vom Paketinhalt ausgeschlossen.</li>
 </ul>
-<h3 id="section-11">0.30.0</h3>
+<h3 id="section-12">0.30.0</h3>
 <p>Under-Attack Pass-Event &amp; Statistik-Übersicht — das Backend
 unterscheidet jetzt, ob ein Besucher die Under-Attack-Prüfung bestanden
 hat oder hängen blieb, und die Statistik-Übersicht erklärt ihre Zahlen
@@ -2530,7 +2551,7 @@ Ereignisse”.</li>
 <li>Keine DB-Migration nötig; bestehende Events und Zähler bleiben
 unverändert gültig.</li>
 </ul>
-<h3 id="section-12">0.29.0</h3>
+<h3 id="section-13">0.29.0</h3>
 <p>Logo im Under-Attack-Interstitial — die 503-Seite kann jetzt ein Logo
 oberhalb der Überschrift anzeigen.</p>
 <ul>
@@ -2547,9 +2568,9 @@ entschärft gefährliche Schemata (<code>javascript:</code> o. Ä.);
 Ausgabe zusätzlich mit <code>esc_url()</code>.</li>
 <li>Größe per <code>.crea-ua-logo</code> über das vorhandene „Eigenes
 CSS”-Feld überschreibbar. Setzbar über
-<code>wp creacaptcha settings set   underattack_logo_url &lt;url&gt;</code>.</li>
+<code>wp creacaptcha settings set underattack_logo_url &lt;url&gt;</code>.</li>
 </ul>
-<h3 id="section-13">0.28.0</h3>
+<h3 id="section-14">0.28.0</h3>
 <p>Feature-Modul 21 — Under-Attack-Customization: Wording und
 Erscheinungsbild der Interstitial-Seite sind ab sofort über das Backend
 konfigurierbar, ohne Plugin-Code zu patchen.</p>
@@ -2581,7 +2602,7 @@ seit Modul 14.</li>
 <p>Sites nach Update sehen ohne Aktion <strong>keine</strong> visuelle
 Veränderung — alle sieben Felder sind initial leer und das Template
 fällt damit auf die bisherigen Default-Werte zurück.</p>
-<h3 id="section-14">0.27.2</h3>
+<h3 id="section-15">0.27.2</h3>
 <p>Metadaten-Anpassung an WordPress 7.0 / 6.9.</p>
 <ul>
 <li><strong>Plugin-Header &amp; README:</strong>
@@ -2599,7 +2620,7 @@ laden.</li>
 konsistent nachgezogen.</li>
 </ul>
 <p>Keine funktionalen Code-Änderungen.</p>
-<h3 id="section-15">0.27.1</h3>
+<h3 id="section-16">0.27.1</h3>
 <p>CSS-Fix: Widget-Abstand zum darauffolgenden Element im
 Standard-Modus.</p>
 <ul>
@@ -2623,7 +2644,7 @@ spurious mitgegeben — ihre eigentliche Widget-Darstellung ist
 position-fixed bzw. display:none, ein Inline-Spacer wäre dort nur ein
 toter 1.5em-Gap.</li>
 </ul>
-<h3 id="section-16">0.27.0</h3>
+<h3 id="section-17">0.27.0</h3>
 <p>Feature-Modul 20 — Widget-i18n: Die Sicherheitsabfrage erscheint
 endlich in der korrekten Sprache, ohne dass der Admin etwas
 konfigurieren muss.</p>
@@ -2652,7 +2673,7 @@ WP-Locale-Ursprung.</li>
 weiterhin als Pro-Schlüssel-Override <strong>on top</strong> der
 Auto-Locale.</li>
 </ul>
-<h3 id="section-17">0.26.2</h3>
+<h3 id="section-18">0.26.2</h3>
 <p>Bugfix-Release: schließt eine Verify-Regression aus v0.22.0 / Commit
 <code>c322b96</code>, die seit der Korrektur des
 <code>configuration</code>-JSON-Attributs das ALTCHA-Widget dazu
@@ -2683,7 +2704,7 @@ Response. Beide Fixes zusammen: saubere Standard-Konfiguration ohne
 Roundtrip <em>und</em> Defense-in-Depth, falls
 <code>code_challenge_enabled</code> aktiv ist aber kein Trigger
 greift.</p>
-<h3 id="section-18">0.26.1</h3>
+<h3 id="section-19">0.26.1</h3>
 <p>UX-Polish-Release: schließt die drei nicht-essenziellen UX-Befunde
 aus dem Qualitäts-Audit (Modul 18) ab.</p>
 <ul>
@@ -2691,7 +2712,7 @@ aus dem Qualitäts-Audit (Modul 18) ab.</p>
 Felder können jetzt nicht nur an einen booleschen Vorbedingungs-Toggle
 gekoppelt werden (<code>requires =&gt; 'foo_enabled'</code>), sondern
 auch an einen konkreten Wert eines anderen Select-Feldes
-(<code>requires_select =&gt; ['widget_display' =&gt;   'floating']</code>).
+(<code>requires_select =&gt; ['widget_display' =&gt; 'floating']</code>).
 Render-Layer setzt <code>disabled</code>, Sanitizer-Cascade bewahrt den
 gespeicherten Wert. Anwendung: die drei Floating-Felder
 <code>widget_floating_anchor</code>/<code>widget_floating_placement</code>/
@@ -2707,7 +2728,7 @@ laden”-Karte.</li>
 Begriffe) bleibt bestehen — das Audit hat die aktuelle Trennung als
 akzeptabel eingestuft.</li>
 </ul>
-<h3 id="section-19">0.26.0</h3>
+<h3 id="section-20">0.26.0</h3>
 <p>Performance-Release: drei aufgeschobene Optimierungen aus dem
 Qualitäts-Audit (Modul 18) — Settings-Memoize, Analytics-Bump-Memoize
 und ein Composite-Index auf der Events-Tabelle.</p>
@@ -2747,7 +2768,7 @@ ist für Index-Adds historisch unzuverlässig).
 <code>%i</code>-Identifier-Platzhalter konsistent mit
 <code>clear_events()</code>.</li>
 </ul>
-<h3 id="section-20">0.25.0</h3>
+<h3 id="section-21">0.25.0</h3>
 <p>Qualitäts-Audit-Release: Security-Härtung des Updaters,
 Event-Log-Privacy, Body-Fingerprint-Maskierung sowie umfassende
 UX-Hilfetexte und Konsistenz- Fixes im Backend.</p>
@@ -2835,7 +2856,7 @@ stimmt jetzt mit der Code-Logik überein (erste 48 Bit bleiben, letzte 80
 Bit auf 0). - Tippfehler „mehrmietigen” → „mehrmandantigen (Shared
 Hosting)“. - <code>Tested up to: 6.9</code> → <code>6.8</code>
 (WordPress 6.9 ist Stand 2026-05-28 noch nicht released).</p>
-<h3 id="section-21">0.24.0</h3>
+<h3 id="section-22">0.24.0</h3>
 <ul>
 <li>WP-CLI-Nachzug Phase 2: schließt sieben CLI-Coverage-Lücken nach den
 Modulen 14–16.</li>
@@ -2871,7 +2892,7 @@ Event-Log-Tabelle.</li>
 einen einzelnen Event mit allen 15 Spalten als Key-Value-Tabelle (oder
 JSON/YAML/CSV via <code>--format</code>).</li>
 </ul>
-<h3 id="section-22">0.23.0</h3>
+<h3 id="section-23">0.23.0</h3>
 <ul>
 <li>WPForms-Integration: Neues Setting „WPForms schützen” im
 Formulare-Tab. Aktiv, sobald das WPForms-Plugin installiert ist.
@@ -2916,7 +2937,7 @@ Integrationen: jeder Verify-Pfad ruft
 <code>creationell_captcha_request_bypassed()</code> und respektiert
 <code>CREATIONELL_CAPTCHA_DISABLE</code>.</li>
 </ul>
-<h3 id="section-23">0.22.0</h3>
+<h3 id="section-24">0.22.0</h3>
 <ul>
 <li>Widget-Bugfix: Der
 ALTCHA-<code>&lt;altcha-widget&gt;</code>-Custom-Element-Tag erkennt nur
@@ -2985,7 +3006,7 @@ Form-Submit vorbei einreicht. Frische Payloads aus
 stillschweigend, der bestehende PoW-Flow bleibt unangetastet, und in der
 Settings-Section erscheint eine Warn-Notice.</li>
 </ul>
-<h3 id="section-24">0.21.0</h3>
+<h3 id="section-25">0.21.0</h3>
 <ul>
 <li>Widget: Vendoriert jetzt das ALTCHA-Basis-Stylesheet
 (<code>dist/external/altcha.css</code>) und die sieben Theme-CSS-Files
@@ -3009,7 +3030,7 @@ npm-Bezug umgestellt (Schutz vor kompromittierten npm-Paketen).</li>
 <li>Architektur: Neuer Field-Type <code>text</code> (single-line input)
 für CSS-Selektor- und ähnliche String-Settings.</li>
 </ul>
-<h3 id="section-25">0.20.0</h3>
+<h3 id="section-26">0.20.0</h3>
 <ul>
 <li>Widget: Acht neue Customization-Settings unter „Captcha →
 Widget-Erscheinungsbild”. Display-Modus (standard, floating, overlay,
@@ -3038,7 +3059,7 @@ gesetzt ist. Eigenes CSS wird direkt danach ausgegeben und kann beliebig
 <code>textblock</code> speichert mehrzeiligen Text ohne die
 Line-Listen-Semantik des bisherigen <code>textarea</code>-Typs.</li>
 </ul>
-<h3 id="section-26">0.19.0</h3>
+<h3 id="section-27">0.19.0</h3>
 <ul>
 <li>WP-CLI: Fünf neue Listen-Subbefehle für die seit v0.13.0
 hinzugekommenen Listen-Settings —
@@ -3076,7 +3097,7 @@ eine reine <code>evaluate_bypass(?ip, ?ua, cookies)</code> plus dünnen
 Globals-Wrapper aufgeteilt; alle bestehenden Aufrufer bleiben
 unverändert.</li>
 </ul>
-<h3 id="section-27">0.18.0</h3>
+<h3 id="section-28">0.18.0</h3>
 <ul>
 <li>Interceptor: Drei neue Mechaniken. Die Pfad-Liste
 (<code>Geschützte Pfade</code>) unterstützt jetzt <code>!</code>-Präfix
@@ -3092,10 +3113,10 @@ der passenden Seiten — nützlich für Theme- oder Drittanbieter-Formulare,
 die sich nicht direkt modifizieren lassen (idempotent: Formulare mit
 bereits eingebautem Widget werden übersprungen).</li>
 </ul>
-<h3 id="section-28">0.17.0</h3>
+<h3 id="section-29">0.17.0</h3>
 <ul>
 <li>Logging-Granularität: Sechs neue Backend-Checkboxes
-(<code>Erfolgreiche   Verifikationen loggen</code>,
+(<code>Erfolgreiche Verifikationen loggen</code>,
 <code>Fehlgeschlagene Verifikationen loggen</code>,
 <code>Firewall-Blocks loggen</code>,
 <code>Rate-Limit-Blocks loggen</code>,
@@ -3104,8 +3125,7 @@ bereits eingebautem Widget werden übersprungen).</li>
 Ereignistypen in den Detail-Event-Log geschrieben werden. Aggregierte
 Tages- und Stundenzähler erfassen alle Typen unabhängig davon.
 Per-Default sind die ersten fünf an,
-<code>Ausgestellte Challenges   loggen</code> ist aus
-(hochvolumig).</li>
+<code>Ausgestellte Challenges loggen</code> ist aus (hochvolumig).</li>
 <li>Neuer Ereignistyp <code>challenge</code> — wird bei jedem
 REST-Aufruf der Challenge-Route gefeuert. Im Statistik-Dashboard
 erscheint die neue Kachel/Spalte „Challenges ausgestellt”
@@ -3120,7 +3140,7 @@ zu speichern.</li>
 letzte Oktett und IPv6 auf die letzten 80 Bit, bevor sie in den
 Event-Log geschrieben werden — DSGVO-konform.</li>
 </ul>
-<h3 id="section-29">0.16.0</h3>
+<h3 id="section-30">0.16.0</h3>
 <ul>
 <li>Bypass: Neue Backend-Sektion „Bypass” im Firewall-Tab mit drei
 Eintragsarten, die jeweils Firewall, Rate-Limiter, Captcha und
@@ -3133,7 +3153,7 @@ mit passendem Grund (IP-Allowlist / UA-Bypass / Cookie-Bypass).</li>
 Sicherheits- abfrage erscheint als kleines Pop-up über dem Submit-Button
 und löst beim Submit automatisch.</li>
 </ul>
-<h3 id="section-30">0.15.0</h3>
+<h3 id="section-31">0.15.0</h3>
 <ul>
 <li>Firewall/IP-Erkennung: Der weitergeleitete Header (X-Forwarded-For,
 X-Real-IP, CF-Connecting-IP, True-Client-IP) wird nur noch dann
@@ -3148,7 +3168,7 @@ Proxy-Modus ohne konfigurierte Trust-Quelle erscheint im Backend ein
 Hinweis. Neuer WP-CLI-Befehl
 <code>wp creacaptcha refresh-cloudflare-ips</code>.</li>
 </ul>
-<h3 id="section-31">0.14.0</h3>
+<h3 id="section-32">0.14.0</h3>
 <ul>
 <li>Statistik: Die Statistik-Seite hat einen „↻ Aktualisieren”-Button.
 Der „Ereignisse”-Tab erfasst je Ereignis zusätzlich Plugin/Integration,
@@ -3157,7 +3177,7 @@ und die eingereichten Verifizierungsdaten, zeigt eine erweiterte
 Spaltenauswahl und öffnet pro Zeile ein Detail-Fenster mit allen
 erfassten Feldern. Der CSV-Export enthält die neuen Felder.</li>
 </ul>
-<h3 id="section-32">0.13.0</h3>
+<h3 id="section-33">0.13.0</h3>
 <ul>
 <li>WP-CLI: neue Befehlsgruppe <code>wp creacaptcha …</code> für Status,
 Diagnose, Statistik, Einstellungen
@@ -3169,7 +3189,7 @@ Exportieren und Importieren der Einstellungen, für einen vollständigen
 Reset auf Werkseinstellungen sowie zum Laden der Standardwerte unter
 Beibehaltung der gepflegten Listen.</li>
 </ul>
-<h3 id="section-33">0.12.0</h3>
+<h3 id="section-34">0.12.0</h3>
 <ul>
 <li>Statistik: Der „Ereignisse”-Tab hat jetzt eine Filter-Leiste —
 Freitextsuche über IP-Adresse und Pfad, Filter nach Ereignistyp und ein
@@ -3177,7 +3197,7 @@ Von/Bis-Datumsbereich —, blättert seitenweise durch alle aufgezeichneten
 Ereignisse und bietet einen CSV-Export der jeweils gefilterten
 Ereignismenge zur weiteren Analyse.</li>
 </ul>
-<h3 id="section-34">0.11.0</h3>
+<h3 id="section-35">0.11.0</h3>
 <ul>
 <li>Statistik: Die Statistik-Seite ist jetzt ein Dashboard mit drei Tabs
 (Übersicht, Verlauf, Ereignisse). Der „Übersicht”-Tab zeigt KPI-Kacheln
@@ -3185,14 +3205,14 @@ für den 24-Stunden-Blick und eine Vergleichstabelle über vier
 Zeitfenster (24 Stunden, 7 Tage, 30 Tage, 90 Tage); ein neuer
 stündlicher Zähler liefert die Daten für das 24-Stunden-Fenster.</li>
 </ul>
-<h3 id="section-35">0.10.0</h3>
+<h3 id="section-36">0.10.0</h3>
 <ul>
 <li>Backend: Die Einstellungsseite ist jetzt in sechs thematische Tabs
 gegliedert (Captcha, Formulare, Firewall, Under-Attack, E-Mail-Schutz,
 Analytics) statt einer langen Liste — übersichtlicher, mit weiterhin
 einem gemeinsamen „Änderungen speichern” für alle Tabs.</li>
 </ul>
-<h3 id="section-36">0.9.0</h3>
+<h3 id="section-37">0.9.0</h3>
 <ul>
 <li>E-Mail-Schutz: zusätzlicher Ganzseiten-Buffer-Modus, der das gesamte
 Seiten-HTML verarbeitet und damit auch theme-hart-kodierte
@@ -3200,7 +3220,7 @@ Seiten-HTML verarbeitet und damit auch theme-hart-kodierte
 verschleiert; der Modus ist unter „Einstellungen → CreaCaptcha →
 E-Mail-Schutz” wählbar.</li>
 </ul>
-<h3 id="section-37">0.8.0</h3>
+<h3 id="section-38">0.8.0</h3>
 <ul>
 <li>E-Mail-Obfuskation: <code>mailto:</code>-Links und
 Klartext-E-Mail-Adressen in Inhalten, Auszügen, Text-Widgets und
@@ -3208,35 +3228,35 @@ Kommentaren werden im Seitenquelltext verschleiert und per JavaScript
 erst im Browser wiederhergestellt; ohne JavaScript erscheint ein
 neutraler Platzhalter.</li>
 </ul>
-<h3 id="section-38">0.7.0</h3>
+<h3 id="section-39">0.7.0</h3>
 <ul>
 <li>Analytics &amp; Event-Logging: datenschutzfreundliche aggregierte
 Tageszähler je Ereignistyp und ein Statistik-Dashboard; optional ein
 detaillierter Event-Log (eigene Tabelle, IP-Adressen) mit
 konfigurierbarer Aufbewahrung.</li>
 </ul>
-<h3 id="section-39">0.6.0</h3>
+<h3 id="section-40">0.6.0</h3>
 <ul>
 <li>Under-Attack-Modus: ein einschaltbarer Notfall-Modus, der jeden
 anonymen Besucher per Interstitial-Proof-of-Work-Abfrage prüft, bevor er
 die Website erreicht; ein zeitlich begrenzter, signierter Pass-Cookie
 lässt geprüfte Besucher danach frei surfen.</li>
 </ul>
-<h3 id="section-40">0.5.0</h3>
+<h3 id="section-41">0.5.0</h3>
 <ul>
 <li>Firewall &amp; Rate-Limiting: IP-Blockliste/-Erlaubnisliste (inkl.
 CIDR-Bereiche), User-Agent-Blockliste und ein per-IP-Rate-Limiter mit
 wählbarem Wirkungsbereich. Beide laufen als frühe Request-Guards, mit
 Proxy-Modus für die Client-IP-Ermittlung.</li>
 </ul>
-<h3 id="section-41">0.4.0</h3>
+<h3 id="section-42">0.4.0</h3>
 <ul>
 <li>Integrationen für Contact Form 7 und Forminator: automatischer
 Proof-of-Work-Schutz für die Formulare beider Plugins, mit
 <code>[creationell_captcha]</code>-Platzhalter zur Positionierung und je
 einem Einstellungs-Schalter.</li>
 </ul>
-<h3 id="section-42">0.3.0</h3>
+<h3 id="section-43">0.3.0</h3>
 <ul>
 <li>Interceptor-Modul: generischer serverseitiger Request-Schutz für
 eigene Formular-Pfade (<code>*</code>-Wildcards, fail-closed), Shortcode
@@ -3244,14 +3264,14 @@ eigene Formular-Pfade (<code>*</code>-Wildcards, fail-closed), Shortcode
 <code>creationell_captcha_widget()</code> zum Einbau des Widgets in
 beliebige Formulare.</li>
 </ul>
-<h3 id="section-43">0.2.0</h3>
+<h3 id="section-44">0.2.0</h3>
 <ul>
 <li>Captcha-Mechanik: Proof-of-Work-Sicherheitsabfrage (PBKDF2/SHA-256
 oder Argon2id), Challenge-REST-Endpoint, gebündelte
 ALTCHA-Widget-Web-Component, Replay-Schutz und Schutz der vier
 WordPress-Kernformulare.</li>
 </ul>
-<h3 id="section-44">0.1.0</h3>
+<h3 id="section-45">0.1.0</h3>
 <ul>
 <li>Erstes Grundgerüst: Plugin-Bootstrap, Settings-API-Seite, gebündelte
 ALTCHA-Bibliothek (Composer + Strauss) und
