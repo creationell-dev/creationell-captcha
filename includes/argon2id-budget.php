@@ -146,7 +146,7 @@ function creationell_captcha_argon2id_worker_script(): string {
 
     $bound = creationell_captcha_argon2id_workers();
     if ( null !== $bound ) {
-        // Heuristic as in altcha 3.3.0: hc = hardwareConcurrency || 2;
+        // Heuristic as in altcha 3.3.0–3.5.0: hc = hardwareConcurrency || 2;
         // deviceMemory ≤ 4 → min( 4, hc ), else hc.
         $js .= sprintf(
             'if(window.$altcha&&window.$altcha.defaults){var cc_hc=navigator.hardwareConcurrency||2,cc_dm=navigator.deviceMemory||0,cc_h=cc_dm&&cc_dm<=4?Math.min(4,cc_hc):cc_hc;window.$altcha.defaults.set("workers",Math.max(1,Math.min(%d,cc_h)));}',
