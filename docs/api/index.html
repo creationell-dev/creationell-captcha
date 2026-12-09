@@ -143,6 +143,21 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="namespaces/default.html#constant_CREATIONELL_CAPTCHA_ABILITY_CATEGORY">CREATIONELL_CAPTCHA_ABILITY_CATEGORY</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;creationell-captcha&#039;                            </span>
+</dt>
+<dd>Ability-Kategorie. Kategorien sind global und die Registrierung ist
+FIRST-WINS, deshalb läuft sie über wp_has_ability_category().</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="namespaces/default.html#constant_CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE">CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;creationell-captcha/diagnose&#039;                            </span>
+</dt>
+<dd>Name der Ability.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREATIONELL_CAPTCHA_BASENAME">CREATIONELL_CAPTCHA_BASENAME</a>
     <span>
         &nbsp;: mixed&nbsp;= \plugin_basename(__FILE__)                            </span>
@@ -268,7 +283,7 @@ old 5-minute-bucket pair accepted (BK-4).</dd>
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREATIONELL_CAPTCHA_VERSION">CREATIONELL_CAPTCHA_VERSION</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;1.2.3&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;1.3.0&#039;                            </span>
 </dt>
 
     </dl>
@@ -282,6 +297,77 @@ old 5-minute-bucket pair accepted (BK-4).</dd>
 
 </h4>
 <dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_abilities_enabled">creationell_captcha_abilities_enabled()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Ob die Ability registriert werden soll.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_ability_capability_name">creationell_captcha_ability_capability_name()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Capability, die das Ausführen einer Ability verlangt — nach dem Filter.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_ability_user_can">creationell_captcha_ability_user_can()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Ob der aktuelle Benutzer eine Ability ausführen darf.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_ability_required_capabilities">creationell_captcha_ability_required_capabilities()</a>
+    <span>
+                                &nbsp;: array&lt;int, string&gt;    </span>
+</dt>
+<dd>Capabilities, die die Ability als `required_capabilities` deklariert
+(WordPress 7.2).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_ability_permission">creationell_captcha_ability_permission()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Permission-Callback von `creationell-captcha/diagnose`.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_ability_diagnose_result">creationell_captcha_ability_diagnose_result()</a>
+    <span>
+                                &nbsp;: array{healthy: bool, counts: array{ok: int, warn: int, error: int}, checks: list<array{id: string, label: string, status: string, message: string}>, plugin_version: string}    </span>
+</dt>
+<dd>Formt die Zeilen von Diagnostics::collect() in die Antwort der Ability.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_ability_diagnose">creationell_captcha_ability_diagnose()</a>
+    <span>
+                                &nbsp;: array&lt;string, mixed&gt;|<abbr title="\WP_Error">WP_Error</abbr>    </span>
+</dt>
+<dd>Execute-Callback von `creationell-captcha/diagnose`.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_get_ability_definitions">creationell_captcha_get_ability_definitions()</a>
+    <span>
+                                &nbsp;: array&lt;string, array&lt;string, mixed&gt;&gt;    </span>
+</dt>
+<dd>Die Registrierungsargumente jeder Ability.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_register_ability_category">creationell_captcha_register_ability_category()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Registriert die Kategorie, sofern kein anderes Plugin es schon getan hat.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_register_abilities">creationell_captcha_register_abilities()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Registriert die Abilities.</dd>
+
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_creationell_captcha_register_admin_menu">creationell_captcha_register_admin_menu()</a>
     <span>
@@ -1606,6 +1692,14 @@ gültiges UTF-8.</dd>
 <dd>Dritte und letzte Kürzungsstufe: zählt UTF-8-Startbytes.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_settings_notice">creationell_captcha_settings_notice()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Meldet eine Korrektur des Sanitizers an die Einstellungsseite — falls es sie
+in diesem Request gibt.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_creationell_captcha_sanitize_settings">creationell_captcha_sanitize_settings()</a>
     <span>
                                 &nbsp;: array&lt;string, mixed&gt;    </span>
@@ -1886,6 +1980,13 @@ write context pinned.</dd>
 <dd>Registers the widget script and — for Argon2id — its worker registration.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_widget_error_script">creationell_captcha_widget_error_script()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Inline JS that sets the widget&#039;s `formatError` via `$altcha.defaults`.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_creationell_captcha_safe_inline_css">creationell_captcha_safe_inline_css()</a>
     <span>
                                 &nbsp;: string    </span>
@@ -1967,6 +2068,97 @@ to: options, replay markers, transients, cron slots and the event-log table.</dd
             <a href="namespaces/default.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
 
         </h3>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_CREATIONELL_CAPTCHA_ABILITY_CATEGORY">
+        CREATIONELL_CAPTCHA_ABILITY_CATEGORY
+        <a href="namespaces/default.html#constant_CREATIONELL_CAPTCHA_ABILITY_CATEGORY" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">45</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Ability-Kategorie. Kategorien sind global und die Registrierung ist
+FIRST-WINS, deshalb läuft sie über wp_has_ability_category().</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">CREATIONELL_CAPTCHA_ABILITY_CATEGORY</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;creationell-captcha&#039;</span>
+</code>
+
+
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="constant_CREATIONELL_CAPTCHA_ABILITY_CATEGORY_tags">
+        Tags
+        <a href="namespaces/default.html#constant_CREATIONELL_CAPTCHA_ABILITY_CATEGORY_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE">
+        CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE
+        <a href="namespaces/default.html#constant_CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">37</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Name der Ability.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;creationell-captcha/diagnose&#039;</span>
+</code>
+
+
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="constant_CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE_tags">
+        Tags
+        <a href="namespaces/default.html#constant_CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    </article>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_CREATIONELL_CAPTCHA_BASENAME">
         CREATIONELL_CAPTCHA_BASENAME
@@ -2652,7 +2844,7 @@ old 5-minute-bucket pair accepted (BK-4).</p>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">CREATIONELL_CAPTCHA_VERSION</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;1.2.3&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;1.3.0&#039;</span>
 </code>
 
 
@@ -2670,6 +2862,587 @@ old 5-minute-bucket pair accepted (BK-4).</p>
             <a href="namespaces/default.html#functions" class="headerlink"><i class="fas fa-link"></i></a>
 
         </h3>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_abilities_enabled">
+        creationell_captcha_abilities_enabled()
+        <a href="namespaces/default.html#function_creationell_captcha_abilities_enabled" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">60</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Ob die Ability registriert werden soll.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_abilities_enabled</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+        <section class="phpdocumentor-description"><p>Nur ab WordPress 6.9 (die Abilities-API fehlt davor) und nur, solange der
+Filter <code class="prettyprint">creationell_captcha_register_abilities</code> nicht <code class="prettyprint">false</code> liefert. Der
+Filter wird beim Registrieren gelesen (<code class="prettyprint">wp_abilities_api_init</code>, frühestens
+während <code class="prettyprint">init</code>), ein Callback aus einem Plugin, einem MU-Plugin oder der
+functions.php des Themes greift also.</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_abilities_enabled_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_abilities_enabled_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>True, wenn registriert werden soll.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_ability_capability_name">
+        creationell_captcha_ability_capability_name()
+        <a href="namespaces/default.html#function_creationell_captcha_ability_capability_name" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">99</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Capability, die das Ausführen einer Ability verlangt — nach dem Filter.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_ability_capability_name</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ability</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+        <section class="phpdocumentor-description"><p>Die eine Stelle, an der der Capability-Filter gelesen wird: der
+Permission-Callback fragt sie bei jedem Aufruf ab, und ab WordPress 7.2 wird
+dieselbe Capability als <code class="prettyprint">required_capabilities</code> der Ability deklariert
+(creationell_captcha_ability_required_capabilities()).</p>
+<p>Ein leerer oder nur aus Leerzeichen bestehender Filterwert wird zu
+<code class="prettyprint">do_not_allow</code>. <code class="prettyprint">current_user_can( '' )</code> allein sperrt nicht alle: Auf
+Multisite hat ein Super-Admin in WP_User::has_cap() jede Capability, die
+map_meta_cap() nicht auf <code class="prettyprint">do_not_allow</code> abbildet — auch die leere.
+<code class="prettyprint">do_not_allow</code> verweigert der Kern auch ihm, und als nicht leerer String ist
+es ab 7.2 ein gültiger Eintrag für <code class="prettyprint">required_capabilities</code>.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ability</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Name der Ability.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_ability_capability_name_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_ability_capability_name_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Capability, nie leer.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_ability_user_can">
+        creationell_captcha_ability_user_can()
+        <a href="namespaces/default.html#function_creationell_captcha_ability_user_can" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">132</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Ob der aktuelle Benutzer eine Ability ausführen darf.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_ability_user_can</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ability</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ability</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Name der Ability.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_ability_user_can_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_ability_user_can_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>True, wenn der Benutzer die Capability hat.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_ability_required_capabilities">
+        creationell_captcha_ability_required_capabilities()
+        <a href="namespaces/default.html#function_creationell_captcha_ability_required_capabilities" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">158</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Capabilities, die die Ability als `required_capabilities` deklariert
+(WordPress 7.2).</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_ability_required_capabilities</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ability</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>Ab 7.2 prüft der Kern jede davon mit current_user_can() VOR dem
+Permission-Callback, und seine REST-Liste nennt sie, sodass ein Client nur die
+Abilities abfragen kann, die der aktuelle Benutzer ausführen darf
+(<code class="prettyprint">has_required_capabilities</code>). Der Wert ist die Capability, die der
+Permission-Callback prüft, einmal beim Registrieren gelesen; der
+Permission-Callback bleibt, beide müssen bestehen.</p>
+<p>Leer vor 7.2: WP_Ability kennt die Eigenschaft dort nicht und meldet sie über
+_doing_it_wrong(). Ab 7.2 nie leer und nie mit leerem Eintrag — der Kern
+verwürfe eine solche Liste und mit ihr die ganze Registrierung;
+creationell_captcha_ability_capability_name() liefert für einen leeren
+Filterwert <code class="prettyprint">do_not_allow</code>.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ability</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Name der Ability.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_ability_required_capabilities_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_ability_required_capabilities_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Capabilities, oder eine leere Liste.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_ability_permission">
+        creationell_captcha_ability_permission()
+        <a href="namespaces/default.html#function_creationell_captcha_ability_permission" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">174</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Permission-Callback von `creationell-captcha/diagnose`.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_ability_permission</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$input</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$input</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Validierte Eingabe, ungenutzt.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_ability_permission_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_ability_permission_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>True, wenn der aktuelle Benutzer die Ability ausführen darf.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_ability_diagnose_result">
+        creationell_captcha_ability_diagnose_result()
+        <a href="namespaces/default.html#function_creationell_captcha_ability_diagnose_result" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">192</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Formt die Zeilen von Diagnostics::collect() in die Antwort der Ability.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_ability_diagnose_result</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;int, array&lt;string, string&gt;&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$rows</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{healthy: bool, counts: array{ok: int, warn: int, error: int}, checks: list<array{id: string, label: string, status: string, message: string}>, plugin_version: string}</span></code>
+
+        <section class="phpdocumentor-description"><p>Reicht nur die vier bekannten Felder je Zeile weiter und nur die drei
+bekannten Status; eine Zeile mit anderem Status kann collect() nicht liefern,
+würde hier aber als <code class="prettyprint">error</code> gezählt statt die Ausgabeprüfung des Kerns zu
+verletzen (ein Verstoß gegen <code class="prettyprint">output_schema</code> lässt den Kern den ganzen Aufruf
+verwerfen).</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$rows</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, array&lt;string, string&gt;&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Zeilen aus Diagnostics::collect().</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_ability_diagnose_result_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_ability_diagnose_result_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{healthy: bool, counts: array{ok: int, warn: int, error: int}, checks: list<array{id: string, label: string, status: string, message: string}>, plugin_version: string}</span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_ability_diagnose">
+        creationell_captcha_ability_diagnose()
+        <a href="namespaces/default.html#function_creationell_captcha_ability_diagnose" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">236</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Execute-Callback von `creationell-captcha/diagnose`.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_ability_diagnose</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$input</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, mixed&gt;|<abbr title="\WP_Error">WP_Error</abbr></span></code>
+
+        <section class="phpdocumentor-description"><p>Geschwärzt (<code class="prettyprint">redact</code>), ohne den Filter <code class="prettyprint">creationell_captcha_doctor_checks</code>
+und ohne die Adresse des Aufrufers. Ein Throwable wird zu einem WP_Error mit
+Status 500: auf dem 6.9-Boden fängt der Kern es nicht ab (der Wrapper kam erst
+mit 7.0), es wäre dort ein Fatal.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$input</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Eingabe der Ability (ein leeres Objekt), ungenutzt.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_ability_diagnose_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_ability_diagnose_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, mixed&gt;|<abbr title="\WP_Error">WP_Error</abbr></span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Diagnose oder Fehler.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_get_ability_definitions">
+        creationell_captcha_get_ability_definitions()
+        <a href="namespaces/default.html#function_creationell_captcha_get_ability_definitions" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">267</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Die Registrierungsargumente jeder Ability.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_get_ability_definitions</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, array&lt;string, mixed&gt;&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>Liest keinen WordPress-Zustand und berührt keine Registry, damit die Tests
+die Form ohne WordPress prüfen können.</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_get_ability_definitions_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_get_ability_definitions_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, array&lt;string, mixed&gt;&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Name der Ability =&gt; Argumente.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_register_ability_category">
+        creationell_captcha_register_ability_category()
+        <a href="namespaces/default.html#function_creationell_captcha_register_ability_category" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">364</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Registriert die Kategorie, sofern kein anderes Plugin es schon getan hat.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_register_ability_category</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_register_ability_category_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_register_ability_category_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_register_abilities">
+        creationell_captcha_register_abilities()
+        <a href="namespaces/default.html#function_creationell_captcha_register_abilities" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">396</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Registriert die Abilities.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_register_abilities</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+        <section class="phpdocumentor-description"><p>wp_register_ability() liefert bei jedem Fehler null und meldet ihn nur über
+_doing_it_wrong(), auf einer Produktivseite also lautlos. Der Rückgabewert wird
+deshalb geprüft und ein Fehlschlag über das Debug-Log des Plugins gemeldet
+(nur bei WP_DEBUG).</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_register_abilities_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_register_abilities_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_register_admin_menu">
         creationell_captcha_register_admin_menu()
@@ -10625,6 +11398,97 @@ aus (<code class="prettyprint">creationell_captcha_truncate_setting_text()</code
 
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_settings_notice">
+        creationell_captcha_settings_notice()
+        <a href="namespaces/default.html#function_creationell_captcha_settings_notice" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1117</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Meldet eine Korrektur des Sanitizers an die Einstellungsseite — falls es sie
+in diesem Request gibt.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_settings_notice</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$code</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$type</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'warning'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+        <section class="phpdocumentor-description"><p><code class="prettyprint">add_settings_error()</code> lebt in wp-admin/includes/template.php. wp-admin und
+WP-CLI laden diese Datei, eine REST-, Cron- oder Frontend-Anfrage nicht. Bis
+1.2.3 rief der Sanitizer die Funktion ungeschützt auf; das war harmlos, solange
+er nur aus wp-admin und WP-CLI heraus lief. Seit Doctor-Check 9 (und damit die
+Ability <code class="prettyprint">creationell-captcha/diagnose</code>) ihn in einer REST-Anfrage zum Vergleich
+aufruft, hieß das: gespeicherte Einstellungen mit ungültigem JSON in
+„Übersetzungen überschreiben&quot;, einer verworfenen Listenzeile oder Argon2id ohne
+sodium → <code class="prettyprint">Call to undefined function add_settings_error()</code> — auf WordPress 6.9
+ein Fatal, ab 7.0 ein WP_Error statt der Diagnose.</p>
+<p>Gelöst hier, an der Wurzel, und nicht durch Nachladen von template.php im
+Aufrufer: der Sanitizer ist laut seinem eigenen Vertrag seiteneffektfrei und
+für lesende Aufrufer benutzbar, also darf er nicht von einer wp-admin-Datei
+abhängen — gleich, wer ihn ruft. Ein Nachladen in der Diagnose hätte nur diesen
+einen Aufrufer geheilt und ein Stück wp-admin in jede REST-Anfrage gezogen.</p>
+<p>Ohne Einstellungsseite gibt es niemanden, dem der Hinweis angezeigt würde; er
+entfällt dann still. Das ist dieselbe Wirkung wie bisher unter WP-CLI, wo
+<code class="prettyprint">add_settings_error()</code> zwar existiert, die Meldung aber nie ausgegeben wird —
+die CLI-Befehle melden ihre Korrekturen selbst (Rückprüfung am gespeicherten
+Stand).</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$code</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Kennung des Hinweises.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$message</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Hinweistext.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$type</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">'warning'</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Hinweistyp (<code class="prettyprint">warning</code>, <code class="prettyprint">error</code>, <code class="prettyprint">success</code>, <code class="prettyprint">info</code>).</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_creationell_captcha_settings_notice_tags">
+        Tags
+        <a href="namespaces/default.html#function_creationell_captcha_settings_notice_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.3.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_sanitize_settings">
         creationell_captcha_sanitize_settings()
         <a href="namespaces/default.html#function_creationell_captcha_sanitize_settings" class="headerlink"><i class="fas fa-link"></i></a>
@@ -10633,7 +11497,7 @@ aus (<code class="prettyprint">creationell_captcha_truncate_setting_text()</code
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1104</span>
+    <span class="phpdocumentor-element-found-in__line">1142</span>
 
     </aside>
 
@@ -10696,7 +11560,7 @@ aktuellen Feldspezifikation (voller Werksreset).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1551</span>
+    <span class="phpdocumentor-element-found-in__line">1582</span>
 
     </aside>
 
@@ -10752,7 +11616,7 @@ schreiben kann, hat die Site ohnehin in der Hand.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1601</span>
+    <span class="phpdocumentor-element-found-in__line">1632</span>
 
     </aside>
 
@@ -10826,7 +11690,7 @@ fehlgeschlagener Schreibvorgang.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1612</span>
+    <span class="phpdocumentor-element-found-in__line">1643</span>
 
     </aside>
 
@@ -10852,7 +11716,7 @@ fehlgeschlagener Schreibvorgang.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1619</span>
+    <span class="phpdocumentor-element-found-in__line">1650</span>
 
     </aside>
 
@@ -10878,7 +11742,7 @@ fehlgeschlagener Schreibvorgang.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1635</span>
+    <span class="phpdocumentor-element-found-in__line">1666</span>
 
     </aside>
 
@@ -10907,7 +11771,7 @@ it, image rendering cannot work and the trigger logic stays disabled.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1655</span>
+    <span class="phpdocumentor-element-found-in__line">1686</span>
 
     </aside>
 
@@ -10933,7 +11797,7 @@ it, image rendering cannot work and the trigger logic stays disabled.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1662</span>
+    <span class="phpdocumentor-element-found-in__line">1693</span>
 
     </aside>
 
@@ -10959,7 +11823,7 @@ it, image rendering cannot work and the trigger logic stays disabled.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1672</span>
+    <span class="phpdocumentor-element-found-in__line">1703</span>
 
     </aside>
 
@@ -10988,7 +11852,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1689</span>
+    <span class="phpdocumentor-element-found-in__line">1720</span>
 
     </aside>
 
@@ -11014,7 +11878,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1696</span>
+    <span class="phpdocumentor-element-found-in__line">1727</span>
 
     </aside>
 
@@ -11040,7 +11904,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1703</span>
+    <span class="phpdocumentor-element-found-in__line">1734</span>
 
     </aside>
 
@@ -11066,7 +11930,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1710</span>
+    <span class="phpdocumentor-element-found-in__line">1741</span>
 
     </aside>
 
@@ -11092,7 +11956,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1717</span>
+    <span class="phpdocumentor-element-found-in__line">1748</span>
 
     </aside>
 
@@ -11118,7 +11982,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1724</span>
+    <span class="phpdocumentor-element-found-in__line">1755</span>
 
     </aside>
 
@@ -11144,7 +12008,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1731</span>
+    <span class="phpdocumentor-element-found-in__line">1762</span>
 
     </aside>
 
@@ -11170,7 +12034,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1738</span>
+    <span class="phpdocumentor-element-found-in__line">1769</span>
 
     </aside>
 
@@ -11196,7 +12060,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1747</span>
+    <span class="phpdocumentor-element-found-in__line">1778</span>
 
     </aside>
 
@@ -11234,7 +12098,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1896</span>
+    <span class="phpdocumentor-element-found-in__line">1927</span>
 
     </aside>
 
@@ -11276,7 +12140,7 @@ description doubles as a hint.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1912</span>
+    <span class="phpdocumentor-element-found-in__line">1943</span>
 
     </aside>
 
@@ -11311,7 +12175,7 @@ denselben Stand meinen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/settings.php"><a href="files/includes-settings.html"><abbr title="includes/settings.php">settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1928</span>
+    <span class="phpdocumentor-element-found-in__line">1959</span>
 
     </aside>
 
@@ -11924,6 +12788,61 @@ nirgends mehr gelesen (siehe Docblock der Migration).</p>
     
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_widget_error_script">
+        creationell_captcha_widget_error_script()
+        <a href="namespaces/default.html#function_creationell_captcha_widget_error_script" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">102</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Inline JS that sets the widget&#039;s `formatError` via `$altcha.defaults`.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_widget_error_script</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+        <section class="phpdocumentor-description"><p>Since altcha 3.6.0 the widget shows the raw English message of a failed
+request (<code class="prettyprint">Error: Server responded with 401 - invalid_code</code>) instead of its
+translated <code class="prettyprint">error</code> string — unless <code class="prettyprint">formatError</code> is configured: then it
+shows that function's return value, and falls back to <code class="prettyprint">strings.error</code>
+(the locale bundle's text or the admin's strings override) when it returns
+null. Source: altcha 3.8.0, dist/main/altcha.umd.cjs — <code class="prettyprint">requestJson()</code>
+wraps every failure in a <code class="prettyprint">RequestError</code> carrying the original message,
+<code class="prettyprint">validateResponse()</code> builds <code class="prettyprint">Server responded with ${status} - ${json.error}</code>, <code class="prettyprint">setError()</code> stores <code class="prettyprint">formatError(err) || null</code>, and the
+template renders <code class="prettyprint">errorMessage || strings.error</code>.</p>
+<p>The function maps the two errors of the image-code stage
+(includes/code-challenge.php: 401 <code class="prettyprint">invalid_code</code>, 410 <code class="prettyprint">token_expired</code>) to
+texts of their own and returns null for everything else, so all other
+failures (rate limit, firewall, network) show the familiar error text again.
+It depends on the upstream message format — checked when vendoring a new
+widget (DEVELOPMENT.md §3) and pinned by tests/test-widget-format-error.php.</p>
+<p>Functions cannot travel in the <code class="prettyprint">configuration</code> JSON attribute, hence the
+defaults store; a <code class="prettyprint">formatError</code> a site sets via <code class="prettyprint">widget.configure()</code> still
+wins (user configuration is merged after the defaults). Shared by the form
+widget (wp_add_inline_script 'after') and the under-attack interstitial
+(<head>, right after the widget bundle).</p>
+</section>
+
+    
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>JS; never empty.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_safe_inline_css">
         creationell_captcha_safe_inline_css()
         <a href="namespaces/default.html#function_creationell_captcha_safe_inline_css" class="headerlink"><i class="fas fa-link"></i></a>
@@ -11932,7 +12851,7 @@ nirgends mehr gelesen (siehe Docblock der Migration).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">81</span>
+    <span class="phpdocumentor-element-found-in__line">144</span>
 
     </aside>
 
@@ -11990,7 +12909,7 @@ davon sicher sein.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">115</span>
+    <span class="phpdocumentor-element-found-in__line">178</span>
 
     </aside>
 
@@ -12029,7 +12948,7 @@ emitted as empty-string values per HTML5 convention.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">304</span>
+    <span class="phpdocumentor-element-found-in__line">395</span>
 
     </aside>
 
@@ -12055,7 +12974,7 @@ emitted as empty-string values per HTML5 convention.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">316</span>
+    <span class="phpdocumentor-element-found-in__line">407</span>
 
     </aside>
 
@@ -12100,7 +13019,7 @@ integrations, which read the payload from their plugin's submission data.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">339</span>
+    <span class="phpdocumentor-element-found-in__line">430</span>
 
     </aside>
 
@@ -12133,7 +13052,7 @@ nonce applies here.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">352</span>
+    <span class="phpdocumentor-element-found-in__line">443</span>
 
     </aside>
 
@@ -12162,7 +13081,7 @@ the <form> element so the hidden <code class="prettyprint">altcha</code> field i
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">367</span>
+    <span class="phpdocumentor-element-found-in__line">458</span>
 
     </aside>
 
@@ -12202,7 +13121,7 @@ auto-inject buffer).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">379</span>
+    <span class="phpdocumentor-element-found-in__line">470</span>
 
     </aside>
 

@@ -271,7 +271,7 @@ get_option/update_option round-trip per counter table, regardless of N.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Creationell-Captcha-Analytics.html#method_clear_events">clear_events()</a>
     <span>
-                                &nbsp;: int    </span>
+                                &nbsp;: int|null    </span>
 </dt>
 <dd>Deletes every row from the event-log table.</dd>
 
@@ -331,7 +331,7 @@ options table.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Creationell-Captcha-Analytics.html#method_prune_events">prune_events()</a>
     <span>
-                                &nbsp;: int    </span>
+                                &nbsp;: int|null    </span>
 </dt>
 <dd>Deletes event-log rows older than the configured retention period.</dd>
 
@@ -923,7 +923,7 @@ loaded, which is exactly the neighbourhood where it would go off.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">503</span>
+    <span class="phpdocumentor-element-found-in__line">516</span>
 
     </aside>
 
@@ -931,12 +931,16 @@ loaded, which is exactly the neighbourhood where it would go off.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">clear_events</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+                    <span class="phpdocumentor-signature__name">clear_events</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int|null</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
     
-    
+        <section class="phpdocumentor-description"><p>Null bei einem Datenbankfehler — aus demselben Grund wie bei
+prune_events(): ein <code class="prettyprint">(int) false</code> meldete „0 Einträge gelöscht.&quot; mit
+Exit 0, obwohl nichts gelöscht wurde.</p>
+</section>
+
     
     
 
@@ -944,9 +948,9 @@ loaded, which is exactly the neighbourhood where it would go off.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">int</span>
+        <span class="phpdocumentor-signature__response_type">int|null</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>Number of rows deleted.</p>
+                <section class="phpdocumentor-description"><p>Number of rows deleted, or null on a database error.</p>
 </section>
 
             </section>
@@ -966,7 +970,7 @@ loaded, which is exactly the neighbourhood where it would go off.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">792</span>
+    <span class="phpdocumentor-element-found-in__line">807</span>
 
     </aside>
 
@@ -1017,7 +1021,7 @@ loaded, which is exactly the neighbourhood where it would go off.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">425</span>
+    <span class="phpdocumentor-element-found-in__line">434</span>
 
     </aside>
 
@@ -1082,7 +1086,7 @@ regardless of the kill switch as the way out.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">604</span>
+    <span class="phpdocumentor-element-found-in__line">619</span>
 
     </aside>
 
@@ -1118,7 +1122,7 @@ repeatedly.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">571</span>
+    <span class="phpdocumentor-element-found-in__line">586</span>
 
     </aside>
 
@@ -1231,7 +1235,7 @@ numbers ever had to be exact.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">678</span>
+    <span class="phpdocumentor-element-found-in__line">693</span>
 
     </aside>
 
@@ -1270,7 +1274,7 @@ numbers ever had to be exact.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">689</span>
+    <span class="phpdocumentor-element-found-in__line">704</span>
 
     </aside>
 
@@ -1309,7 +1313,7 @@ numbers ever had to be exact.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">377</span>
+    <span class="phpdocumentor-element-found-in__line">384</span>
 
     </aside>
 
@@ -1317,12 +1321,19 @@ numbers ever had to be exact.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">prune_events</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+                    <span class="phpdocumentor-signature__name">prune_events</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int|null</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
     
-    
+        <section class="phpdocumentor-description"><p>Null bei einem Datenbankfehler. <code class="prettyprint">$wpdb-&gt;query()</code> liefert dann <code class="prettyprint">false</code>;
+bis 1.2.3 machte ein <code class="prettyprint">(int)</code> daraus 0, und <code class="prettyprint">wp creacaptcha log prune</code>
+meldete „0 abgelaufene Einträge entfernt.&quot; mit Exit 0 — ein
+fehlgeschlagenes Löschen sah aus wie ein Lauf, bei dem nichts abgelaufen
+war. Bei einem Event-Log mit IP-Adressen ist das die Aussage, auf die
+sich ein Betreiber für die Aufbewahrungsfrist verlässt.</p>
+</section>
+
     
     
 
@@ -1330,9 +1341,9 @@ numbers ever had to be exact.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">int</span>
+        <span class="phpdocumentor-signature__response_type">int|null</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>Number of rows deleted.</p>
+                <section class="phpdocumentor-description"><p>Number of rows deleted, or null on a database error.</p>
 </section>
 
             </section>
@@ -1352,7 +1363,7 @@ numbers ever had to be exact.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">768</span>
+    <span class="phpdocumentor-element-found-in__line">783</span>
 
     </aside>
 
@@ -1466,7 +1477,7 @@ writes a table row. Never fatals.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">442</span>
+    <span class="phpdocumentor-element-found-in__line">451</span>
 
     </aside>
 
@@ -1503,7 +1514,7 @@ ensure_prune_schedule()) or when the table does not exist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">467</span>
+    <span class="phpdocumentor-element-found-in__line">476</span>
 
     </aside>
 
@@ -1634,7 +1645,7 @@ value and prunes buckets older than the retention window.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">701</span>
+    <span class="phpdocumentor-element-found-in__line">716</span>
 
     </aside>
 
@@ -1779,7 +1790,7 @@ value and prunes buckets older than the retention window.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">494</span>
+    <span class="phpdocumentor-element-found-in__line">503</span>
 
     </aside>
 
@@ -1823,7 +1834,7 @@ keep a memo key correct.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">538</span>
+    <span class="phpdocumentor-element-found-in__line">553</span>
 
     </aside>
 
@@ -1884,7 +1895,7 @@ request path&quot;, which is what actually happened.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">649</span>
+    <span class="phpdocumentor-element-found-in__line">664</span>
 
     </aside>
 
@@ -2085,7 +2096,7 @@ toggle on. The event log as a whole is opt-in and bounded by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-analytics.php"><a href="files/includes-class-analytics.html"><abbr title="includes/class-analytics.php">class-analytics.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">594</span>
+    <span class="phpdocumentor-element-found-in__line">609</span>
 
     </aside>
 

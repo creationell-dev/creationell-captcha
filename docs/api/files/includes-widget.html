@@ -147,6 +147,13 @@
 <dd>Registers the widget script and — for Argon2id — its worker registration.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_widget_error_script">creationell_captcha_widget_error_script()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Inline JS that sets the widget&#039;s `formatError` via `$altcha.defaults`.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_creationell_captcha_safe_inline_css">creationell_captcha_safe_inline_css()</a>
     <span>
                                 &nbsp;: string    </span>
@@ -242,6 +249,61 @@ script as a side effect.</dd>
     
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_widget_error_script">
+        creationell_captcha_widget_error_script()
+        <a href="namespaces/default.html#function_creationell_captcha_widget_error_script" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">102</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Inline JS that sets the widget&#039;s `formatError` via `$altcha.defaults`.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_widget_error_script</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+        <section class="phpdocumentor-description"><p>Since altcha 3.6.0 the widget shows the raw English message of a failed
+request (<code class="prettyprint">Error: Server responded with 401 - invalid_code</code>) instead of its
+translated <code class="prettyprint">error</code> string — unless <code class="prettyprint">formatError</code> is configured: then it
+shows that function's return value, and falls back to <code class="prettyprint">strings.error</code>
+(the locale bundle's text or the admin's strings override) when it returns
+null. Source: altcha 3.8.0, dist/main/altcha.umd.cjs — <code class="prettyprint">requestJson()</code>
+wraps every failure in a <code class="prettyprint">RequestError</code> carrying the original message,
+<code class="prettyprint">validateResponse()</code> builds <code class="prettyprint">Server responded with ${status} - ${json.error}</code>, <code class="prettyprint">setError()</code> stores <code class="prettyprint">formatError(err) || null</code>, and the
+template renders <code class="prettyprint">errorMessage || strings.error</code>.</p>
+<p>The function maps the two errors of the image-code stage
+(includes/code-challenge.php: 401 <code class="prettyprint">invalid_code</code>, 410 <code class="prettyprint">token_expired</code>) to
+texts of their own and returns null for everything else, so all other
+failures (rate limit, firewall, network) show the familiar error text again.
+It depends on the upstream message format — checked when vendoring a new
+widget (DEVELOPMENT.md §3) and pinned by tests/test-widget-format-error.php.</p>
+<p>Functions cannot travel in the <code class="prettyprint">configuration</code> JSON attribute, hence the
+defaults store; a <code class="prettyprint">formatError</code> a site sets via <code class="prettyprint">widget.configure()</code> still
+wins (user configuration is merged after the defaults). Shared by the form
+widget (wp_add_inline_script 'after') and the under-attack interstitial
+(<head>, right after the widget bundle).</p>
+</section>
+
+    
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>JS; never empty.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_safe_inline_css">
         creationell_captcha_safe_inline_css()
         <a href="namespaces/default.html#function_creationell_captcha_safe_inline_css" class="headerlink"><i class="fas fa-link"></i></a>
@@ -250,7 +312,7 @@ script as a side effect.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">81</span>
+    <span class="phpdocumentor-element-found-in__line">144</span>
 
     </aside>
 
@@ -308,7 +370,7 @@ davon sicher sein.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">115</span>
+    <span class="phpdocumentor-element-found-in__line">178</span>
 
     </aside>
 
@@ -347,7 +409,7 @@ emitted as empty-string values per HTML5 convention.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">304</span>
+    <span class="phpdocumentor-element-found-in__line">395</span>
 
     </aside>
 
@@ -373,7 +435,7 @@ emitted as empty-string values per HTML5 convention.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">316</span>
+    <span class="phpdocumentor-element-found-in__line">407</span>
 
     </aside>
 
@@ -418,7 +480,7 @@ integrations, which read the payload from their plugin's submission data.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">339</span>
+    <span class="phpdocumentor-element-found-in__line">430</span>
 
     </aside>
 
@@ -451,7 +513,7 @@ nonce applies here.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">352</span>
+    <span class="phpdocumentor-element-found-in__line">443</span>
 
     </aside>
 
@@ -480,7 +542,7 @@ the <form> element so the hidden <code class="prettyprint">altcha</code> field i
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">367</span>
+    <span class="phpdocumentor-element-found-in__line">458</span>
 
     </aside>
 
@@ -520,7 +582,7 @@ auto-inject buffer).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">379</span>
+    <span class="phpdocumentor-element-found-in__line">470</span>
 
     </aside>
 
@@ -578,6 +640,7 @@ submitted with the form.</p>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_verify_payload">creationell_captcha_verify_payload()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_verify_request">creationell_captcha_verify_request()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_widget">creationell_captcha_widget()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_creationell_captcha_widget_error_script">creationell_captcha_widget_error_script()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_widget_shortcode">creationell_captcha_widget_shortcode()</a></li>
                                             </ul>
                 </li>

@@ -133,13 +133,11 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">23</span>
+    <span class="phpdocumentor-element-found-in__line">27</span>
 
     </aside>
 
-            <p class="phpdocumentor-summary">Manages one list-type setting — IP block/allow list, UA block list or the
-interceptor path list. The same class backs the blocklist, allowlist,
-ua-blocklist and paths command namespaces.</p>
+            <p class="phpdocumentor-summary">Manages the entries of one CreaCaptcha list setting.</p>
 
 
 
@@ -211,6 +209,13 @@ ua-blocklist and paths command namespaces.</p>
 <dd>Empties the list.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Creationell-Captcha-CLI-List-Command.html#method_entry_reject_reason">entry_reject_reason()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>A human-readable reason why normalise_entry() refused this value.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Creationell-Captcha-CLI-List-Command.html#method_list_entries">list_entries()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -218,18 +223,11 @@ ua-blocklist and paths command namespaces.</p>
 <dd>Prints the current list entries.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Creationell-Captcha-CLI-List-Command.html#method_normalise">normalise()</a>
+    <a class="" href="classes/Creationell-Captcha-CLI-List-Command.html#method_normalise_entry">normalise_entry()</a>
     <span>
                                 &nbsp;: string|null    </span>
 </dt>
 <dd>Validates and normalises one entry; returns null when invalid.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Creationell-Captcha-CLI-List-Command.html#method_reject_reason">reject_reason()</a>
-    <span>
-                                &nbsp;: string    </span>
-</dt>
-<dd>A human-readable reason why normalise() refused this value.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Creationell-Captcha-CLI-List-Command.html#method_remove">remove()</a>
@@ -299,7 +297,7 @@ as it is stored afterwards.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">28</span>
+    <span class="phpdocumentor-element-found-in__line">32</span>
 
     </aside>
 
@@ -337,7 +335,7 @@ as it is stored afterwards.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">34</span>
+    <span class="phpdocumentor-element-found-in__line">38</span>
 
     </aside>
 
@@ -381,7 +379,7 @@ as it is stored afterwards.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">41</span>
+    <span class="phpdocumentor-element-found-in__line">45</span>
 
     </aside>
 
@@ -437,7 +435,7 @@ as it is stored afterwards.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">67</span>
+    <span class="phpdocumentor-element-found-in__line">76</span>
 
     </aside>
 
@@ -450,16 +448,21 @@ as it is stored afterwards.</dd>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Nach dem Schreiben wird die Liste erneut gelesen und mit der Absicht
-verglichen. Exit-Code 1, wenn mindestens ein Eingabewert abgelehnt wurde
-(ungültig oder Liste voll) oder wenn ein Eintrag beim Speichern verworfen
-wurde; Exit-Code 0 nur, wenn jeder angenommene Eintrag danach wirklich in
-der Liste steht.</p>
+        <section class="phpdocumentor-description"><p>After saving, the list is read back and compared with the request.
+Exits with code 1 if at least one entry was rejected (invalid or list
+full) or was dropped while saving; exits with code 0 only if every
+accepted entry is actually in the list afterwards.</p>
 <h2>OPTIONS</h2>
 <p><entry>...
-: One or more entries to add.</p>
+: One or more entries to add. WP-CLI reads an entry that starts with
+&quot;-&quot; as an option instead of an entry: &quot;--x&quot; always, &quot;-x&quot; and &quot;-x=...&quot;
+(one hyphen, one letter) since WP-CLI 3. With WP-CLI 3, put such
+entries after &quot;--&quot;, which ends the options. WP-CLI 2.x has no such
+separator: there &quot;--&quot; would itself be an entry, and &quot;-x&quot; arrives as an
+entry anyway.</p>
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creacaptcha blocklist add 203.0.113.4 203.0.113.0/24
+wp creacaptcha ua-blocklist add -- -x
 </code></pre>
 </section>
 
@@ -505,7 +508,7 @@ der Liste steht.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">259</span>
+    <span class="phpdocumentor-element-found-in__line">269</span>
 
     </aside>
 
@@ -558,6 +561,80 @@ der Liste steht.</p>
         class="phpdocumentor-element
             -method
             -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_entry_reject_reason">
+        entry_reject_reason()
+        <a href="classes/Creationell-Captcha-CLI-List-Command.html#method_entry_reject_reason" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">410</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">A human-readable reason why normalise_entry() refused this value.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">entry_reject_reason</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$validation</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$raw</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Die Begründungen benennen jeweils die Regel, an der die Prüfung
+scheitert — „ist kein gültiger Eintrag&quot; sagte dem Aufrufer nichts.
+Öffentlich und statisch aus demselben Grund wie normalise_entry().</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$key</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Settings-Schlüssel der Liste (die Begründung für
+Präfixlänge 0 hängt von der Liste ab).</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$validation</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Validierungstyp der Liste.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$raw</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Raw entry value.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_list_entries">
@@ -568,7 +645,7 @@ der Liste steht.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">221</span>
+    <span class="phpdocumentor-element-found-in__line">231</span>
 
     </aside>
 
@@ -636,17 +713,17 @@ der Liste steht.</p>
         class="phpdocumentor-element
             -method
             -public
-                                                        "
+                                    -static                    "
 >
-    <h4 class="phpdocumentor-element__name" id="method_normalise">
-        normalise()
-        <a href="classes/Creationell-Captcha-CLI-List-Command.html#method_normalise" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_normalise_entry">
+        normalise_entry()
+        <a href="classes/Creationell-Captcha-CLI-List-Command.html#method_normalise_entry" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">351</span>
+    <span class="phpdocumentor-element-found-in__line">372</span>
 
     </aside>
 
@@ -654,7 +731,7 @@ der Liste steht.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">normalise</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$raw</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">normalise_entry</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$validation</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$raw</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -662,10 +739,27 @@ der Liste steht.</p>
         <section class="phpdocumentor-description"><p>Öffentlich, weil dies die Validierungs-Nahtstelle der CLI ist und der
 Ebene-2-Test genau sie prüfen muss (CLI-1). Kein Aufrufer außerhalb
 dieser Klasse und der Tests benutzt sie.</p>
+<p>STATISCH, und das ist tragend: WP-CLI macht aus JEDER öffentlichen,
+nicht statischen Methode einer Befehlsklasse, deren Name nicht mit „__&quot;
+beginnt, einen Unterbefehl (<code class="prettyprint">CommandFactory::is_good_method()</code>, in
+WP-CLI 2.12 und 3.0.1 gleich). Bis 1.2.3 hieß diese Methode
+<code class="prettyprint">normalise()</code> und war eine Instanzmethode — <code class="prettyprint">wp creacaptcha blocklist normalise &lt;wert&gt;</code> war damit ein aufrufbarer, undokumentierter
+Unterbefehl (ebenso <code class="prettyprint">reject-reason</code>) in jeder der Listen-Gruppen.
+<code class="prettyprint">tests/test-cli-subcommand-surface.php</code> hält die Menge der Unterbefehle
+je Klasse fest.</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$validation</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Validierungstyp der Liste (<code class="prettyprint">ip</code>, <code class="prettyprint">action</code>, <code class="prettyprint">cookie</code>, <code class="prettyprint">text</code>).</p>
+</section>
+
+            </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$raw</span>
                 : <span class="phpdocumentor-argument-list__argument__type">string</span>
@@ -693,61 +787,6 @@ dieser Klasse und der Tests benutzt sie.</p>
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_reject_reason">
-        reject_reason()
-        <a href="classes/Creationell-Captcha-CLI-List-Command.html#method_reject_reason" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">386</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">A human-readable reason why normalise() refused this value.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">reject_reason</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$raw</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-        <section class="phpdocumentor-description"><p>Die Begründungen benennen jeweils die Regel, an der die Prüfung
-scheitert — „ist kein gültiger Eintrag&quot; sagte dem Aufrufer nichts.
-Öffentlich aus demselben Grund wie normalise().</p>
-</section>
-
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$raw</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Raw entry value.</p>
-</section>
-
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">string</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
     <h4 class="phpdocumentor-element__name" id="method_remove">
         remove()
         <a href="classes/Creationell-Captcha-CLI-List-Command.html#method_remove" class="headerlink"><i class="fas fa-link"></i></a>
@@ -756,7 +795,7 @@ scheitert — „ist kein gültiger Eintrag&quot; sagte dem Aufrufer nichts.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">164</span>
+    <span class="phpdocumentor-element-found-in__line">174</span>
 
     </aside>
 
@@ -769,14 +808,15 @@ scheitert — „ist kein gültiger Eintrag&quot; sagte dem Aufrufer nichts.
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Exit-Code 1, wenn ein zu entfernender Eintrag nach dem Schreiben noch in
-der Liste steht. Ein Eintrag, der gar nicht in der Liste war, ist kein
-Fehler (unverändertes Verhalten).</p>
+        <section class="phpdocumentor-description"><p>Exits with code 1 if an entry to be removed is still in the list after
+saving. An entry that was not in the list is not an error.</p>
 <h2>OPTIONS</h2>
 <p><entry>...
-: One or more entries to remove.</p>
+: One or more entries to remove. With WP-CLI 3, an entry that starts
+with &quot;-&quot; goes after &quot;--&quot; (see <code class="prettyprint">add</code>).</p>
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creacaptcha blocklist remove 203.0.113.4
+wp creacaptcha ua-blocklist remove -- -x
 </code></pre>
 </section>
 
@@ -822,7 +862,7 @@ Fehler (unverändertes Verhalten).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">284</span>
+    <span class="phpdocumentor-element-found-in__line">294</span>
 
     </aside>
 
@@ -864,7 +904,7 @@ request-lokalen Settings-Cache.</p>
         class="phpdocumentor-element
             -method
             -private
-                                                        "
+                                    -static                    "
 >
     <h4 class="phpdocumentor-element__name" id="method_prefix_zero_reject_reason">
         prefix_zero_reject_reason()
@@ -874,7 +914,7 @@ request-lokalen Settings-Cache.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">444</span>
+    <span class="phpdocumentor-element-found-in__line">470</span>
 
     </aside>
 
@@ -883,19 +923,31 @@ request-lokalen Settings-Cache.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">prefix_zero_reject_reason</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">prefix_zero_reject_reason</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
     
         <section class="phpdocumentor-description"><p><code class="prettyprint">creationell_captcha_is_valid_ip_or_cidr()</code> (die Wurzelfunktion, die
-<code class="prettyprint">normalise()</code> für den Typ 'ip' aufruft) lehnt Präfixlänge 0 für jede
+<code class="prettyprint">normalise_entry()</code> für den Typ 'ip' aufruft) lehnt Präfixlänge 0 für jede
 'ip'-Liste einheitlich ab; nur der ERKLÄRENDE TEXT muss zur jeweiligen
 Liste passen, sonst behauptet die Meldung eine Wirkung, die für diese
 Liste gar nicht zutrifft.</p>
 </section>
 
-    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$key</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Settings-Schlüssel der Liste.</p>
+</section>
+
+            </dd>
+            </dl>
+
     
 
         
@@ -920,7 +972,7 @@ Liste gar nicht zutrifft.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">327</span>
+    <span class="phpdocumentor-element-found-in__line">337</span>
 
     </aside>
 
@@ -991,7 +1043,7 @@ erfolgreich — deshalb Warnung, kein Fehler.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-list-command.php"><a href="files/includes-cli-class-cli-list-command.html"><abbr title="includes/cli/class-cli-list-command.php">class-cli-list-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">304</span>
+    <span class="phpdocumentor-element-found-in__line">314</span>
 
     </aside>
 
@@ -1072,9 +1124,9 @@ Formular-Semantik (requires-Rückschreibung) umstellt.</p>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_add">add()</a></li>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_clear">clear()</a></li>
+                                            <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_entry_reject_reason">entry_reject_reason()</a></li>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_list_entries">list_entries()</a></li>
-                                            <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_normalise">normalise()</a></li>
-                                            <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_reject_reason">reject_reason()</a></li>
+                                            <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_normalise_entry">normalise_entry()</a></li>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_remove">remove()</a></li>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_current">current()</a></li>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-List-Command.html#method_prefix_zero_reject_reason">prefix_zero_reject_reason()</a></li>

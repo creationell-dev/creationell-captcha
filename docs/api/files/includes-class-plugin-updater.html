@@ -109,86 +109,62 @@
     <article class="phpdocumentor-element -file">
         <h2 class="phpdocumentor-content__title">class-plugin-updater.php</h2>
 
-            <p class="phpdocumentor-summary">CreaCaptcha Plugin Updater – GitHub Self-Hosted Updates</p>
+            <p class="phpdocumentor-summary">Creationell Plugin Updater – GitHub Self-Hosted Updates</p>
 
         
-            <section class="phpdocumentor-description"><p>Adapted from the &quot;JPKCom Plugin Updater&quot; class, authored and externally
-maintained by Jean Pierre Kolb (jpk@jpkc.com) across several of his
-open-source WordPress-plugin projects (originally vendored from
-<code class="prettyprint">jpkcom-post-filter/includes/class-plugin-updater.php</code>). When porting
-updates or bug-fixes upstream/downstream, treat the version in this
-file as a downstream copy of that shared codebase.</p>
-<p>Plugin-local changes vs. the shared upstream:</p>
+            <section class="phpdocumentor-description"><p>Self-hosted update mechanism for the WordPress plugins of creationell® that
+are released through <code class="prettyprint">github.com/creationell-dev</code>. It integrates with the
+WordPress plugin update system and provides:</p>
 <ul>
-<li>Namespace renamed <code class="prettyprint">JPKComPostFilterGitUpdate</code> → <code class="prettyprint">Creationell\Captcha\GitUpdate</code></li>
-<li>Class renamed <code class="prettyprint">JPKComGitPluginUpdater</code> → <code class="prettyprint">CreationellCaptchaGitPluginUpdater</code></li>
-<li>Contributors entries include <code class="prettyprint">display_name</code> (WP core expects it in the
-plugin-information popup; fix pending upstream port)</li>
-<li>no_update entries include <code class="prettyprint">new_version</code>/<code class="prettyprint">package</code>/<code class="prettyprint">tested</code>/<code class="prettyprint">requires_php</code>
-(WP-CLI reads new_version in <code class="prettyprint">wp plugin list</code>; fix pending upstream port)</li>
-<li>Security audit Modul 27 (all worth porting upstream, LK-1 … LK-7):
-the verified download is handed to the installer instead of being thrown
-away and fetched a second time; a missing/malformed checksum aborts the
-update instead of skipping the gate; package URLs must be https; the
-package is matched to this plugin by identity, not by a slug substring;
-failed manifest fetches are negatively cached; the manifest is size- and
-schema-checked before it is cached AND again after it is read back from
-the cache (W3-14: the transient outlives the plugin update that
-introduced the check); contributor URLs are validated.
-<code class="prettyprint">sprintf()</code> calls no longer pass <code class="prettyprint">values:</code> as a named argument (that is an
-ArgumentCountError at runtime, not a syntax error), and the manifest
-fields that reach a sanitiser which is <em>not</em> type-safe are bounded to a
-string first (<code class="prettyprint">manifest_string()</code>): <code class="prettyprint">array_map()</code> over a missing
-<code class="prettyprint">requires_plugins</code>, <code class="prettyprint">trim()</code> over non-string <code class="prettyprint">tags</code> entries, in
-<code class="prettyprint">plugin_info()</code> additionally sections / readme_html / slug / author /
-author_profile / homepage / license_uri, and in <code class="prettyprint">check_update()</code> the icon
-URL of both the update and the no_update entry. The remaining
-manifest-fed calls are covered by one of three mechanisms: the sanitiser
-itself (<code class="prettyprint">sanitize_text_field()</code>, <code class="prettyprint">wp_http_validate_url()</code>,
-<code class="prettyprint">sanitize_key()</code> all return ''/false for array and object), an
-<code class="prettyprint">is_string()</code> test at the call site, or <code class="prettyprint">validate_manifest()</code>, which
-rejects the whole manifest when <code class="prettyprint">version</code>, <code class="prettyprint">download_url</code> or
-<code class="prettyprint">checksum_sha256</code> is not a usable string — that third one is what covers
-<code class="prettyprint">version_compare( $remote-&gt;version )</code> in <code class="prettyprint">check_update()</code>, whose first
-parameter is string-typed (W3-13; the list used to name only the first
-two). Audited call by call on 2026-07-30; re-audit after every upstream
-merge.</li>
-<li>Manifest cache, failure marker and fetch lock are SITE transients, as in
-the shared upstream since its 1.4.0 (ported 2026-10-20): on a multisite
-network the manifest is fetched once per network instead of once per
-site, and the plugin update itself is a network-wide event anyway.
-Minimum WordPress raised to 6.9 (the plugin header has required it since
-v1.0.0), manifest fallbacks for <code class="prettyprint">requires</code>/<code class="prettyprint">tested</code> follow the header.</li>
-</ul>
-<p>Both renames are necessary to avoid <code class="prettyprint">Cannot redeclare class</code> fatals
-when more than one of Jean Pierre's plugins (each carrying its own
-vendored copy of this updater) is active on the same WordPress install.
-Everything else in this file should stay byte-identical with the
-upstream to keep cross-project diffs minimal.</p>
-<p>--- Original upstream description follows ---</p>
-<p>This class provides a secure, self-hosted update mechanism for WordPress plugins
-hosted on GitHub. It integrates with the WordPress plugin update system and provides
-comprehensive security features including:</p>
-<ul>
-<li>SHA256 checksum verification of downloaded packages</li>
-<li>URL validation and sanitization of all remote data</li>
-<li>Race condition prevention for manifest fetching</li>
+<li>SHA256 checksum verification of downloaded packages (fail closed); the
+verified file is the file that gets installed</li>
+<li>Size, depth and schema checks of the remote manifest, before it is cached
+AND after it is read back from the cache</li>
+<li>URL validation and sanitization of all remote data; packages over https only</li>
+<li>Race condition prevention for manifest fetching, negative caching, a
+host-wide breaker and a fetch budget for interactive requests</li>
+<li>Site-transient caching with a ~24-hour TTL (one cache per multisite network)</li>
+<li>Family updates: one loaded copy serves every installed Creationell plugin,
+including inactive ones whose own code never runs</li>
 <li>Comprehensive error logging in WP_DEBUG mode</li>
-<li>Site-transient caching with 24-hour TTL, negative caching of failed fetches</li>
 </ul>
-<p>Security Features:</p>
+<p>Origin: the Creationell family line of this class starts at 2.0.0. It is the
+JPKCom Plugin Updater 1.5.1 (family election, strip-before-store, checksum
+gate at a late priority, frozen VCS checkouts) combined with the hardening
+the earlier Creationell copies carried (manifest bounds and schema, https-only
+packages, validated contributor URLs, type-safe field handling). Every
+Creationell plugin carries an identical copy that differs only in namespace,
+class name and text domain.</p>
+<p>Deliberate differences from JPKCom 1.5.1:</p>
 <ul>
-<li>All URLs are validated using wp_http_validate_url() before use; the
-package URL must additionally be https</li>
-<li>All manifest data is sanitized before display</li>
-<li>The bytes that were hashed are the bytes that get installed: the verified
-temp file is returned to WP_Upgrader::download_package() instead of being
-discarded</li>
-<li>A missing or malformed checksum aborts the update (fail closed)</li>
-<li>Failed verifications prevent installation and log errors</li>
+<li>Own registry, cache keys, host-breaker key and log prefix, so the two
+families never elect each other or share a cache entry.</li>
+<li>Identity: Plugin URI <code class="prettyprint">https://github.com/creationell-dev/&lt;slug&gt;</code>. There is
+no slug prefix, so discovery reads the first 8 KiB of each canonical main
+file and only parses the headers of files that mention the organisation.</li>
+<li>Install claim: the asset file name only for known slugs, or any release
+asset path of the organisation on github.com.</li>
+<li>Manifest: body cap, JSON depth limit and validate_manifest() on fetch and on
+cache read; a cached value that fails is deleted. Checksum format is checked
+before anything is downloaded.</li>
+<li>https-only packages after a claim, also for installs by URL
+(<code class="prettyprint">insecure_package_url</code>).</li>
+<li>Contributor URLs are validated, default URLs rawurlencode the name.</li>
+<li>clear_cache() also drops the failure marker of an updated member.</li>
+<li>Deleting a plugin also deletes the cache, failure marker and fetch lock
+of its slug, unless a member of that slug is still installed.</li>
+<li>A loaded, unregistered plugin counts as &quot;runs an old copy&quot; only when an
+updater file of that plugin is loaded; one without any updater is served.</li>
+<li>The per-plugin failure marker holds back reads only; a clicked update,
+install or details modal fetches again (like the host breaker).</li>
+<li>An install by URL is checked against a freshly fetched manifest, and a
+tagged release URL whose tag is not the manifest's version is refused with
+its own error (<code class="prettyprint">release_not_current</code>) instead of a checksum mismatch.</li>
+<li>Six messages instead of four (the https refusal and the refused release
+tag have their own).</li>
+<li>No dead <code class="prettyprint">$cache_key</code> property, PHPStan-clean property access on <code class="prettyprint">object</code>.</li>
 </ul>
-<p>Namespace: Creationell\Captcha\GitUpdate (renamed from JPKComPostFilterGitUpdate)
-PHP Version: 8.3+
+<p>PHP Version: 8.3+
 WordPress Version: 6.9+</p>
 </section>
 
@@ -200,19 +176,13 @@ WordPress Version: 6.9+</p>
     </h5>
     <dl class="phpdocumentor-tag-list">
                     <dt class="phpdocumentor-tag-list__entry">
-                <span class="phpdocumentor-tag__name">author</span>
-            </dt>
-                            <dd class="phpdocumentor-tag-list__definition">
-                                                                                                            <section class="phpdocumentor-description"><p>Jean Pierre Kolb <a href="mailto:jpk@jpkc.com">jpk@jpkc.com</a></p>
-</section>
-
-                                    </dd>
-                                <dt class="phpdocumentor-tag-list__entry">
                 <span class="phpdocumentor-tag__name">since</span>
             </dt>
                             <dd class="phpdocumentor-tag-list__definition">
-                                            <span class="phpdocumentor-tag-link">1.0.0</span>
-                                                                                                            <section class="phpdocumentor-description"><p>Initial release with GitHub integration</p>
+                                            <span class="phpdocumentor-tag-link">2.0.0</span>
+                                                                                                            <section class="phpdocumentor-description"><p>Creationell family: leader election across all Creationell
+plugins (active and inactive), based on JPKCom updater 1.5.1
+plus the hardening of the Creationell copies before it</p>
 </section>
 
                                     </dd>

@@ -6,7 +6,7 @@ https://github.com/creationell-dev/creationell-captcha<br />
 Proof-of-Work-Captcha, Firewall, Rate-Limiter, Under-Attack-Modus,
 E-Mail-Obfuskation und Bild-Code-Challenge — vollständig selbst-gehostet
 ohne externe Dienste.<br />
-<strong>Version:</strong> 1.2.3<br />
+<strong>Version:</strong> 1.3.0<br />
 <strong>Author:</strong> creationell® – die Werbeagentur <a
 href="mailto:marketing@creationell.de"
 class="email">marketing@creationell.de</a><br />
@@ -15,9 +15,9 @@ class="email">marketing@creationell.de</a><br />
 <strong>Tags:</strong> captcha, spam, anti-spam, anti-bot, proof of
 work<br />
 <strong>Requires at least:</strong> 6.9<br />
-<strong>Tested up to:</strong> 7.1<br />
+<strong>Tested up to:</strong> 7.2<br />
 <strong>Requires PHP:</strong> 8.3<br />
-<strong>Stable tag:</strong> 1.2.3<br />
+<strong>Stable tag:</strong> 1.3.0<br />
 <strong>License:</strong> GPL-2.0-or-later<br />
 <strong>License URI:</strong>
 https://www.gnu.org/licenses/gpl-2.0.html<br />
@@ -125,8 +125,10 @@ laden”-Schritt (Listen bleiben erhalten)</li>
 <code>wp creacaptcha</code> für Status, Diagnose, Modul-Aktivierung,
 Listen, Event-Log, Cloudflare-Refresh und Bypass-Tests</li>
 <li><strong>Self-Hosted-Updater</strong> — Updates direkt aus
-GitHub-Releases mit SHA-256-Manifest-Verifikation (timing-safe
-<code>hash_equals</code>)</li>
+GitHub-Releases, jedes Paket per SHA-256 gegen das Manifest geprüft
+(timing-safe <code>hash_equals</code>) und nur über HTTPS; ein Updater
+bedient alle installierten Creationell-Plugins, auch inaktive, solange
+eines mit diesem Updater aktiv ist</li>
 <li><strong>Kein Lizenz-Gate</strong> — Alle Funktionen sind dauerhaft
 aktiv. GPL-2.0-or-later</li>
 </ul>
@@ -165,10 +167,77 @@ Aggregat-Statistik läuft auch ohne).</li>
 Admin-Bereich eine deutliche Hinweisleiste, wenn die Umgebung zu alt
 ist.</p>
 <h3 id="updates">Updates</h3>
-<p>Updates kommen direkt aus dem GitHub-Repo. Der eingebaute
+<p>Updates kommen direkt aus den GitHub-Releases. Der eingebaute
 Self-Hosted-Updater (<code>includes/class-plugin-updater.php</code>)
-prüft regelmäßig das Manifest, vergleicht Versionen und installiert das
-offiziell signierte ZIP samt SHA-256-Checksum.</p>
+liest das Update-Manifest, vergleicht Versionen und installiert nur ein
+ZIP, dessen SHA-256-Prüfsumme zum Manifest passt. Fehlt die Prüfsumme,
+ist das Manifest nicht erreichbar oder kommt das Paket nicht über HTTPS,
+bricht das Update ab, statt ungeprüft zu installieren.</p>
+<ul>
+<li><strong>Ein Updater für alle Creationell-Plugins.</strong> Jedes
+Creationell-Plugin bringt dieselbe Updater-Kopie mit. Die neueste
+geladene Kopie übernimmt die Updates aller installierten
+Creationell-Plugins — auch inaktiver, deren eigener Code gar nicht
+läuft, und aktiver, die ohne eigenen Updater ausgeliefert wurden
+(CreaBootstrapBlocks 1.0.0 bis 1.0.3). Das setzt voraus, dass mindestens
+ein Creationell-Plugin mit diesem Updater aktiv ist; sind alle
+deaktiviert, läuft kein Updater, und es wird nichts angeboten. Erkannt
+wird ein Creationell-Plugin an seiner Plugin-URI
+<code>https://github.com/creationell-dev/&lt;slug&gt;</code> im Ordner
+<code>&lt;slug&gt;/&lt;slug&gt;.php</code>.</li>
+<li><strong>Auch bei unvollständiger Installation.</strong> Der Updater
+startet vor der Umgebungsprüfung: Fehlt die gebündelte Bibliothek
+(<code>lib/</code>), zeigt das Plugin eine Admin-Notice, ein
+reparierendes Update wird aber trotzdem angeboten.</li>
+<li><strong>Arbeitskopien bleiben unberührt.</strong> Ein Plugin in
+einem Git-, SVN-, Mercurial- oder Bazaar-Checkout (auch Git-Worktree)
+bekommt die neue Version angezeigt, aber kein Ein-Klick-Update — es
+würde den Arbeitsstand ersetzen. Es zählt nur der Plugin-Ordner selbst:
+Liegt <code>wp-content</code> oder die ganze Website in einem
+Git-Repository, werden die Plugins normal aktualisiert. Ein aktives
+Plugin in einem umbenannten Ordner (z. B.
+<code>creationell-captcha-main</code>) bekommt ebenfalls die neue
+Version angezeigt, aber kein Ein-Klick-Update; ein inaktives in einem
+umbenannten Ordner wird nicht erkannt und zeigt kein Update.</li>
+<li><strong>Installation per URL.</strong>
+<code>wp plugin install &lt;url&gt;</code> wird ebenfalls gegen das
+Manifest geprüft, wenn die URL ein Release-Asset von
+<code>github.com/creationell-dev</code> ist oder die Datei
+<code>creationell-captcha.zip</code> bzw.
+<code>crea-bootstrap-blocks.zip</code> heißt — vorausgesetzt, ein
+Creationell-Plugin mit diesem Updater ist aktiv. Geprüft wird gegen ein
+frisch geladenes Manifest, und das nennt die Prüfsumme genau einer
+Version: Per URL lässt sich nur die aktuelle Version installieren. Eine
+Release-URL einer anderen Version (etwa für einen Rollback) wird mit
+einer eigenen Meldung abgelehnt, die die aktuelle Version nennt. Eine
+ältere Version wird als ZIP über <strong>Plugins → Installieren → Plugin
+hochladen</strong> oder als lokale Datei
+(<code>wp plugin install ./creationell-captcha.zip --force</code>)
+eingespielt — ein hochgeladenes oder lokales ZIP wird
+<strong>nicht</strong> gegen das Manifest geprüft; die Prüfsumme vorher
+selbst mit der Datei <code>creationell-captcha.zip.sha256</code> des
+Releases vergleichen.</li>
+<li><strong>Schonende Abrufe.</strong> Manifeste werden etwa einen Tag
+zwischengespeichert (auf Multisite einmal fürs ganze Netzwerk) und beim
+Anzeigen von Update-Daten nur für Benutzer mit
+<code>update_plugins</code>, per Cron oder WP-CLI abgerufen — höchstens
+fünf ungecachte pro Seitenaufruf. Ist der Manifest-Host gestört oder
+langsam, pausieren diese Abrufe für alle Creationell-Plugins 15 Minuten.
+Ist der Abruf eines Plugins fehlgeschlagen, wird dessen Manifest beim
+Anzeigen eine Stunde lang nicht erneut geladen. Ein angeklicktes Update,
+eine Installation per URL und „Details ansehen” versuchen es in beiden
+Fällen trotzdem.</li>
+<li><strong>Multisite.</strong> Mindestens ein Creationell-Plugin mit
+diesem Updater muss netzwerkweit oder auf der Hauptseite aktiv sein; ein
+nur auf einer Unterseite aktives Plugin kann keine Updates anbieten
+(installiert wird dann auch nichts Ungeprüftes).</li>
+<li><strong>Löschen.</strong> Wird ein Creationell-Plugin gelöscht,
+entfernt der Updater Manifest-Cache, Fehlermarke und Sperre dieses
+Plugins — auch für ein Plugin, das keinen eigenen Updater dieser Fassung
+mitbringt und dessen Deinstallation diese Einträge deshalb nicht kennt
+(etwa CreaBootstrapBlocks bis 1.0.5). Die geteilte Host-Sperre bleibt;
+sie läuft nach höchstens 15 Minuten ab.</li>
+</ul>
 <hr />
 <h2 id="dokumentation">Dokumentation</h2>
 <table>
@@ -285,8 +354,13 @@ Submit-Button) / <code>overlay</code> / <code>bar</code> /
 </tr>
 <tr>
 <td>Akzentfarbe</td>
-<td>Color-Picker; wird als CSS-Variable
-<code>--creationell-captcha-primary</code> ausgespielt</td>
+<td>Color-Picker; färbt Häkchen, Schalter, Fokusrahmen und die
+Schaltflächen der Bild-Code-Abfrage, auch bei gewähltem Theme
+(<code>--altcha-color-primary</code>,
+<code>--altcha-color-success</code>,
+<code>--altcha-checkbox-outline-color</code>,
+<code>--altcha-checkbox-native-accent-color</code>); zusätzlich als
+CSS-Variable <code>--creationell-captcha-primary</code> ausgespielt</td>
 </tr>
 <tr>
 <td>Eigenes CSS</td>
@@ -1253,6 +1327,34 @@ Obfuskation immer.</p>
 <p>Alle Plugin-Funktionen sind per <code>wp creacaptcha</code>
 automatisierbar. Eine Übersicht aller Befehle:</p>
 <pre><code>wp help creacaptcha</code></pre>
+<p>Abgeglichen mit WP-CLI 3.0.1 (Argumente, Ausgabeformate, Erkennung
+der Unterbefehle): Die Befehle verhalten sich wie unter WP-CLI 2.12.
+Zwei Eigenheiten von WP-CLI 3, die bei diesen Befehlen auffallen
+können:</p>
+<ul>
+<li>In der Ausgabe als Tabelle oder CSV kürzt WP-CLI 3 jeden Wert über
+2048 Bytes und hängt <code>...</code> an — etwa lange Doctor-Meldungen,
+Einstellungen wie „Eigenes CSS” oder den Request-Body im Event-Log.
+<code>--format=json</code> (oder <code>yaml</code>) zeigt den
+vollständigen Wert.</li>
+<li>Ein Listeneintrag mit zwei Bindestrichen am Anfang
+(<code>--x</code>) wird von WP-CLI immer als Option gelesen, seit WP-CLI
+3 auch einer aus einem Bindestrich und genau einem Buchstaben
+(<code>-x</code>, <code>-x=…</code>). Andere Einträge mit Bindestrich am
+Anfang (<code>-bot</code>, <code>-1</code>) kommen als Eintrag an. Unter
+WP-CLI 3 solche Einträge hinter <code>--</code> stellen, das die
+Optionen beendet: <code>wp creacaptcha ua-blocklist add -- -x</code>.
+Unter WP-CLI 2.x gibt es dieses Trennzeichen nicht: Dort würde
+<code>--</code> selbst als Eintrag gespeichert, <code>-x</code> kommt
+ohnehin als Eintrag an, und <code>--x</code> lässt sich nicht
+eintragen.</li>
+</ul>
+<p>In Skripten Befehle mit Sicherheitsabfrage (<code>repair</code>,
+<code>settings import|reset|load-defaults</code>,
+<code>&lt;liste&gt; clear</code>, <code>log clear</code>,
+<code>cloudflare clear</code>) immer mit <code>--yes</code> aufrufen:
+ohne Terminal beantwortet WP-CLI die Abfrage nicht und beendet den
+Befehl mit Exit 0, ohne dass etwas passiert ist.</p>
 <h3 id="betriebsbefehle">Betriebsbefehle</h3>
 <table>
 <colgroup>
@@ -1296,7 +1398,9 @@ anlegen, Default-Keys ergänzen</td>
 <tr>
 <td><code>wp creacaptcha doctor</code></td>
 <td>Pflicht-Checks: Lib, Secrets, Tabelle, Cron, Konflikte,
-PHP-/GD-/Sodium-Versionen, Settings-Defaults</td>
+PHP-/GD-/Sodium-Versionen, Settings-Defaults; dieselbe Diagnose gibt es
+geschwärzt als Ability (siehe „Diagnose für KI-Assistenten und
+Automatisierung”)</td>
 </tr>
 <tr>
 <td><code>wp creacaptcha test-bypass [--ip=…] [--ua=…] [--cookie=…]</code></td>
@@ -1306,16 +1410,15 @@ sonst</td>
 </tbody>
 </table>
 <p>Die <code>&lt;feature&gt;</code>-Schlüssel für
-<code>enable</code>/<code>disable</code>: <code>captcha</code>,
-<code>comments</code>, <code>login</code>, <code>registration</code>,
-<code>password-reset</code>, <code>cf7</code>, <code>forminator</code>,
-<code>wpforms</code>, <code>woocommerce</code>,
-<code>wc-checkout</code>, <code>wc-login</code>,
-<code>wc-registration</code>, <code>wc-lost-password</code>,
-<code>firewall</code>, <code>ratelimit</code>,
-<code>under-attack</code>, <code>analytics</code>,
+<code>enable</code>/<code>disable</code>: <code>interceptor</code>,
+<code>firewall</code>, <code>ratelimit</code>, <code>underattack</code>,
 <code>event-log</code>, <code>email-obfuscation</code>,
-<code>code-challenge</code>.</p>
+<code>code-challenge</code>, <code>comments</code>, <code>login</code>,
+<code>registration</code>, <code>password-reset</code>,
+<code>cf7</code>, <code>forminator</code>, <code>wpforms</code>,
+<code>woocommerce</code>, <code>wc-checkout</code>,
+<code>wc-login</code>, <code>wc-registration</code>,
+<code>wc-lost-password</code>.</p>
 <h3 id="einstellungen">Einstellungen</h3>
 <table>
 <colgroup>
@@ -1470,16 +1573,76 @@ verfügbar</td>
 </tr>
 <tr>
 <td><code>wp creacaptcha log clear</code></td>
-<td>Event-Log komplett leeren</td>
+<td>Event-Log komplett leeren (Exit 1, wenn die Datenbank das Löschen
+mit einem Fehler beantwortet)</td>
 </tr>
 <tr>
 <td><code>wp creacaptcha log prune</code></td>
-<td>Alte Einträge gemäß Aufbewahrungsdauer löschen</td>
+<td>Alte Einträge gemäß Aufbewahrungsdauer löschen (Exit 1 bei einem
+Datenbankfehler)</td>
 </tr>
 </tbody>
 </table>
 <p>Die Werkzeuge-Seite im Backend (siehe nächster Abschnitt) bietet
 dieselben Export-/Import-/Reset-/Load-Defaults-Aktionen.</p>
+<hr />
+<h2 id="diagnose-für-ki-assistenten-und-automatisierung">Diagnose für
+KI-Assistenten und Automatisierung</h2>
+<p>Ab WordPress 6.9 meldet CreaCaptcha eine Fähigkeit („Ability”) bei
+WordPress an:
+<strong><code>creationell-captcha/diagnose</code></strong>. Sie führt
+dieselben Prüfungen aus wie <code>wp creacaptcha doctor</code> und
+liefert das Ergebnis über die REST-API
+(<code>/wp-json/wp-abilities/v1/abilities/creationell-captcha/diagnose/run</code>)
+und an KI-Assistenten, die über MCP mit der Website verbunden sind (z.
+B. über den MCP-Adapter, den Rank Math mitbringt).</p>
+<p><strong>Was sie zurückgibt:</strong> je Prüfung eine Zeile mit
+Kennung, Name, Status (<code>ok</code>, <code>warn</code>,
+<code>error</code>) und Meldung, dazu die Zahl der Prüfungen je Status,
+<code>healthy</code> (falsch, sobald eine Prüfung <code>error</code>
+meldet) und die Plugin-Version. Die Meldungen sind die deutschen Texte
+von <code>doctor</code>. Die Ability liest nur und ändert nichts.</p>
+<p><strong>Wer sie ausführen darf:</strong> nur angemeldete Benutzer mit
+der Berechtigung <code>manage_options</code> (Administratoren). Sehen,
+dass es die Ability gibt (Name, Beschreibung, Schema), kann jeder
+angemeldete Benutzer mit der Berechtigung <code>read</code> — das ist
+die Regel von WordPress für alle Abilities. Ab WordPress 7.2 nennt die
+Ability die verlangte Berechtigung (<code>required_capabilities</code>),
+und WordPress prüft sie selbst, bevor das Plugin gefragt wird. Die Liste
+der Abilities (<code>GET /wp-json/wp-abilities/v1/abilities</code>)
+zeigt sie trotzdem weiter jedem dieser Benutzer: Nur wenn der Client
+<code>?has_required_capabilities=true</code> mitschickt, lässt WordPress
+die Abilities weg, deren Berechtigung der Benutzer nicht hat.</p>
+<p><strong>Was sie nie herausgibt</strong> — anders als
+<code>doctor</code>, das auf dem Server läuft:</p>
+<ul>
+<li>keine Dateipfade des Servers,</li>
+<li>keine Listeneinträge: keine IP-Adressen oder -Bereiche, keine
+Cookie-Namen und -Werte des Cookie-Bypass, keine Pfad- oder
+Aktionsmuster — nur, welche Liste betroffen ist und wie viele
+Einträge,</li>
+<li>keine IP-Adressen aus dem Event-Log und nicht die Adresse des
+Aufrufers,</li>
+<li>keine HMAC-Secrets, keinen frei gesetzten Optionswert,</li>
+<li>die PHP-Version nur als Haupt- und Nebenversion (<code>8.4</code>,
+nicht <code>8.4.28</code>).</li>
+</ul>
+<p>Wer die Einträge selbst sehen muss, ruft
+<code>wp creacaptcha doctor</code> auf dem Server auf. Eigene Prüfungen,
+die über den Filter <code>creationell_captcha_doctor_checks</code>
+ergänzt werden, erscheinen nur bei <code>doctor</code>, nicht in der
+Ability.</p>
+<p><strong>Abschalten:</strong></p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;creationell_captcha_register_abilities&#39;</span><span class="ot">,</span> <span class="st">&#39;__return_false&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+<p>in einem (MU-)Plugin oder in der <code>functions.php</code> des
+Themes. Die Berechtigung lässt sich mit dem Filter
+<code>creationell_captcha_ability_capability</code> ändern (z. B. auf
+eine eigene Capability); ein leerer Wert sperrt die Ability für alle,
+auch für Super-Admins einer Multisite (das Plugin verlangt dann
+<code>do_not_allow</code>). Der Kill-Switch
+<code>CREATIONELL_CAPTCHA_DISABLE</code> schaltet die Ability bewusst
+nicht ab — sie ist der Weg, zu sehen, dass er gesetzt ist.</p>
 <hr />
 <h2 id="werkzeuge">Werkzeuge</h2>
 <p><strong>CreaCaptcha → Werkzeuge</strong> ist die Backend-Entsprechung
@@ -1541,7 +1704,7 @@ Confirm-Dialog)</td>
 <tbody>
 <tr>
 <td><code>CREATIONELL_CAPTCHA_VERSION</code></td>
-<td><code>'1.2.3'</code></td>
+<td><code>'1.3.0'</code></td>
 <td>Plugin-Version</td>
 </tr>
 <tr>
@@ -1707,7 +1870,20 @@ erweitern</td>
 </tr>
 <tr>
 <td><code>creationell_captcha_doctor_checks</code></td>
-<td>Eigene Doctor-Checks zur WP-CLI-Diagnose ergänzen</td>
+<td>Eigene Doctor-Checks zur WP-CLI-Diagnose ergänzen (nur
+<code>wp creacaptcha doctor</code>, nicht die Ability)</td>
+</tr>
+<tr>
+<td><code>creationell_captcha_register_abilities</code></td>
+<td>Die Ability <code>creationell-captcha/diagnose</code> abschalten
+(<code>false</code>; Default <code>true</code>)</td>
+</tr>
+<tr>
+<td><code>creationell_captcha_ability_capability</code></td>
+<td>Capability, die das Ausführen der Ability verlangt
+(<code>string $capability</code>, <code>string $ability</code>; Default
+<code>manage_options</code>, <code>''</code> sperrt alle, auch
+Multisite-Super-Admins)</td>
 </tr>
 <tr>
 <td><code>creationell_captcha_max_derive_cost</code></td>
@@ -1812,18 +1988,18 @@ Grenze auf)</td>
 </tbody>
 </table>
 <h3 id="wichtige-php-helper">Wichtige PHP-Helper</h3>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Schutz für eigene Pfade registrieren</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>creationell_captcha_protect_path( <span class="st">&#39;/checkout/step2&#39;</span> )<span class="ot">;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Widget rendern (Template-Tag-Variante)</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>creationell_captcha_widget()<span class="ot">;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Settings memoiziert laden</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="va">$settings</span> <span class="op">=</span> creationell_captcha_get_settings()<span class="ot">;</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Bypass-Auswertung manuell aufrufen</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="va">$bypass_active</span> <span class="op">=</span> creationell_captcha_request_bypassed()<span class="ot">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Schutz für eigene Pfade registrieren</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>creationell_captcha_protect_path( <span class="st">&#39;/checkout/step2&#39;</span> )<span class="ot">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Widget rendern (Template-Tag-Variante)</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>creationell_captcha_widget()<span class="ot">;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Settings memoiziert laden</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="va">$settings</span> <span class="op">=</span> creationell_captcha_get_settings()<span class="ot">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Bypass-Auswertung manuell aufrufen</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="va">$bypass_active</span> <span class="op">=</span> creationell_captcha_request_bypassed()<span class="ot">;</span></span></code></pre></div>
 <h3 id="architektur">Architektur</h3>
 <p>Das Plugin folgt einer require-basierten
 Classic-WordPress-Architektur. Die Klassen liegen unter
@@ -1888,8 +2064,8 @@ kann ich mich selbst aussperren — und wie komme ich wieder rein?</h3>
 <p>Wer durch eigene Firewall-Regeln, Rate-Limit oder einen kaputten
 Under-Attack-Modus ausgesperrt wird, kann zu jeder Zeit per
 <code>wp-config.php</code> den Kill-Switch setzen:</p>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;CREATIONELL_CAPTCHA_DISABLE&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">define</span>( <span class="st">&#39;CREATIONELL_CAPTCHA_DISABLE&#39;</span><span class="ot">,</span> <span class="kw">true</span> )<span class="ot">;</span></span></code></pre></div>
 <p>Sofort sind <strong>alle</strong> Module aus — Firewall, Rate-Limit,
 Captcha, Under-Attack, Interceptor. Anschließend lassen sich die
 problematischen Einstellungen im Backend korrigieren. Ohne
@@ -1930,7 +2106,10 @@ Plugin sauber?</h3>
 reicht für den Betrieb. Wer auch die Daten loswerden will, kann das
 Plugin anschließend löschen — der <code>uninstall.php</code>-Cleanup
 entfernt alle Options, Transients (inklusive <code>_cc_*</code>-Caches
-und <code>_git_update_*</code>-Locks) sowie die Event-Tabelle.</p>
+sowie Manifest-Cache, Fehlermarke und Sperre des Updaters) sowie die
+Event-Tabelle. Die mit den anderen Creationell-Plugins geteilte
+Host-Sperre des Updaters (höchstens 15 Minuten gültig) wird nur
+gelöscht, wenn kein anderes Creationell-Plugin mehr installiert ist.</p>
 <h3 id="funktioniert-das-plugin-mit-multisite">Funktioniert das Plugin
 mit Multisite?</h3>
 <p>Ja, allerdings pro Site einzeln aktivierbar. Es gibt aktuell keine
@@ -1956,14 +2135,205 @@ das Event-Log zeigt alle abgewiesenen Requests samt Grund.</p>
 auf eine neue Version?</h3>
 <p>Drei Wege: (1) Der eingebaute Self-Hosted-Updater zeigt neue
 Versionen automatisch im <strong>Plugins</strong>-Bildschirm — wie ein
-normales wp.org-Update. (2) ZIP von der GitHub-Release-Seite
-herunterladen und manuell über <strong>Plugins → Installieren → Plugin
-hochladen</strong> einspielen. (3) Per WP-CLI:
+normales wp.org-Update, auch solange das Plugin deaktiviert ist, sofern
+ein anderes Creationell-Plugin mit diesem Updater aktiv ist und das
+Plugin im Ordner <code>creationell-captcha</code> liegt. (2) ZIP von der
+GitHub-Release-Seite herunterladen und manuell über <strong>Plugins →
+Installieren → Plugin hochladen</strong> einspielen. Ein hochgeladenes
+ZIP wird nicht gegen das Manifest geprüft; die Prüfsumme vorher selbst
+mit der Datei <code>creationell-captcha.zip.sha256</code> des Releases
+vergleichen. Das ist auch der Weg zurück auf eine ältere Version. (3)
+Per WP-CLI:
 <code>wp plugin install --activate &lt;release-url&gt;</code> mit der
-URL aus den GitHub-Releases.</p>
+URL aus den GitHub-Releases; ist dabei ein Creationell-Plugin aktiv,
+prüft der Updater auch dieses Paket gegen die Prüfsumme im Manifest. Das
+geht nur für die aktuelle Version; die Release-URL einer anderen Version
+wird abgelehnt.</p>
 <hr />
 <h2 id="changelog">Changelog</h2>
-<h3 id="section">1.2.3</h3>
+<h3 id="section">1.3.0</h3>
+<p>Ein gemeinsamer Update-Prüfer für alle Creationell-Plugins, eine neue
+Diagnose-Schnittstelle für KI-Assistenten und Automatisierung, das
+Captcha-Widget 3.8.0 und WordPress 7.2. Keine neuen Einstellungen, keine
+Datenbank-Migration; laufende Sicherheitsabfragen bleiben über das
+Update hinweg gültig.</p>
+<p><strong>Bitte beachten — das Widget kann anders aussehen:</strong>
+Ohne gewähltes Theme und mit dem Theme „wireframe” waren der Hintergrund
+des Widgets und das Fenster der Bild-Code-Abfrage (bei der Anzeige
+„Standard”) bisher durchsichtig. Die Einstellung „Akzentfarbe” hatte auf
+keiner Installation eine Wirkung. Beides ist behoben. Das Widget hat
+jetzt den normalen Hintergrund aus dem ALTCHA-Stylesheet bzw. dem
+gewählten Theme; mit einem der übrigen sechs Themes bleibt der
+Hintergrund, wie er war. Eine gesetzte Akzentfarbe färbt Häkchen,
+Schalter, Fokusrahmen, die native Checkbox und die Schaltflächen der
+Bild-Code-Abfrage, auch zusammen mit einem Theme; ohne Akzentfarbe
+bleiben die Farben des Themes. Wer das Aussehen bisher über „Eigenes
+CSS” ausgeglichen hat, sollte das Widget nach dem Update einmal
+ansehen.</p>
+<p><strong>Updates (Update-Prüfer 2.0.0):</strong></p>
+<ul>
+<li>Alle Plugins von creationell bringen jetzt denselben Update-Prüfer
+mit. Die neueste geladene Fassung übernimmt die Updates aller
+installierten Creationell-Plugins — <strong>auch der
+deaktivierten</strong>, solange mindestens ein Creationell-Plugin mit
+diesem Update-Prüfer aktiv ist. Ein deaktiviertes Creationell-Plugin im
+Ordner <code>&lt;slug&gt;/</code> bekommt damit Updates angeboten und
+wird, wo automatische Plugin-Updates eingeschaltet sind, auch
+automatisch aktualisiert. Ebenso bedient werden aktive
+Creationell-Plugins, die ohne eigenen Update-Prüfer ausgeliefert wurden
+(CreaBootstrapBlocks 1.0.0 bis 1.0.3).</li>
+<li>Arbeitskopien bleiben unberührt: Liegt ein Plugin als Git-, SVN-,
+Mercurial- oder Bazaar-Checkout vor oder aktiv in einem umbenannten
+Ordner, zeigt WordPress die neue Version an, bietet aber kein
+Ein-Klick-Update an. Ein inaktives Plugin in einem umbenannten Ordner
+wird nicht erkannt.</li>
+<li>Der Update-Prüfer startet jetzt vor der Umgebungsprüfung des
+Plugins. Eine Installation, der die gebündelte Bibliothek
+(<code>lib/</code>) fehlt, bekommt das reparierende Update damit
+trotzdem angeboten (ab PHP 8.3 und WordPress 6.9). Bisher stieg das
+Plugin vorher aus.</li>
+<li>Jedes Paket muss über HTTPS kommen und zur SHA-256-Prüfsumme im
+Manifest passen. Das gilt jetzt auch für die Installation per URL
+(<code>wp plugin install &lt;url&gt;</code>), wenn die Datei
+<code>creationell-captcha.zip</code> bzw.
+<code>crea-bootstrap-blocks.zip</code> heißt oder ein Release-Asset von
+<code>github.com/creationell-dev</code> ist — vorausgesetzt, ein
+Creationell-Plugin mit diesem Update-Prüfer ist aktiv. Geprüft wird
+gegen ein frisch geladenes Manifest; es nennt die Prüfsumme nur der
+aktuellen Version, deshalb lässt sich per URL nur diese installieren.
+Die Release-URL einer anderen Version (etwa für einen Rollback) wird mit
+einer eigenen Meldung abgelehnt. Ein über „Plugin hochladen” oder als
+lokale Datei eingespieltes ZIP wird nicht gegen das Manifest geprüft.
+Paketadressen, die ein anderes Plugin in die Update-Daten eines
+Creationell-Plugins schreibt, werden vor dem Speichern entfernt.</li>
+<li>Ist das Update-Manifest nicht erreichbar, zeigt das Fenster „Details
+ansehen” eine Fehlermeldung, statt bei wordpress.org nach einem
+gleichnamigen Plugin zu fragen.</li>
+<li>Schonendere Abrufe: Manifeste werden beim Anzeigen von Update-Daten
+nur für Benutzer, die Plugins aktualisieren dürfen, per Cron oder per
+WP-CLI abgerufen, höchstens fünf ungecachte je Seitenaufruf. Ist der
+Manifest-Host gestört oder antwortet er langsamer als drei Sekunden,
+pausieren diese Abrufe für alle Creationell-Plugins 15 Minuten. Ist der
+Abruf eines Plugins fehlgeschlagen, wird dessen Manifest beim Anzeigen
+eine Stunde lang nicht erneut geladen. Ein angeklicktes Update, eine
+Installation per URL und „Details ansehen” versuchen es in beiden Fällen
+trotzdem.</li>
+<li>Der Update-Cache hat neue Namen. Die Einträge der Vorversion werden
+nicht mehr gelesen und laufen nach spätestens 24 Stunden ab; die
+Deinstallation entfernt alte und neue Einträge.</li>
+<li>Wird ein anderes Creationell-Plugin gelöscht, entfernt der
+Update-Prüfer dessen Update-Cache gleich mit, auch wenn das Plugin
+keinen eigenen Update-Prüfer dieser Fassung mitbringt (etwa
+CreaBootstrapBlocks bis 1.0.5).</li>
+<li>Multisite: Mindestens ein Creationell-Plugin muss netzwerkweit oder
+auf der Hauptseite aktiv sein. Ein nur auf einer Unterseite aktives
+Plugin kann keine Updates anbieten; installiert wird dann auch nichts
+Ungeprüftes.</li>
+</ul>
+<p><strong>Diagnose für KI-Assistenten und Automatisierung (ab WordPress
+6.9):</strong></p>
+<ul>
+<li>Neue Ability <code>creationell-captcha/diagnose</code>. Sie führt
+dieselben 24 Prüfungen aus wie <code>wp creacaptcha doctor</code> und
+liefert je Prüfung Kennung, Name, Status und Meldung — über die REST-API
+und an KI-Assistenten, die über MCP mit der Website verbunden sind. Sie
+liest nur und ändert nichts.</li>
+<li>Das Ergebnis ist geschwärzt: keine Dateipfade, keine Listeneinträge
+(nur Listenname und Anzahl), keine IP-Adressen, keine Secrets, die
+PHP-Version nur als Haupt- und Nebenversion.</li>
+<li>Ausführen dürfen nur Benutzer mit <code>manage_options</code>
+(Administratoren); ab WordPress 7.2 prüft WordPress diese Berechtigung
+selbst, bevor das Plugin gefragt wird. Beschreibung und Feldnamen der
+Ability sind englisch, die Meldungen deutsch wie bei
+<code>doctor</code>.</li>
+<li>Abschalten mit
+<code>add_filter( 'creationell_captcha_register_abilities', '__return_false' );</code>.
+Der Kill-Switch <code>CREATIONELL_CAPTCHA_DISABLE</code> schaltet die
+Ability bewusst nicht ab. Details im Abschnitt „Diagnose für
+KI-Assistenten und Automatisierung”.</li>
+</ul>
+<p><strong>Fehlerbehebungen:</strong></p>
+<ul>
+<li><code>wp creacaptcha info</code> zeigt bei „HMAC-Secrets vorhanden”
+jetzt auch dann „ja”, wenn die Secrets per Konstante in der
+<code>wp-config.php</code> gesetzt sind.</li>
+<li><code>wp creacaptcha log clear</code> und <code>log prune</code>
+enden bei einem Datenbankfehler mit Exit-Code 1. Bisher meldeten sie
+Erfolg („0 Einträge gelöscht.”).</li>
+<li>Die Hilfe der Listen-Befehle zeigt keine Unterbefehle mehr, die es
+gar nicht gibt (<code>normalise</code>,
+<code>reject_reason</code>).</li>
+<li><code>wp help creacaptcha</code> und die Hilfe der Listen-,
+<code>cloudflare</code>-, <code>repair</code>- und
+<code>test-bypass</code>-Befehle zeigen die Kurzbeschreibung
+vollständig; bisher brach sie mitten im Satz ab, und die Hilfe der
+Listen-Befehle enthielt einen internen Entwicklerhinweis.</li>
+<li>Die README nennt für <code>enable</code>/<code>disable</code> die
+Feature-Schlüssel, die die CLI tatsächlich annimmt
+(<code>interceptor</code>, <code>underattack</code> usw.). Bisher
+standen dort <code>captcha</code>, <code>under-attack</code> und
+<code>analytics</code>, die mit „Unbekanntes Feature” abgelehnt
+werden.</li>
+<li>WP-CLI 3: Hilfetexte und Dokumentation nennen, dass Einträge, die
+WP-CLI 3 als Option liest (<code>--x</code>, <code>-x</code>,
+<code>-x=…</code>), nach <code>--</code> stehen müssen (nur unter WP-CLI
+3; unter 2.x wäre <code>--</code> selbst ein Eintrag), dass WP-CLI 3
+Werte über 2048 Bytes in Tabellen- und CSV-Ausgabe kürzt
+(<code>--format=json</code> zeigt sie ganz) und dass Skripte
+bestätigungspflichtige Befehle mit <code>--yes</code> aufrufen
+sollten.</li>
+<li>Die Hilfetexte zu „Eigenes CSS” und „Übersetzungen überschreiben”
+verweisen auf die aktuelle ALTCHA-Dokumentation; die bisherigen Links
+führten ins Leere.</li>
+</ul>
+<p><strong>Captcha-Widget 3.8.0 (bisher 3.5.0):</strong></p>
+<ul>
+<li>Ein falsch eingegebener Bild-Code ließ das Widget bisher dauerhaft
+auf „Wird überprüft…” stehen. Jetzt schließt sich das Fenster, eine
+Meldung erscheint, und ein Klick startet eine neue Prüfung.</li>
+<li>Fehlermeldungen sind deutsch: „Der eingegebene Code ist nicht
+korrekt. Bitte starten Sie die Sicherheitsabfrage erneut.” bei einem
+falschen Bild-Code, „Die Sicherheitsabfrage ist abgelaufen. Bitte
+starten Sie sie erneut.” bei einer abgelaufenen Abfrage. Alle anderen
+Fehler zeigen wie bisher den Fehlertext des Widgets bzw. den eigenen
+Text aus „Übersetzungen überschreiben”. Ohne diese Anpassung hätte die
+neue Widget-Version eine englische technische Meldung angezeigt.</li>
+<li>Checkbox und Schalter behalten nach einem Mausklick den Fokus; die
+Eingabetaste schickt das Formular danach ab.</li>
+</ul>
+<p><strong>Bibliothek, Kompatibilität, Sicherheit:</strong></p>
+<ul>
+<li>Die Proof-of-Work-Bibliothek wurde von 2.3.0 auf 2.4.0 gehoben (neue
+Funktionen, die das Plugin nicht verwendet), Strauss auf 0.32.0.
+Signatur und Format der Abfragen sind unverändert.</li>
+<li>WordPress 7.2: „Tested up to” steht jetzt auf 7.2.</li>
+<li>Sicherheitsmeldung GHSA-82w8-65qw-gch6 (CVE-2026-71481) zur
+Bibliothek <code>altcha-org/altcha</code>: Sie betrifft nur die
+Bibliotheksversionen 2.0.0 bis 2.0.2. CreaCaptcha lehnt eine fehlende
+Signatur seit 1.1.0 auf allen Wegen selbst ab und liefert seit 1.1.1
+keine betroffene Bibliotheksversion mehr aus. Installationen ab 1.1.0
+sind nicht betroffen; wer noch eine ältere Version betreibt, sollte
+aktualisieren.</li>
+</ul>
+<p><strong>Für Entwickler:</strong></p>
+<ul>
+<li>Die Zeilen, die der Filter
+<code>creationell_captcha_doctor_checks</code> erhält, tragen zusätzlich
+den Schlüssel <code>id</code> (stabile Kennung der Prüfung). Die Ausgabe
+von <code>wp creacaptcha doctor</code> ist unverändert.</li>
+<li>Neue Filter <code>creationell_captcha_register_abilities</code>
+(Ability an/aus) und <code>creationell_captcha_ability_capability</code>
+(Berechtigung, Standard <code>manage_options</code>; ein leerer Wert
+sperrt die Ability für alle, auch für Super-Admins einer
+Multisite).</li>
+<li><code>Analytics::clear_events()</code> und
+<code>prune_events()</code> geben bei einem Datenbankfehler
+<code>null</code> zurück statt <code>0</code>.</li>
+<li>Build und Release-Pipeline: action-gh-release 3.0.5, die Tests
+laufen jetzt auch bei jedem Push auf <code>main</code> — ohne Auswirkung
+auf das ausgelieferte Plugin.</li>
+</ul>
+<h3 id="section-1">1.2.3</h3>
 <p>Wartungsrelease: Das mitgelieferte Captcha-Widget steht wieder auf
 dem aktuellen Stand. Keine neuen Einstellungen, keine
 Datenbank-Migration; laufende Sicherheitsabfragen bleiben über das
@@ -1984,7 +2354,7 @@ geschützten Formulare ändert sich am Ablauf nichts.</li>
 <li>Build und Release-Pipeline: aktualisierte Werkzeuge und
 GitHub-Actions, ohne Auswirkung auf das ausgelieferte Plugin.</li>
 </ul>
-<h3 id="section-1">1.2.2</h3>
+<h3 id="section-2">1.2.2</h3>
 <p>Wartungsrelease rund um die Updates, keine neuen Einstellungen, keine
 Migration.</p>
 <ul>
@@ -2004,7 +2374,7 @@ spätestens 24 Stunden ab.</li>
 <li>Der Update-Prüfer setzt jetzt wie das Plugin selbst WordPress 6.9
 voraus (bisher 6.8).</li>
 </ul>
-<h3 id="section-2">1.2.1</h3>
+<h3 id="section-3">1.2.1</h3>
 <p>Kleine Korrekturen zu 1.2.0, keine neuen Einstellungen, keine
 Migration.</p>
 <ul>
@@ -2017,7 +2387,7 @@ einzigen Worker zurück und wurde deutlich langsamer.</li>
 Standardwert, und die Zeitangaben der Einstellung „Schwierigkeit” nennen
 jetzt auch den Argon2id-Wert.</li>
 </ul>
-<h3 id="section-3">1.2.0</h3>
+<h3 id="section-4">1.2.0</h3>
 <p>Argon2id belegt im Browser eines Besuchers nicht mehr beliebig viel
 Speicher.</p>
 <ul>
@@ -2045,7 +2415,7 @@ unter dem Speicher je Worker wird um diesen einen Worker
 <li>Keine neue Einstellung, keine Datenbank-Migration; PBKDF2 ist nicht
 betroffen.</li>
 </ul>
-<h3 id="section-4">1.1.3</h3>
+<h3 id="section-5">1.1.3</h3>
 <p>Wartungs-Release: Die mitgelieferten Fremdbestandteile stehen wieder
 auf dem aktuellen Stand, und das Plugin ist mit WordPress 7.1.2 geprüft.
 Es gibt keine neuen Einstellungen und keine Datenbank-Migration, an
@@ -2096,7 +2466,7 @@ bleibt bei 7.1.</li>
 keinen der mitgelieferten Bestandteile war die ausgelieferte Version von
 einer veröffentlichten Sicherheitsmeldung betroffen.</li>
 </ul>
-<h3 id="section-5">1.1.2</h3>
+<h3 id="section-6">1.1.2</h3>
 <p>Fehlerbehebung: Der Passwort-Reset, den eine Administratorin oder ein
 Administrator im Backend für ein Benutzerkonto auslöst, funktioniert
 wieder.</p>
@@ -2125,7 +2495,7 @@ Formular benutzen, bleibt die Abfrage bestehen.</li>
 <p>Das Update braucht keine Datenbank-Migration, es gibt keine neuen
 Einstellungen, und an gespeicherten Konfigurationen ändert sich
 nichts.</p>
-<h3 id="section-6">1.1.1</h3>
+<h3 id="section-7">1.1.1</h3>
 <p>Wartungs-Release: Die mitgelieferten Fremdbestandteile stehen wieder
 auf dem aktuellen Stand. Für eine laufende Installation ändert sich
 nichts an der Konfiguration, es gibt keine neuen Einstellungen und keine
@@ -2147,7 +2517,7 @@ keinen der mitgelieferten Bestandteile war die ausgelieferte Version von
 einer veröffentlichten Sicherheitsmeldung betroffen — weder in 1.1.0
 noch davor.</li>
 </ul>
-<h3 id="section-7">1.1.0</h3>
+<h3 id="section-8">1.1.0</h3>
 <p>Sicherheits- und Härtungsrelease. Ein mehrtägiges,
 angriffsorientiertes Audit über die gesamte Codebasis und ein
 anschließendes Schluss-Review haben rund 90 Befunde ergeben; alle sind
@@ -2454,7 +2824,7 @@ Zeilen je CSV-Export des Ereignis-Logs</li>
 der Antwortgröße, die der E-Mail-Obfuskator im Ganzseiten-Puffer-Modus
 verarbeitet</li>
 </ul>
-<h3 id="section-8">1.0.2</h3>
+<h3 id="section-9">1.0.2</h3>
 <ul>
 <li>Fix: Die WPForms-Integration registrierte
 <code>creationell_captcha_wpforms_inject()</code> am Hook
@@ -2465,7 +2835,7 @@ few arguments”) aus und brach die Seitenausgabe ab. Der zweite, ohnehin
 ungenutzte Parameter ist jetzt optional (<code>$form = null</code>) und
 <code>accepted_args</code> auf 1 korrigiert.</li>
 </ul>
-<h3 id="section-9">1.0.1</h3>
+<h3 id="section-10">1.0.1</h3>
 <ul>
 <li>Fix: Contributor-Einträge im Plugin-Detail-Popup erhalten jetzt
 einen <code>display_name</code> — zuvor loggte WordPress-Core eine
@@ -2483,7 +2853,7 @@ war.</li>
 <li>Verbessert: Die Plugin-Banner werden jetzt verlustfrei als AVIF
 kodiert.</li>
 </ul>
-<h3 id="section-10">1.0.0</h3>
+<h3 id="section-11">1.0.0</h3>
 <p>Erstes stabiles Release. CreaCaptcha ist ein vollständig
 selbst-gehosteter Spamschutz für WordPress — ohne externe Dienste, ohne
 Tracking, ohne Lizenz-Gate.</p>
@@ -2515,7 +2885,7 @@ API-Referenz)</li>
 <p>Das Update von v0.30.x erfolgt ohne Datenbank-Migration und ohne
 Breaking Changes — bestehende Einstellungen, Listen und Statistiken
 bleiben unverändert erhalten.</p>
-<h3 id="section-11">0.30.1</h3>
+<h3 id="section-12">0.30.1</h3>
 <p>Wartungsrelease: Release-Infrastruktur umgestellt — keine
 funktionalen Änderungen am Plugin.</p>
 <ul>
@@ -2527,7 +2897,7 @@ unverändert.</li>
 <li>Build-Pipeline gehärtet: GitHub-Actions und phpDocumentor auf feste
 Versionen gepinnt, Build-Staging vom Paketinhalt ausgeschlossen.</li>
 </ul>
-<h3 id="section-12">0.30.0</h3>
+<h3 id="section-13">0.30.0</h3>
 <p>Under-Attack Pass-Event &amp; Statistik-Übersicht — das Backend
 unterscheidet jetzt, ob ein Besucher die Under-Attack-Prüfung bestanden
 hat oder hängen blieb, und die Statistik-Übersicht erklärt ihre Zahlen
@@ -2551,7 +2921,7 @@ Ereignisse”.</li>
 <li>Keine DB-Migration nötig; bestehende Events und Zähler bleiben
 unverändert gültig.</li>
 </ul>
-<h3 id="section-13">0.29.0</h3>
+<h3 id="section-14">0.29.0</h3>
 <p>Logo im Under-Attack-Interstitial — die 503-Seite kann jetzt ein Logo
 oberhalb der Überschrift anzeigen.</p>
 <ul>
@@ -2570,7 +2940,7 @@ Ausgabe zusätzlich mit <code>esc_url()</code>.</li>
 CSS”-Feld überschreibbar. Setzbar über
 <code>wp creacaptcha settings set underattack_logo_url &lt;url&gt;</code>.</li>
 </ul>
-<h3 id="section-14">0.28.0</h3>
+<h3 id="section-15">0.28.0</h3>
 <p>Feature-Modul 21 — Under-Attack-Customization: Wording und
 Erscheinungsbild der Interstitial-Seite sind ab sofort über das Backend
 konfigurierbar, ohne Plugin-Code zu patchen.</p>
@@ -2602,7 +2972,7 @@ seit Modul 14.</li>
 <p>Sites nach Update sehen ohne Aktion <strong>keine</strong> visuelle
 Veränderung — alle sieben Felder sind initial leer und das Template
 fällt damit auf die bisherigen Default-Werte zurück.</p>
-<h3 id="section-15">0.27.2</h3>
+<h3 id="section-16">0.27.2</h3>
 <p>Metadaten-Anpassung an WordPress 7.0 / 6.9.</p>
 <ul>
 <li><strong>Plugin-Header &amp; README:</strong>
@@ -2620,7 +2990,7 @@ laden.</li>
 konsistent nachgezogen.</li>
 </ul>
 <p>Keine funktionalen Code-Änderungen.</p>
-<h3 id="section-16">0.27.1</h3>
+<h3 id="section-17">0.27.1</h3>
 <p>CSS-Fix: Widget-Abstand zum darauffolgenden Element im
 Standard-Modus.</p>
 <ul>
@@ -2644,7 +3014,7 @@ spurious mitgegeben — ihre eigentliche Widget-Darstellung ist
 position-fixed bzw. display:none, ein Inline-Spacer wäre dort nur ein
 toter 1.5em-Gap.</li>
 </ul>
-<h3 id="section-17">0.27.0</h3>
+<h3 id="section-18">0.27.0</h3>
 <p>Feature-Modul 20 — Widget-i18n: Die Sicherheitsabfrage erscheint
 endlich in der korrekten Sprache, ohne dass der Admin etwas
 konfigurieren muss.</p>
@@ -2673,7 +3043,7 @@ WP-Locale-Ursprung.</li>
 weiterhin als Pro-Schlüssel-Override <strong>on top</strong> der
 Auto-Locale.</li>
 </ul>
-<h3 id="section-18">0.26.2</h3>
+<h3 id="section-19">0.26.2</h3>
 <p>Bugfix-Release: schließt eine Verify-Regression aus v0.22.0 / Commit
 <code>c322b96</code>, die seit der Korrektur des
 <code>configuration</code>-JSON-Attributs das ALTCHA-Widget dazu
@@ -2704,7 +3074,7 @@ Response. Beide Fixes zusammen: saubere Standard-Konfiguration ohne
 Roundtrip <em>und</em> Defense-in-Depth, falls
 <code>code_challenge_enabled</code> aktiv ist aber kein Trigger
 greift.</p>
-<h3 id="section-19">0.26.1</h3>
+<h3 id="section-20">0.26.1</h3>
 <p>UX-Polish-Release: schließt die drei nicht-essenziellen UX-Befunde
 aus dem Qualitäts-Audit (Modul 18) ab.</p>
 <ul>
@@ -2728,7 +3098,7 @@ laden”-Karte.</li>
 Begriffe) bleibt bestehen — das Audit hat die aktuelle Trennung als
 akzeptabel eingestuft.</li>
 </ul>
-<h3 id="section-20">0.26.0</h3>
+<h3 id="section-21">0.26.0</h3>
 <p>Performance-Release: drei aufgeschobene Optimierungen aus dem
 Qualitäts-Audit (Modul 18) — Settings-Memoize, Analytics-Bump-Memoize
 und ein Composite-Index auf der Events-Tabelle.</p>
@@ -2768,7 +3138,7 @@ ist für Index-Adds historisch unzuverlässig).
 <code>%i</code>-Identifier-Platzhalter konsistent mit
 <code>clear_events()</code>.</li>
 </ul>
-<h3 id="section-21">0.25.0</h3>
+<h3 id="section-22">0.25.0</h3>
 <p>Qualitäts-Audit-Release: Security-Härtung des Updaters,
 Event-Log-Privacy, Body-Fingerprint-Maskierung sowie umfassende
 UX-Hilfetexte und Konsistenz- Fixes im Backend.</p>
@@ -2856,7 +3226,7 @@ stimmt jetzt mit der Code-Logik überein (erste 48 Bit bleiben, letzte 80
 Bit auf 0). - Tippfehler „mehrmietigen” → „mehrmandantigen (Shared
 Hosting)“. - <code>Tested up to: 6.9</code> → <code>6.8</code>
 (WordPress 6.9 ist Stand 2026-05-28 noch nicht released).</p>
-<h3 id="section-22">0.24.0</h3>
+<h3 id="section-23">0.24.0</h3>
 <ul>
 <li>WP-CLI-Nachzug Phase 2: schließt sieben CLI-Coverage-Lücken nach den
 Modulen 14–16.</li>
@@ -2892,7 +3262,7 @@ Event-Log-Tabelle.</li>
 einen einzelnen Event mit allen 15 Spalten als Key-Value-Tabelle (oder
 JSON/YAML/CSV via <code>--format</code>).</li>
 </ul>
-<h3 id="section-23">0.23.0</h3>
+<h3 id="section-24">0.23.0</h3>
 <ul>
 <li>WPForms-Integration: Neues Setting „WPForms schützen” im
 Formulare-Tab. Aktiv, sobald das WPForms-Plugin installiert ist.
@@ -2937,7 +3307,7 @@ Integrationen: jeder Verify-Pfad ruft
 <code>creationell_captcha_request_bypassed()</code> und respektiert
 <code>CREATIONELL_CAPTCHA_DISABLE</code>.</li>
 </ul>
-<h3 id="section-24">0.22.0</h3>
+<h3 id="section-25">0.22.0</h3>
 <ul>
 <li>Widget-Bugfix: Der
 ALTCHA-<code>&lt;altcha-widget&gt;</code>-Custom-Element-Tag erkennt nur
@@ -3006,7 +3376,7 @@ Form-Submit vorbei einreicht. Frische Payloads aus
 stillschweigend, der bestehende PoW-Flow bleibt unangetastet, und in der
 Settings-Section erscheint eine Warn-Notice.</li>
 </ul>
-<h3 id="section-25">0.21.0</h3>
+<h3 id="section-26">0.21.0</h3>
 <ul>
 <li>Widget: Vendoriert jetzt das ALTCHA-Basis-Stylesheet
 (<code>dist/external/altcha.css</code>) und die sieben Theme-CSS-Files
@@ -3030,7 +3400,7 @@ npm-Bezug umgestellt (Schutz vor kompromittierten npm-Paketen).</li>
 <li>Architektur: Neuer Field-Type <code>text</code> (single-line input)
 für CSS-Selektor- und ähnliche String-Settings.</li>
 </ul>
-<h3 id="section-26">0.20.0</h3>
+<h3 id="section-27">0.20.0</h3>
 <ul>
 <li>Widget: Acht neue Customization-Settings unter „Captcha →
 Widget-Erscheinungsbild”. Display-Modus (standard, floating, overlay,
@@ -3059,7 +3429,7 @@ gesetzt ist. Eigenes CSS wird direkt danach ausgegeben und kann beliebig
 <code>textblock</code> speichert mehrzeiligen Text ohne die
 Line-Listen-Semantik des bisherigen <code>textarea</code>-Typs.</li>
 </ul>
-<h3 id="section-27">0.19.0</h3>
+<h3 id="section-28">0.19.0</h3>
 <ul>
 <li>WP-CLI: Fünf neue Listen-Subbefehle für die seit v0.13.0
 hinzugekommenen Listen-Settings —
@@ -3097,7 +3467,7 @@ eine reine <code>evaluate_bypass(?ip, ?ua, cookies)</code> plus dünnen
 Globals-Wrapper aufgeteilt; alle bestehenden Aufrufer bleiben
 unverändert.</li>
 </ul>
-<h3 id="section-28">0.18.0</h3>
+<h3 id="section-29">0.18.0</h3>
 <ul>
 <li>Interceptor: Drei neue Mechaniken. Die Pfad-Liste
 (<code>Geschützte Pfade</code>) unterstützt jetzt <code>!</code>-Präfix
@@ -3113,7 +3483,7 @@ der passenden Seiten — nützlich für Theme- oder Drittanbieter-Formulare,
 die sich nicht direkt modifizieren lassen (idempotent: Formulare mit
 bereits eingebautem Widget werden übersprungen).</li>
 </ul>
-<h3 id="section-29">0.17.0</h3>
+<h3 id="section-30">0.17.0</h3>
 <ul>
 <li>Logging-Granularität: Sechs neue Backend-Checkboxes
 (<code>Erfolgreiche Verifikationen loggen</code>,
@@ -3140,7 +3510,7 @@ zu speichern.</li>
 letzte Oktett und IPv6 auf die letzten 80 Bit, bevor sie in den
 Event-Log geschrieben werden — DSGVO-konform.</li>
 </ul>
-<h3 id="section-30">0.16.0</h3>
+<h3 id="section-31">0.16.0</h3>
 <ul>
 <li>Bypass: Neue Backend-Sektion „Bypass” im Firewall-Tab mit drei
 Eintragsarten, die jeweils Firewall, Rate-Limiter, Captcha und
@@ -3153,7 +3523,7 @@ mit passendem Grund (IP-Allowlist / UA-Bypass / Cookie-Bypass).</li>
 Sicherheits- abfrage erscheint als kleines Pop-up über dem Submit-Button
 und löst beim Submit automatisch.</li>
 </ul>
-<h3 id="section-31">0.15.0</h3>
+<h3 id="section-32">0.15.0</h3>
 <ul>
 <li>Firewall/IP-Erkennung: Der weitergeleitete Header (X-Forwarded-For,
 X-Real-IP, CF-Connecting-IP, True-Client-IP) wird nur noch dann
@@ -3168,7 +3538,7 @@ Proxy-Modus ohne konfigurierte Trust-Quelle erscheint im Backend ein
 Hinweis. Neuer WP-CLI-Befehl
 <code>wp creacaptcha refresh-cloudflare-ips</code>.</li>
 </ul>
-<h3 id="section-32">0.14.0</h3>
+<h3 id="section-33">0.14.0</h3>
 <ul>
 <li>Statistik: Die Statistik-Seite hat einen „↻ Aktualisieren”-Button.
 Der „Ereignisse”-Tab erfasst je Ereignis zusätzlich Plugin/Integration,
@@ -3177,7 +3547,7 @@ und die eingereichten Verifizierungsdaten, zeigt eine erweiterte
 Spaltenauswahl und öffnet pro Zeile ein Detail-Fenster mit allen
 erfassten Feldern. Der CSV-Export enthält die neuen Felder.</li>
 </ul>
-<h3 id="section-33">0.13.0</h3>
+<h3 id="section-34">0.13.0</h3>
 <ul>
 <li>WP-CLI: neue Befehlsgruppe <code>wp creacaptcha …</code> für Status,
 Diagnose, Statistik, Einstellungen
@@ -3189,7 +3559,7 @@ Exportieren und Importieren der Einstellungen, für einen vollständigen
 Reset auf Werkseinstellungen sowie zum Laden der Standardwerte unter
 Beibehaltung der gepflegten Listen.</li>
 </ul>
-<h3 id="section-34">0.12.0</h3>
+<h3 id="section-35">0.12.0</h3>
 <ul>
 <li>Statistik: Der „Ereignisse”-Tab hat jetzt eine Filter-Leiste —
 Freitextsuche über IP-Adresse und Pfad, Filter nach Ereignistyp und ein
@@ -3197,7 +3567,7 @@ Von/Bis-Datumsbereich —, blättert seitenweise durch alle aufgezeichneten
 Ereignisse und bietet einen CSV-Export der jeweils gefilterten
 Ereignismenge zur weiteren Analyse.</li>
 </ul>
-<h3 id="section-35">0.11.0</h3>
+<h3 id="section-36">0.11.0</h3>
 <ul>
 <li>Statistik: Die Statistik-Seite ist jetzt ein Dashboard mit drei Tabs
 (Übersicht, Verlauf, Ereignisse). Der „Übersicht”-Tab zeigt KPI-Kacheln
@@ -3205,14 +3575,14 @@ für den 24-Stunden-Blick und eine Vergleichstabelle über vier
 Zeitfenster (24 Stunden, 7 Tage, 30 Tage, 90 Tage); ein neuer
 stündlicher Zähler liefert die Daten für das 24-Stunden-Fenster.</li>
 </ul>
-<h3 id="section-36">0.10.0</h3>
+<h3 id="section-37">0.10.0</h3>
 <ul>
 <li>Backend: Die Einstellungsseite ist jetzt in sechs thematische Tabs
 gegliedert (Captcha, Formulare, Firewall, Under-Attack, E-Mail-Schutz,
 Analytics) statt einer langen Liste — übersichtlicher, mit weiterhin
 einem gemeinsamen „Änderungen speichern” für alle Tabs.</li>
 </ul>
-<h3 id="section-37">0.9.0</h3>
+<h3 id="section-38">0.9.0</h3>
 <ul>
 <li>E-Mail-Schutz: zusätzlicher Ganzseiten-Buffer-Modus, der das gesamte
 Seiten-HTML verarbeitet und damit auch theme-hart-kodierte
@@ -3220,7 +3590,7 @@ Seiten-HTML verarbeitet und damit auch theme-hart-kodierte
 verschleiert; der Modus ist unter „Einstellungen → CreaCaptcha →
 E-Mail-Schutz” wählbar.</li>
 </ul>
-<h3 id="section-38">0.8.0</h3>
+<h3 id="section-39">0.8.0</h3>
 <ul>
 <li>E-Mail-Obfuskation: <code>mailto:</code>-Links und
 Klartext-E-Mail-Adressen in Inhalten, Auszügen, Text-Widgets und
@@ -3228,35 +3598,35 @@ Kommentaren werden im Seitenquelltext verschleiert und per JavaScript
 erst im Browser wiederhergestellt; ohne JavaScript erscheint ein
 neutraler Platzhalter.</li>
 </ul>
-<h3 id="section-39">0.7.0</h3>
+<h3 id="section-40">0.7.0</h3>
 <ul>
 <li>Analytics &amp; Event-Logging: datenschutzfreundliche aggregierte
 Tageszähler je Ereignistyp und ein Statistik-Dashboard; optional ein
 detaillierter Event-Log (eigene Tabelle, IP-Adressen) mit
 konfigurierbarer Aufbewahrung.</li>
 </ul>
-<h3 id="section-40">0.6.0</h3>
+<h3 id="section-41">0.6.0</h3>
 <ul>
 <li>Under-Attack-Modus: ein einschaltbarer Notfall-Modus, der jeden
 anonymen Besucher per Interstitial-Proof-of-Work-Abfrage prüft, bevor er
 die Website erreicht; ein zeitlich begrenzter, signierter Pass-Cookie
 lässt geprüfte Besucher danach frei surfen.</li>
 </ul>
-<h3 id="section-41">0.5.0</h3>
+<h3 id="section-42">0.5.0</h3>
 <ul>
 <li>Firewall &amp; Rate-Limiting: IP-Blockliste/-Erlaubnisliste (inkl.
 CIDR-Bereiche), User-Agent-Blockliste und ein per-IP-Rate-Limiter mit
 wählbarem Wirkungsbereich. Beide laufen als frühe Request-Guards, mit
 Proxy-Modus für die Client-IP-Ermittlung.</li>
 </ul>
-<h3 id="section-42">0.4.0</h3>
+<h3 id="section-43">0.4.0</h3>
 <ul>
 <li>Integrationen für Contact Form 7 und Forminator: automatischer
 Proof-of-Work-Schutz für die Formulare beider Plugins, mit
 <code>[creationell_captcha]</code>-Platzhalter zur Positionierung und je
 einem Einstellungs-Schalter.</li>
 </ul>
-<h3 id="section-43">0.3.0</h3>
+<h3 id="section-44">0.3.0</h3>
 <ul>
 <li>Interceptor-Modul: generischer serverseitiger Request-Schutz für
 eigene Formular-Pfade (<code>*</code>-Wildcards, fail-closed), Shortcode
@@ -3264,14 +3634,14 @@ eigene Formular-Pfade (<code>*</code>-Wildcards, fail-closed), Shortcode
 <code>creationell_captcha_widget()</code> zum Einbau des Widgets in
 beliebige Formulare.</li>
 </ul>
-<h3 id="section-44">0.2.0</h3>
+<h3 id="section-45">0.2.0</h3>
 <ul>
 <li>Captcha-Mechanik: Proof-of-Work-Sicherheitsabfrage (PBKDF2/SHA-256
 oder Argon2id), Challenge-REST-Endpoint, gebündelte
 ALTCHA-Widget-Web-Component, Replay-Schutz und Schutz der vier
 WordPress-Kernformulare.</li>
 </ul>
-<h3 id="section-45">0.1.0</h3>
+<h3 id="section-46">0.1.0</h3>
 <ul>
 <li>Erstes Grundgerüst: Plugin-Bootstrap, Settings-API-Seite, gebündelte
 ALTCHA-Bibliothek (Composer + Strauss) und

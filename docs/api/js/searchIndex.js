@@ -41,6 +41,66 @@ Search.appendIndex(
             "summary": "",
             "url": "namespaces/default.html#constant_CREATIONELL_CAPTCHA_DEBUG"
         },                {
+            "fqsen": "\\CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE",
+            "name": "CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE",
+            "summary": "Name\u0020der\u0020Ability.",
+            "url": "namespaces/default.html#constant_CREATIONELL_CAPTCHA_ABILITY_DIAGNOSE"
+        },                {
+            "fqsen": "\\CREATIONELL_CAPTCHA_ABILITY_CATEGORY",
+            "name": "CREATIONELL_CAPTCHA_ABILITY_CATEGORY",
+            "summary": "Ability\u002DKategorie.\u0020Kategorien\u0020sind\u0020global\u0020und\u0020die\u0020Registrierung\u0020ist\nFIRST\u002DWINS,\u0020deshalb\u0020l\u00E4uft\u0020sie\u0020\u00FCber\u0020wp_has_ability_category\u0028\u0029.",
+            "url": "namespaces/default.html#constant_CREATIONELL_CAPTCHA_ABILITY_CATEGORY"
+        },                {
+            "fqsen": "\\creationell_captcha_abilities_enabled\u0028\u0029",
+            "name": "creationell_captcha_abilities_enabled",
+            "summary": "Ob\u0020die\u0020Ability\u0020registriert\u0020werden\u0020soll.",
+            "url": "namespaces/default.html#function_creationell_captcha_abilities_enabled"
+        },                {
+            "fqsen": "\\creationell_captcha_ability_capability_name\u0028\u0029",
+            "name": "creationell_captcha_ability_capability_name",
+            "summary": "Capability,\u0020die\u0020das\u0020Ausf\u00FChren\u0020einer\u0020Ability\u0020verlangt\u0020\u2014\u0020nach\u0020dem\u0020Filter.",
+            "url": "namespaces/default.html#function_creationell_captcha_ability_capability_name"
+        },                {
+            "fqsen": "\\creationell_captcha_ability_user_can\u0028\u0029",
+            "name": "creationell_captcha_ability_user_can",
+            "summary": "Ob\u0020der\u0020aktuelle\u0020Benutzer\u0020eine\u0020Ability\u0020ausf\u00FChren\u0020darf.",
+            "url": "namespaces/default.html#function_creationell_captcha_ability_user_can"
+        },                {
+            "fqsen": "\\creationell_captcha_ability_required_capabilities\u0028\u0029",
+            "name": "creationell_captcha_ability_required_capabilities",
+            "summary": "Capabilities,\u0020die\u0020die\u0020Ability\u0020als\u0020\u0060required_capabilities\u0060\u0020deklariert\n\u0028WordPress\u00207.2\u0029.",
+            "url": "namespaces/default.html#function_creationell_captcha_ability_required_capabilities"
+        },                {
+            "fqsen": "\\creationell_captcha_ability_permission\u0028\u0029",
+            "name": "creationell_captcha_ability_permission",
+            "summary": "Permission\u002DCallback\u0020von\u0020\u0060creationell\u002Dcaptcha\/diagnose\u0060.",
+            "url": "namespaces/default.html#function_creationell_captcha_ability_permission"
+        },                {
+            "fqsen": "\\creationell_captcha_ability_diagnose_result\u0028\u0029",
+            "name": "creationell_captcha_ability_diagnose_result",
+            "summary": "Formt\u0020die\u0020Zeilen\u0020von\u0020Diagnostics\u003A\u003Acollect\u0028\u0029\u0020in\u0020die\u0020Antwort\u0020der\u0020Ability.",
+            "url": "namespaces/default.html#function_creationell_captcha_ability_diagnose_result"
+        },                {
+            "fqsen": "\\creationell_captcha_ability_diagnose\u0028\u0029",
+            "name": "creationell_captcha_ability_diagnose",
+            "summary": "Execute\u002DCallback\u0020von\u0020\u0060creationell\u002Dcaptcha\/diagnose\u0060.",
+            "url": "namespaces/default.html#function_creationell_captcha_ability_diagnose"
+        },                {
+            "fqsen": "\\creationell_captcha_get_ability_definitions\u0028\u0029",
+            "name": "creationell_captcha_get_ability_definitions",
+            "summary": "Die\u0020Registrierungsargumente\u0020jeder\u0020Ability.",
+            "url": "namespaces/default.html#function_creationell_captcha_get_ability_definitions"
+        },                {
+            "fqsen": "\\creationell_captcha_register_ability_category\u0028\u0029",
+            "name": "creationell_captcha_register_ability_category",
+            "summary": "Registriert\u0020die\u0020Kategorie,\u0020sofern\u0020kein\u0020anderes\u0020Plugin\u0020es\u0020schon\u0020getan\u0020hat.",
+            "url": "namespaces/default.html#function_creationell_captcha_register_ability_category"
+        },                {
+            "fqsen": "\\creationell_captcha_register_abilities\u0028\u0029",
+            "name": "creationell_captcha_register_abilities",
+            "summary": "Registriert\u0020die\u0020Abilities.",
+            "url": "namespaces/default.html#function_creationell_captcha_register_abilities"
+        },                {
             "fqsen": "\\creationell_captcha_register_admin_menu\u0028\u0029",
             "name": "creationell_captcha_register_admin_menu",
             "summary": "Registers\u0020the\u0020top\u002Dlevel\u0020\u0022CreaCaptcha\u0022\u0020admin\u0020menu\u0020entry.",
@@ -396,6 +456,146 @@ Search.appendIndex(
             "summary": "The\u0020blog\u0020the\u0020memo\u0020above\u0020was\u0020taken\u0020on,\u0020or\u0020\u002D1\u0020when\u0020it\u0020holds\u0020nothing.",
             "url": "classes/Creationell-Captcha-Analytics.html#property_table_exists_memo_blog"
         },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics",
+            "name": "Diagnostics",
+            "summary": "Die\u0020Diagnose\u002DCheckliste\u0020\u0028rein\u0020lesend\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Acollect\u0028\u0029",
+            "name": "collect",
+            "summary": "F\u00FChrt\u0020alle\u0020Pr\u00FCfungen\u0020aus\u0020und\u0020liefert\u0020eine\u0020Zeile\u0020je\u0020Pr\u00FCfung.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_collect"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aplugin_active\u0028\u0029",
+            "name": "plugin_active",
+            "summary": "Ob\u0020ein\u0020Plugin\u0020aktiv\u0020ist\u0020\u0028einzeln\u0020oder\u0020netzwerkweit\u0029\u0020\u2014\u0020ohne\u0020wp\u002Dadmin.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_plugin_active"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Avendored_library_check\u0028\u0029",
+            "name": "vendored_library_check",
+            "summary": "Check\u00201\u0020\u2014\u0020Vendored\u0020Library.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_vendored_library_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aphp_version_check\u0028\u0029",
+            "name": "php_version_check",
+            "summary": "Check\u00207\u0020\u2014\u0020PHP\u002DVersion.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_php_version_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aexclusion_patterns_check\u0028\u0029",
+            "name": "exclusion_patterns_check",
+            "summary": "Check\u002014\u0020\u2014\u0020Interceptor\u002DAusschlussmuster.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_exclusion_patterns_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Ainject_paths_check\u0028\u0029",
+            "name": "inject_paths_check",
+            "summary": "Check\u002015\u0020\u2014\u0020Inject\u002DPfade\u002DAbdeckung.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_inject_paths_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Alegacy_configuration_check\u0028\u0029",
+            "name": "legacy_configuration_check",
+            "summary": "Check\u002016\u0020\u2014\u0020Bestandskonfiguration.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_legacy_configuration_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Acloudflare_cron_check\u0028\u0029",
+            "name": "cloudflare_cron_check",
+            "summary": "Check\u00204\u0020\u2014\u0020Cloudflare\u002DRefresh\u002DCron.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_cloudflare_cron_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Asecret_resolvable\u0028\u0029",
+            "name": "secret_resolvable",
+            "summary": "Ableitung\u0020zu\u0020Check\u00202\u0020und\u0020Check\u002019\u0020\u2014\u0020l\u00F6st\u0020EIN\u0020Secret\u0020aus\u0020seinen\u0020beiden\nQuellen\u0020auf,\u0020ohne\u0020die\u0020Getter\u0020zu\u0020rufen.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_secret_resolvable"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Asanitized_snapshot\u0028\u0029",
+            "name": "sanitized_snapshot",
+            "summary": "Ableitung\u0020zu\u0020Check\u00209\u0020\/\u0020CLI\u002D10\u0020\u2014\u0020der\u0020sanitisierte\u0020Vergleichsstand.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_sanitized_snapshot"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Alogin_coverage_row\u0028\u0029",
+            "name": "login_coverage_row",
+            "summary": "Ableitung\u0020zu\u0020Check\u002011\u0020\u2014\u0020B\u002DI7.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_login_coverage_row"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Ahmac_secrets_check\u0028\u0029",
+            "name": "hmac_secrets_check",
+            "summary": "Check\u00202\u0020\u2014\u0020HMAC\u002DSecrets.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_hmac_secrets_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Asettings_defaults_check\u0028\u0029",
+            "name": "settings_defaults_check",
+            "summary": "Check\u00209\u0020\u2014\u0020Settings\u002DDefaults\u002DVollstaendigkeit\u0020\u002B\u0020CLI\u002D10\u002DWertspezifikation.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_settings_defaults_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Asodium_check\u0028\u0029",
+            "name": "sodium_check",
+            "summary": "Check\u00207b\u0020\u2014\u0020Sodium\u002DExtension\u0020\u0028f\u00FCr\u0020Argon2id\u002DAlgorithmus\u0020erforderlich\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_sodium_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Agd_check\u0028\u0029",
+            "name": "gd_check",
+            "summary": "Check\u002010\u0020\u2014\u0020PHP\u002DGD\u002DExtension\u0020\u0028f\u00FCr\u0020Code\u002DChallenge\u0020erforderlich\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_gd_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Alogin_coverage_check\u0028\u0029",
+            "name": "login_coverage_check",
+            "summary": "Check\u002011\u0020\u2014\u0020Login\u002DFormular\u002DAbdeckung.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_login_coverage_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Amapped_remote_addr_check\u0028\u0029",
+            "name": "mapped_remote_addr_check",
+            "summary": "Check\u002017\u0020\u2014\u0020IPv4\u002Dmapped\u0020REMOTE_ADDR\u0020\u0028Cross\u002DStrang\u002DHinweis\u0020F1,\u0020B\u00FCndel\u00204\/I2\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_mapped_remote_addr_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Amapped_cidr_check\u0028\u0029",
+            "name": "mapped_cidr_check",
+            "summary": "Check\u002018\u0020\u2014\u0020CIDR\u002DEintr\u00E4ge\u0020in\u0020IPv4\u002Dmapped\u002DNotation\u0020\u0028Cross\u002DStrang\u002DHinweis\u0020F1\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_mapped_cidr_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Ais_mapped_cidr\u0028\u0029",
+            "name": "is_mapped_cidr",
+            "summary": "Whether\u0020a\u0020CIDR\u0020range\u0027s\u0020subnet\u0020part\u0020is\u0020written\u0020in\u0020IPv4\u002Dmapped\u0020notation\n\u0028\u0060\u003A\u003Affff\u003Aa.b.c.d\/N\u0060\u0020\u2014\u0020RFC\u00204291\u0020\u00A72.5.5.2\u0029,\u0020the\u0020one\u0020shape\n\u0060creationell_captcha_normalize_ip\u0028\u0029\u0060\u0020deliberately\u0020does\u0020not\u0020touch\u0020\u0028see\u0020Check\n18\u0027s\u0020docblock\u0029.\u0020Mirrors\u0020that\u0020function\u0027s\u0020binary\u002Dform\u0020check,\u0020scoped\u0020to\u0020the\nsubnet\u0020segment\u0020of\u0020a\u0020CIDR\u0020entry\u0020instead\u0020of\u0020a\u0020plain\u0020address.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_is_mapped_cidr"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aunderattack_pass_rate_check\u0028\u0029",
+            "name": "underattack_pass_rate_check",
+            "summary": "Check\u002019\u0020\u2014\u0020Under\u002DAttack\u002DPass\u002DRate\u0020\u0028Cross\u002DStrang\u002DHinweis\u0020N1,\u0020\u0022m4\u0022\/\u0022m7\u0022\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_underattack_pass_rate_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aproxy_header_choice_check\u0028\u0029",
+            "name": "proxy_header_choice_check",
+            "summary": "Check\u002020\u0020\u2014\u0020Proxy\u002DHeader\u002DAuswahl\u0020\u0028Cross\u002DStrang\u002DHinweis\u0020N1,\u0020\u0022m2\u0022\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_proxy_header_choice_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aunderattack_cache_check\u0028\u0029",
+            "name": "underattack_cache_check",
+            "summary": "Check\u002021\u0020\u2014\u0020Under\u002DAttack\u002DInterstitial\u0020und\u0020Full\u002DPage\u002DCache\u0020\u0028Cross\u002DStrang\u002DHinweis\nN1,\u0020\u0022m7\u0022,\u0020\u00A73.3\u0020\u2014\u0020nennt\u0020alle\u0020drei\u0020hier\u0020verwendeten\u0020Signale\u0020ausdr\u00FCcklich\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_underattack_cache_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aretention_sweep_check\u0028\u0029",
+            "name": "retention_sweep_check",
+            "summary": "Check\u002022\u0020\u2014\u0020l\u00E4uft\u0020die\u0020Aufbewahrungsfrist\u0020des\u0020Event\u002DLogs\u0020\u00FCberhaupt\u003F",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_retention_sweep_check"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Afiltered_interceptor_lists\u0028\u0029",
+            "name": "filtered_interceptor_lists",
+            "summary": "The\u0020interceptor\u0027s\u0020own\u0020guard\u0020lists,\u0020run\u0020through\u0020the\u0020SAME\u0020filters\n\u0060Interceptor\u003A\u003Ais_guarded\u0028\u0029\u0060\/\u0060action_patterns\u0028\u0029\u0060\u0020apply\u0020at\u0020runtime\n\u0028\u0060creationell_captcha_interceptor_paths\u0060\u0020\/\u0020\u0060_actions\u0060\u0029.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_filtered_interceptor_lists"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Ainject_pattern_covered\u0028\u0029",
+            "name": "inject_pattern_covered",
+            "summary": "Check\u002015\u0020\u2014\u0020whether\u0020a\u0020single\u0020inject\u002Dpath\u0020pattern\u0020has\u0020a\u0020real\u0020counterpart\nin\u0020the\u0020guard\u0020list.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_inject_pattern_covered"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aneutralising_excludes\u0028\u0029",
+            "name": "neutralising_excludes",
+            "summary": "Returns\u0020the\u0020\u0060\u0021\u0060\u002Dexclusion\u0020patterns\u0020of\u0020a\u0020list\u0020that\u0020on\u0020their\u0020own\u0020match\nevery\u0020positive\u0020pattern\u0020of\u0020the\u0020same\u0020list\u0020\u2014\u0020i.e.\u0020that\u0020neutralise\u0020it.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_neutralising_excludes"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\Diagnostics\u003A\u003Aprobe_paths\u0028\u0029",
+            "name": "probe_paths",
+            "summary": "Turns\u0020a\u0020wildcard\u0020pattern\u0020into\u0020concrete\u0020sample\u0020strings\u0020it\u0020covers.",
+            "url": "classes/Creationell-Captcha-Diagnostics.html#method_probe_paths"
+        },                {
             "fqsen": "\\Creationell\\Captcha\\EmailObfuscator",
             "name": "EmailObfuscator",
             "summary": "Obfuscates\u0020mailto\u003A\u0020links\u0020and\u0020plain\u002Dtext\u0020email\u0020addresses\u0020in\u0020front\u002Dend\noutput.\u0020The\u0020real\u0020address\u0020is\u0020XOR\u002Dhex\u0020encoded\u0020into\u0020a\u0020data\u002Dcce\u0020attribute\u0020and\nrestored\u0020client\u002Dside\u0020by\u0020the\u0020decoder\u0020script.\u0020Two\u0020modes\u0020share\u0020this\u0020class\u003A\u0020the\ncontent\u002Dfilter\u0020mode\u0020\u0028process\u0028\u0029\u0029\u0020and\u0020the\u0020full\u002Dpage\u002Dbuffer\u0020mode\n\u0028process_page\u0028\u0029\u0029.\u0020See\u0020the\u0020module\u002D7\u0020and\u0020module\u002D8\u0020design\u0020specs.",
@@ -661,25 +861,80 @@ Search.appendIndex(
             "summary": "Constructor",
             "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method___construct"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aget_remote_manifest\u0028\u0029",
-            "name": "get_remote_manifest",
-            "summary": "Fetch\u0020and\u0020decode\u0020the\u0020remote\u0020manifest\u0020file.",
-            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_get_remote_manifest"
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aregister\u0028\u0029",
+            "name": "register",
+            "summary": "Add\u0020this\u0020copy\u0020to\u0020the\u0020shared\u0020registry.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_register"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Afailure_key\u0028\u0029",
-            "name": "failure_key",
-            "summary": "Transient\u0020key\u0020under\u0020which\u0020a\u0020failed\u0020manifest\u0020fetch\u0020is\u0020remembered.",
-            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_failure_key"
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aregistry\u0028\u0029",
+            "name": "registry",
+            "summary": "Valid\u0020registry\u0020entries,\u0020in\u0020registration\u0020order.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_registry"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aremember_fetch_failure\u0028\u0029",
-            "name": "remember_fetch_failure",
-            "summary": "Remembers\u0020a\u0020failed\u0020manifest\u0020fetch\u0020so\u0020the\u0020next\u0020call\u0020does\u0020not\u0020repeat\u0020it.",
-            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_remember_fetch_failure"
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Ais_leader\u0028\u0029",
+            "name": "is_leader",
+            "summary": "Whether\u0020this\u0020copy\u0020is\u0020the\u0020elected\u0020leader.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_is_leader"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Avalidate_manifest\u0028\u0029",
-            "name": "validate_manifest",
-            "summary": "Structural\u0020check\u0020of\u0020a\u0020decoded\u0020manifest.",
-            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_validate_manifest"
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aelect\u0028\u0029",
+            "name": "elect",
+            "summary": "Elect\u0020the\u0020leader\u0020among\u0020the\u0020registered\u0020copies.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_elect"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024discovered",
+            "name": "discovered",
+            "summary": "",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_discovered"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024members",
+            "name": "members",
+            "summary": "",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_members"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Ais_plugin_loaded\u0028\u0029",
+            "name": "is_plugin_loaded",
+            "summary": "Whether\u0020a\u0020plugin\u0027s\u0020main\u0020file\u0020was\u0020actually\u0020included\u0020in\u0020this\u0020request.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_is_plugin_loaded"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aold_updater_loaded\u0028\u0029",
+            "name": "old_updater_loaded",
+            "summary": "Whether\u0020an\u0020updater\u0020file\u0020from\u0020a\u0020plugin\u0027s\u0020own\u0020folder\u0020was\u0020included\u0020in\u0020this\nrequest.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_old_updater_loaded"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Anormalize_path\u0028\u0029",
+            "name": "normalize_path",
+            "summary": "A\u0020path\u0020with\u0020forward\u0020slashes,\u0020as\u0020WordPress\u0020compares\u0020paths.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_normalize_path"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Ais_vcs_checkout\u0028\u0029",
+            "name": "is_vcs_checkout",
+            "summary": "Whether\u0020a\u0020plugin\u0020directory\u0020is\u0020a\u0020version\u002Dcontrol\u0020checkout.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_is_vcs_checkout"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aforget_members\u0028\u0029",
+            "name": "forget_members",
+            "summary": "Drop\u0020the\u0020plugin\u0020scan\u0020and\u0020member\u0020cache\u0020after\u0020a\u0020plugin\u0020was\u0020deleted\u0020or\u0020updated.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_forget_members"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Amember_by_folder\u0028\u0029",
+            "name": "member_by_folder",
+            "summary": "Find\u0020a\u0020member\u0020by\u0020its\u0020folder\u0020name\u0020\u0028the\u0020slug\u0020WordPress\u0020uses\u0020for\u0020it\u0029.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_member_by_folder"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aknown_slugs\u0028\u0029",
+            "name": "known_slugs",
+            "summary": "Slugs\u0020whose\u0020release\u0020asset\u0020name\u0020an\u0020install\u0020may\u0020claim.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_known_slugs"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Atext\u0028\u0029",
+            "name": "text",
+            "summary": "A\u0020manifest\u0020value\u0020as\u0020plain\u0020text,\u0020or\u0020the\u0020fallback\u0020when\u0020it\u0020is\u0020not\u0020a\u0020scalar.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_text"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aurl\u0028\u0029",
+            "name": "url",
+            "summary": "A\u0020manifest\u0020value\u0020as\u0020a\u0020sanitised\u0020URL,\u0020or\u0020the\u0020fallback.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_url"
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Amanifest_string\u0028\u0029",
             "name": "manifest_string",
@@ -688,13 +943,53 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Ais_https_url\u0028\u0029",
             "name": "is_https_url",
-            "summary": "Whether\u0020a\u0020URL\u0020is\u0020usable\u0020as\u0020a\u0020package\/download\u0020source\u003A\u0020valid\u0020per\nWordPress\u0027\u0020own\u0020rules\u0020\u002Aand\u002A\u0020https.",
+            "summary": "Whether\u0020a\u0020URL\u0020is\u0020usable\u0020as\u0020a\u0020package\u0020source\u003A\u0020valid\u0020per\u0020WordPress\u0027\u0020own\nrules\u0020\u002Aand\u002A\u0020https.",
             "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_is_https_url"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aplugin_info\u0028\u0029",
-            "name": "plugin_info",
-            "summary": "Provide\u0020detailed\u0020plugin\u0020info\u0020in\u0020the\u0020\u201CView\u0020Details\u201D\u0020modal.",
-            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_plugin_info"
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Acache_key_for\u0028\u0029",
+            "name": "cache_key_for",
+            "summary": "Manifest\u0020cache\u0020key\u0020of\u0020a\u0020plugin.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_cache_key_for"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Amay_fetch_on_read\u0028\u0029",
+            "name": "may_fetch_on_read",
+            "summary": "Whether\u0020rendering\u0020update\u0020data\u0020may\u0020fetch\u0020an\u0020uncached\u0020manifest.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_may_fetch_on_read"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Ais_background\u0028\u0029",
+            "name": "is_background",
+            "summary": "Whether\u0020this\u0020request\u0020is\u0020cron\u0020or\u0020WP\u002DCLI,\u0020where\u0020latency\u0020does\u0020not\u0020matter.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_is_background"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aget_remote_manifest\u0028\u0029",
+            "name": "get_remote_manifest",
+            "summary": "Fetch\u0020and\u0020decode\u0020a\u0020remote\u0020manifest\u0020file.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_get_remote_manifest"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Acached_manifest\u0028\u0029",
+            "name": "cached_manifest",
+            "summary": "The\u0020cached\u0020manifest\u0020of\u0020a\u0020plugin,\u0020or\u0020null.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_cached_manifest"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aremember_failure\u0028\u0029",
+            "name": "remember_failure",
+            "summary": "Back\u0020off\u0020after\u0020a\u0020failed\u0020manifest\u0020fetch.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_remember_failure"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Avalidate_manifest\u0028\u0029",
+            "name": "validate_manifest",
+            "summary": "Structural\u0020check\u0020of\u0020a\u0020decoded\u0020manifest.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_validate_manifest"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Apackage_url\u0028\u0029",
+            "name": "package_url",
+            "summary": "The\u0020manifest\u0027s\u0020download\u0020URL,\u0020if\u0020it\u0020is\u0020a\u0020release\u0020asset\u0020of\u0020this\u0020very\u0020plugin.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_package_url"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aicons\u0028\u0029",
+            "name": "icons",
+            "summary": "Icon\u0020URLs\u0020from\u0020the\u0020manifest\u0020as\u0020an\u0020array\u0020\u0028core\u0020indexes\u0020it\u0020with\u0020\u005B\u005D\u0029.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_icons"
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Adefault_profile_url\u0028\u0029",
             "name": "default_profile_url",
@@ -708,23 +1003,158 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Amanifest_url_or_default\u0028\u0029",
             "name": "manifest_url_or_default",
-            "summary": "Returns\u0020a\u0020manifest\u002Dsupplied\u0020URL\u0020if\u0020WordPress\u0020considers\u0020it\u0020a\u0020valid\nhttp\u0028s\u0029\u0020URL,\u0020otherwise\u0020the\u0020given\u0020default.",
+            "summary": "A\u0020manifest\u002Dsupplied\u0020URL\u0020if\u0020WordPress\u0020considers\u0020it\u0020a\u0020valid\u0020http\u0028s\u0029\u0020URL,\notherwise\u0020the\u0020given\u0020default.\u0020These\u0020end\u0020up\u0020as\u0020href\/src\u0020in\u0020the\u0020admin\u0027s\nbrowser,\u0020so\u0020a\u0020\u0060javascript\u003A\u0060\u0020or\u0020loopback\u0020URL\u0020must\u0020not\u0020pass.",
             "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_manifest_url_or_default"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aplugin_info\u0028\u0029",
+            "name": "plugin_info",
+            "summary": "Provide\u0020detailed\u0020plugin\u0020info\u0020in\u0020the\u0020\u201CView\u0020Details\u201D\u0020modal.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_plugin_info"
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Acheck_update\u0028\u0029",
             "name": "check_update",
-            "summary": "Check\u0020for\u0020available\u0020plugin\u0020updates.",
+            "summary": "Inject\u0020update\u0020information\u0020for\u0020every\u0020family\u0020member.",
             "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_check_update"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aentry\u0028\u0029",
+            "name": "entry",
+            "summary": "Build\u0020one\u0020update\u0020entry.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_entry"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Astrip_packages\u0028\u0029",
+            "name": "strip_packages",
+            "summary": "Remove\u0020Creationell\u0020package\u0020URLs\u0020before\u0020the\u0020update\u0020transient\u0020is\u0020stored.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_strip_packages"
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aclear_cache\u0028\u0029",
             "name": "clear_cache",
-            "summary": "Clear\u0020cached\u0020manifest\u0020after\u0020a\u0020successful\u0020update.",
+            "summary": "Clear\u0020cached\u0020manifests\u0020\u0028and\u0020their\u0020failure\u0020markers\u0029\u0020after\u0020an\u0020update.",
             "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_clear_cache"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aclaimed_slug\u0028\u0029",
+            "name": "claimed_slug",
+            "summary": "The\u0020slug\u0020an\u0020install\u0020by\u0020URL\u0020belongs\u0020to,\u0020\u0027\u0027\u0020when\u0020it\u0020is\u0020not\u0020ours,\u0020null\u0020when\nthe\u0020URL\u0020could\u0020not\u0020be\u0020examined.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_claimed_slug"
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Averify_download_checksum\u0028\u0029",
             "name": "verify_download_checksum",
-            "summary": "Verify\u0020the\u0020package\u0020checksum\u0020and\u0020hand\u0020the\u0020verified\u0020file\u0020to\u0020the\u0020installer.",
+            "summary": "Verify\u0020download\u0020checksum\u0020before\u0020installation.",
             "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_verify_download_checksum"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Aruns_old_copy\u0028\u0029",
+            "name": "runs_old_copy",
+            "summary": "Whether\u0020a\u0020Creationell\u0020plugin\u0027s\u0020own\u0020pre\u002D2.0\u0020updater\u0020copy\u0020runs\u0020in\u0020this\u0020request\u003A\nthe\u0020plugin\u0020is\u0020loaded,\u0020not\u0020registered,\u0020and\u0020an\u0020updater\u0020file\u0020from\u0020its\u0020folder\nis\u0020loaded.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_runs_old_copy"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Ais_registered_file\u0028\u0029",
+            "name": "is_registered_file",
+            "summary": "Whether\u0020a\u0020plugin\u0020file\u0020belongs\u0020to\u0020a\u0020registered\u0020\u00282.0\u002B\u0029\u0020copy.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_is_registered_file"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Ainsecure_package_error\u0028\u0029",
+            "name": "insecure_package_error",
+            "summary": "Refusal\u0020of\u0020a\u0020package\u0020that\u0020is\u0020not\u0020served\u0020over\u0020https.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_insecure_package_error"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Arelease_not_current_error\u0028\u0029",
+            "name": "release_not_current_error",
+            "summary": "Refusal\u0020of\u0020an\u0020install\u0020by\u0020URL\u0020whose\u0020release\u0020tag\u0020is\u0020not\u0020the\u0020manifest\u0027s.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_release_not_current_error"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Amanifest_unavailable_error\u0028\u0029",
+            "name": "manifest_unavailable_error",
+            "summary": "Refusal\u0020when\u0020no\u0020manifest\u0020is\u0020at\u0020hand\u0020to\u0020verify\u0020against.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_manifest_unavailable_error"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Achecksum_error\u0028\u0029",
+            "name": "checksum_error",
+            "summary": "Checksum\u0020mismatch\u0020error.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_checksum_error"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003Alog\u0028\u0029",
+            "name": "log",
+            "summary": "Write\u0020a\u0020log\u0020line\u0020in\u0020WP_DEBUG\u0020mode.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#method_log"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AUPDATER_VERSION",
+            "name": "UPDATER_VERSION",
+            "summary": "Version\u0020of\u0020this\u0020updater\u0020implementation.\u0020Decides\u0020the\u0020leader\u0020election,\u0020so\u0020it\nmust\u0020be\u0020raised\u0020with\u0020every\u0020change\u0020to\u0020the\u0020family\u0020logic.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_UPDATER_VERSION"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AREGISTRY",
+            "name": "REGISTRY",
+            "summary": "Global\u0020registry\u0020shared\u0020by\u0020all\u0020copies\u0020\u0028each\u0020copy\u0020lives\u0020in\u0020its\u0020own\u0020namespace,\nso\u0020class\u0020statics\u0020are\u0020not\u0020shared\u0029.\u0020Entries\u0020are\u0020plain\u0020arrays\u0020with\u0020the\u0020scalar\nkeys\u0020v,\u0020id,\u0020file,\u0020slug,\u0020manifest,\u0020version.\u0020Later\u0020versions\u0020may\u0020add\u0020keys\u0020but\nmust\u0020never\u0020rename\u0020or\u0020retype\u0020these.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_REGISTRY"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003APLUGIN_URI_PATTERN",
+            "name": "PLUGIN_URI_PATTERN",
+            "summary": "A\u0020Creationell\u0020plugin\u0020is\u0020recognised\u0020by\u0020its\u0020Plugin\u0020URI\u0020together\u0020with\u0020the\ncanonical\u0020file\u0020\u003Cslug\u003E\/\u003Cslug\u003E.php.\u0020The\u0020\u0060\u007E\u0060\u0020delimiter\u0020matters\u003A\u0020none\u0020of\u0020these\npatterns\u0020may\u0020contain\u0020it.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_PLUGIN_URI_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003APLUGIN_URI_NEEDLE",
+            "name": "PLUGIN_URI_NEEDLE",
+            "summary": "Cheap\u0020pre\u002Dfilter\u0020for\u0020discovery\u003A\u0020a\u0020main\u0020file\u0020whose\u0020first\u0020HEADER_BYTES\u0020do\u0020not\ncontain\u0020this\u0020string\u0020cannot\u0020carry\u0020a\u0020matching\u0020Plugin\u0020URI,\u0020so\u0020its\u0020headers\u0020are\nnever\u0020parsed.\u0020get_plugin_data\u0028\u0029\u0020reads\u0020the\u0020same\u00208\u0020KiB\u0020window.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_PLUGIN_URI_NEEDLE"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AHEADER_BYTES",
+            "name": "HEADER_BYTES",
+            "summary": "Bytes\u0020of\u0020a\u0020main\u0020file\u0020that\u0020hold\u0020its\u0020headers\u0020\u0028as\u0020in\u0020get_file_data\u0028\u0029\u0029.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_HEADER_BYTES"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003APACKAGE_PATTERN",
+            "name": "PACKAGE_PATTERN",
+            "summary": "Release\u0020assets\u0020are\u0020published\u0020as\u0020\u003Cslug\u003E.zip\u0020on\u0020the\u0020plugin\u0027s\u0020own\u0020repository.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_PACKAGE_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003ARELEASE_PATH_PATTERN",
+            "name": "RELEASE_PATH_PATTERN",
+            "summary": "Path\u0020of\u0020a\u0020release\u0020asset\u0020of\u0020the\u0020organisation\u0020on\u0020github.com,\u0020lower\u002Dcased\u0020and\nrawurldecoded,\u0020as\u0020the\u0020install\u0020gate\u0020claims\u0020it\u003A\u0020a\u0020tagged\u0020or\u0020a\u0020\u0022latest\u0022\u0020asset.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_RELEASE_PATH_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AVERSION_TAG_PATTERN",
+            "name": "VERSION_TAG_PATTERN",
+            "summary": "A\u0020release\u0020tag\u0020that\u0020names\u0020a\u0020version\u003A\u0020\u0060v1.3.0\u0060\u0020or\u0020\u00601.3.0\u0060,\u0020lower\u002Dcased.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_VERSION_TAG_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AUPDATER_FILE_NAME",
+            "name": "UPDATER_FILE_NAME",
+            "summary": "File\u0020name\u0020of\u0020every\u0020earlier\u0020updater\u0020copy\u0020inside\u0020a\u0020Creationell\u0020plugin.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_UPDATER_FILE_NAME"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AASSET_PATTERN",
+            "name": "ASSET_PATTERN",
+            "summary": "File\u0020name\u0020of\u0020a\u0020release\u0020asset,\u0020lower\u002Dcased,\u0020as\u0020the\u0020install\u0020gate\u0020claims\u0020it.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_ASSET_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003ASLUG_PATTERN",
+            "name": "SLUG_PATTERN",
+            "summary": "Slug\u0020of\u0020a\u0020plugin,\u0020as\u0020used\u0020for\u0020folder\u0020and\u0020main\u0020file.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_SLUG_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AKNOWN_SLUGS",
+            "name": "KNOWN_SLUGS",
+            "summary": "Slugs\u0020whose\u0020release\u0020asset\u0020name\u0020is\u0020claimed\u0020by\u0020an\u0020install\u0020even\u0020when\u0020the\nplugin\u0020is\u0020neither\u0020installed\u0020nor\u0020registered\u0020\u0028a\u0020fresh\u0020install\u0020by\u0020URL\u0029.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_KNOWN_SLUGS"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AMANIFEST_URL_FORMAT",
+            "name": "MANIFEST_URL_FORMAT",
+            "summary": "Manifest\u0020location\u0020of\u0020a\u0020plugin\u003B\u0020registry\u0020entries\u0020must\u0020use\u0020exactly\u0020this.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_MANIFEST_URL_FORMAT"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AHOST_FAIL_KEY",
+            "name": "HOST_FAIL_KEY",
+            "summary": "Host\u002Dwide\u0020breaker\u003A\u0020one\u0020dead\u0020or\u0020slow\u0020github.io\u0020must\u0020not\u0020cost\u0020a\u0020timeout\u0020per\u0020plugin.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_HOST_FAIL_KEY"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AREAD_FETCH_BUDGET",
+            "name": "READ_FETCH_BUDGET",
+            "summary": "Uncached\u0020manifest\u0020fetches\u0020allowed\u0020per\u0020request\u0020while\u0020rendering\u0020update\u0020data.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_READ_FETCH_BUDGET"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003ASLOW_FETCH_SECONDS",
+            "name": "SLOW_FETCH_SECONDS",
+            "summary": "A\u0020successful\u0020fetch\u0020slower\u0020than\u0020this\u0020\u0028seconds\u0029\u0020also\u0020trips\u0020the\u0020host\u0020breaker.",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_SLOW_FETCH_SECONDS"
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AMAX_MANIFEST_BYTES",
             "name": "MAX_MANIFEST_BYTES",
@@ -733,13 +1163,8 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AMANIFEST_JSON_DEPTH",
             "name": "MANIFEST_JSON_DEPTH",
-            "summary": "",
+            "summary": "Maximum\u0020nesting\u0020depth\u0020accepted\u0020from\u0020the\u0020manifest\u0020JSON.",
             "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_MANIFEST_JSON_DEPTH"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003AFETCH_FAILURE_TTL",
-            "name": "FETCH_FAILURE_TTL",
-            "summary": "",
-            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#constant_FETCH_FAILURE_TTL"
         },                {
             "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024plugin_slug",
             "name": "plugin_slug",
@@ -761,15 +1186,30 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_manifest_url"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024cache_key",
-            "name": "cache_key",
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024members_signature",
+            "name": "members_signature",
             "summary": "",
-            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_cache_key"
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_members_signature"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024cache_enabled",
-            "name": "cache_enabled",
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024leader_for_size",
+            "name": "leader_for_size",
             "summary": "",
-            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_cache_enabled"
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_leader_for_size"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024leader_id",
+            "name": "leader_id",
+            "summary": "",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_leader_id"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024read_fetches",
+            "name": "read_fetches",
+            "summary": "",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_read_fetches"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater\u003A\u003A\u0024validated_urls",
+            "name": "validated_urls",
+            "summary": "",
+            "url": "classes/Creationell-Captcha-GitUpdate-CreationellCaptchaGitPluginUpdater.html#property_validated_urls"
         },                {
             "fqsen": "\\Creationell\\Captcha\\RateLimiter",
             "name": "RateLimiter",
@@ -858,7 +1298,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Cloudflare_Command",
             "name": "Cloudflare_Command",
-            "summary": "\u0060wp\u0020creacaptcha\u0020cloudflare\u0020\u2026\u0060\u0020\u2014\u0020refresh,\u0020clear\u0020and\u0020status\u0020for\u0020the\u0020cached\nCloudflare\u0020IP\u002Drange\u0020list.",
+            "summary": "Refreshes,\u0020clears\u0020and\u0020shows\u0020the\u0020cached\u0020Cloudflare\u0020IP\u002Drange\u0020list.",
             "url": "classes/Creationell-Captcha-CLI-Cloudflare-Command.html"
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Cloudflare_Command\u003A\u003Arefresh\u0028\u0029",
@@ -868,7 +1308,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Cloudflare_Command\u003A\u003Aclear\u0028\u0029",
             "name": "clear",
-            "summary": "Deletes\u0020the\u0020cached\u0020Cloudflare\u002Drange\u0020option.\u0020The\u0020next\u0020read\u0020falls\u0020back\u0020to\nthe\u0020bundled\u0020snapshot\u0020until\u0020a\u0020refresh\u0020runs.",
+            "summary": "Deletes\u0020the\u0020cached\u0020Cloudflare\u002Drange\u0020option.",
             "url": "classes/Creationell-Captcha-CLI-Cloudflare-Command.html#method_clear"
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Cloudflare_Command\u003A\u003Astatus\u0028\u0029",
@@ -908,7 +1348,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Command\u003A\u003Arepair\u0028\u0029",
             "name": "repair",
-            "summary": "Repairs\u0020a\u0020CreaCaptcha\u0020installation\u003A\u0020secrets,\u0020event\u002Dlog\u0020table,\u0020missing\ndefault\u0020keys,\u0020version\u0020option.",
+            "summary": "Repairs\u0020a\u0020CreaCaptcha\u0020installation.",
             "url": "classes/Creationell-Captcha-CLI-Command.html#method_repair"
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Command\u003A\u003Afeature_map\u0028\u0029",
@@ -931,109 +1371,9 @@ Search.appendIndex(
             "summary": "Runs\u0020the\u0020diagnostic\u0020checklist\u0020and\u0020prints\u0020a\u0020status\u0020table.",
             "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method___invoke"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Acloudflare_cron_check\u0028\u0029",
-            "name": "cloudflare_cron_check",
-            "summary": "Check\u00204\u0020\u2014\u0020Cloudflare\u002DRefresh\u002DCron.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_cloudflare_cron_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Asecret_resolvable\u0028\u0029",
-            "name": "secret_resolvable",
-            "summary": "Ableitung\u0020zu\u0020Check\u00202\u0020und\u0020Check\u002019\u0020\u2014\u0020l\u00F6st\u0020EIN\u0020Secret\u0020aus\u0020seinen\u0020beiden\nQuellen\u0020auf,\u0020ohne\u0020die\u0020Getter\u0020zu\u0020rufen.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_secret_resolvable"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Asanitized_snapshot\u0028\u0029",
-            "name": "sanitized_snapshot",
-            "summary": "Ableitung\u0020zu\u0020Check\u00209\u0020\/\u0020CLI\u002D10\u0020\u2014\u0020der\u0020sanitisierte\u0020Vergleichsstand.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_sanitized_snapshot"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Alogin_coverage_row\u0028\u0029",
-            "name": "login_coverage_row",
-            "summary": "Ableitung\u0020zu\u0020Check\u002011\u0020\u2014\u0020B\u002DI7.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_login_coverage_row"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Ahmac_secrets_check\u0028\u0029",
-            "name": "hmac_secrets_check",
-            "summary": "Check\u00202\u0020\u2014\u0020HMAC\u002DSecrets.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_hmac_secrets_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Asettings_defaults_check\u0028\u0029",
-            "name": "settings_defaults_check",
-            "summary": "Check\u00209\u0020\u2014\u0020Settings\u002DDefaults\u002DVollstaendigkeit\u0020\u002B\u0020CLI\u002D10\u002DWertspezifikation.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_settings_defaults_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Asodium_check\u0028\u0029",
-            "name": "sodium_check",
-            "summary": "Check\u00207b\u0020\u2014\u0020Sodium\u002DExtension\u0020\u0028f\u00FCr\u0020Argon2id\u002DAlgorithmus\u0020erforderlich\u0029.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_sodium_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Agd_check\u0028\u0029",
-            "name": "gd_check",
-            "summary": "Check\u002010\u0020\u2014\u0020PHP\u002DGD\u002DExtension\u0020\u0028f\u00FCr\u0020Code\u002DChallenge\u0020erforderlich\u0029.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_gd_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Alogin_coverage_check\u0028\u0029",
-            "name": "login_coverage_check",
-            "summary": "Check\u002011\u0020\u2014\u0020Login\u002DFormular\u002DAbdeckung.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_login_coverage_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Amapped_remote_addr_check\u0028\u0029",
-            "name": "mapped_remote_addr_check",
-            "summary": "Check\u002017\u0020\u2014\u0020IPv4\u002Dmapped\u0020REMOTE_ADDR\u0020\u0028Cross\u002DStrang\u002DHinweis\u0020F1,\u0020B\u00FCndel\u00204\/I2\u0029.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_mapped_remote_addr_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Amapped_cidr_check\u0028\u0029",
-            "name": "mapped_cidr_check",
-            "summary": "Check\u002018\u0020\u2014\u0020CIDR\u002DEintr\u00E4ge\u0020in\u0020IPv4\u002Dmapped\u002DNotation\u0020\u0028Cross\u002DStrang\u002DHinweis\u0020F1\u0029.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_mapped_cidr_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Ais_mapped_cidr\u0028\u0029",
-            "name": "is_mapped_cidr",
-            "summary": "Whether\u0020a\u0020CIDR\u0020range\u0027s\u0020subnet\u0020part\u0020is\u0020written\u0020in\u0020IPv4\u002Dmapped\u0020notation\n\u0028\u0060\u003A\u003Affff\u003Aa.b.c.d\/N\u0060\u0020\u2014\u0020RFC\u00204291\u0020\u00A72.5.5.2\u0029,\u0020the\u0020one\u0020shape\n\u0060creationell_captcha_normalize_ip\u0028\u0029\u0060\u0020deliberately\u0020does\u0020not\u0020touch\u0020\u0028see\u0020Check\n18\u0027s\u0020docblock\u0029.\u0020Mirrors\u0020that\u0020function\u0027s\u0020binary\u002Dform\u0020check,\u0020scoped\u0020to\u0020the\nsubnet\u0020segment\u0020of\u0020a\u0020CIDR\u0020entry\u0020instead\u0020of\u0020a\u0020plain\u0020address.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_is_mapped_cidr"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Aunderattack_pass_rate_check\u0028\u0029",
-            "name": "underattack_pass_rate_check",
-            "summary": "Check\u002019\u0020\u2014\u0020Under\u002DAttack\u002DPass\u002DRate\u0020\u0028Cross\u002DStrang\u002DHinweis\u0020N1,\u0020\u0022m4\u0022\/\u0022m7\u0022\u0029.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_underattack_pass_rate_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Aproxy_header_choice_check\u0028\u0029",
-            "name": "proxy_header_choice_check",
-            "summary": "Check\u002020\u0020\u2014\u0020Proxy\u002DHeader\u002DAuswahl\u0020\u0028Cross\u002DStrang\u002DHinweis\u0020N1,\u0020\u0022m2\u0022\u0029.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_proxy_header_choice_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Aunderattack_cache_check\u0028\u0029",
-            "name": "underattack_cache_check",
-            "summary": "Check\u002021\u0020\u2014\u0020Under\u002DAttack\u002DInterstitial\u0020und\u0020Full\u002DPage\u002DCache\u0020\u0028Cross\u002DStrang\u002DHinweis\nN1,\u0020\u0022m7\u0022,\u0020\u00A73.3\u0020\u2014\u0020nennt\u0020alle\u0020drei\u0020hier\u0020verwendeten\u0020Signale\u0020ausdr\u00FCcklich\u0029.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_underattack_cache_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Aretention_sweep_check\u0028\u0029",
-            "name": "retention_sweep_check",
-            "summary": "Check\u002022\u0020\u2014\u0020l\u00E4uft\u0020die\u0020Aufbewahrungsfrist\u0020des\u0020Event\u002DLogs\u0020\u00FCberhaupt\u003F",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_retention_sweep_check"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Afiltered_interceptor_lists\u0028\u0029",
-            "name": "filtered_interceptor_lists",
-            "summary": "The\u0020interceptor\u0027s\u0020own\u0020guard\u0020lists,\u0020run\u0020through\u0020the\u0020SAME\u0020filters\n\u0060Interceptor\u003A\u003Ais_guarded\u0028\u0029\u0060\/\u0060action_patterns\u0028\u0029\u0060\u0020apply\u0020at\u0020runtime\n\u0028\u0060creationell_captcha_interceptor_paths\u0060\u0020\/\u0020\u0060_actions\u0060\u0029.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_filtered_interceptor_lists"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Ainject_pattern_covered\u0028\u0029",
-            "name": "inject_pattern_covered",
-            "summary": "Check\u002015\u0020\u2014\u0020whether\u0020a\u0020single\u0020inject\u002Dpath\u0020pattern\u0020has\u0020a\u0020real\u0020counterpart\nin\u0020the\u0020guard\u0020list.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_inject_pattern_covered"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Aneutralising_excludes\u0028\u0029",
-            "name": "neutralising_excludes",
-            "summary": "Returns\u0020the\u0020\u0060\u0021\u0060\u002Dexclusion\u0020patterns\u0020of\u0020a\u0020list\u0020that\u0020on\u0020their\u0020own\u0020match\nevery\u0020positive\u0020pattern\u0020of\u0020the\u0020same\u0020list\u0020\u2014\u0020i.e.\u0020that\u0020neutralise\u0020it.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_neutralising_excludes"
-        },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\Doctor_Command\u003A\u003Aprobe_paths\u0028\u0029",
-            "name": "probe_paths",
-            "summary": "Turns\u0020a\u0020wildcard\u0020pattern\u0020into\u0020concrete\u0020sample\u0020strings\u0020it\u0020covers.",
-            "url": "classes/Creationell-Captcha-CLI-Doctor-Command.html#method_probe_paths"
-        },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\List_Command",
             "name": "List_Command",
-            "summary": "Manages\u0020one\u0020list\u002Dtype\u0020setting\u0020\u2014\u0020IP\u0020block\/allow\u0020list,\u0020UA\u0020block\u0020list\u0020or\u0020the\ninterceptor\u0020path\u0020list.\u0020The\u0020same\u0020class\u0020backs\u0020the\u0020blocklist,\u0020allowlist,\nua\u002Dblocklist\u0020and\u0020paths\u0020command\u0020namespaces.",
+            "summary": "Manages\u0020the\u0020entries\u0020of\u0020one\u0020CreaCaptcha\u0020list\u0020setting.",
             "url": "classes/Creationell-Captcha-CLI-List-Command.html"
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\List_Command\u003A\u003A__construct\u0028\u0029",
@@ -1076,15 +1416,15 @@ Search.appendIndex(
             "summary": "Warns\u0020about\u0020entries\u0020that\u0020were\u0020already\u0020stored\u0020before\u0020this\u0020command\u0020ran\u0020and\nare\u0020gone\u0020afterwards\u0020without\u0020having\u0020been\u0020removed\u0020on\u0020purpose.",
             "url": "classes/Creationell-Captcha-CLI-List-Command.html#method_report_collateral_drops"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\List_Command\u003A\u003Anormalise\u0028\u0029",
-            "name": "normalise",
+            "fqsen": "\\Creationell\\Captcha\\CLI\\List_Command\u003A\u003Anormalise_entry\u0028\u0029",
+            "name": "normalise_entry",
             "summary": "Validates\u0020and\u0020normalises\u0020one\u0020entry\u003B\u0020returns\u0020null\u0020when\u0020invalid.",
-            "url": "classes/Creationell-Captcha-CLI-List-Command.html#method_normalise"
+            "url": "classes/Creationell-Captcha-CLI-List-Command.html#method_normalise_entry"
         },                {
-            "fqsen": "\\Creationell\\Captcha\\CLI\\List_Command\u003A\u003Areject_reason\u0028\u0029",
-            "name": "reject_reason",
-            "summary": "A\u0020human\u002Dreadable\u0020reason\u0020why\u0020normalise\u0028\u0029\u0020refused\u0020this\u0020value.",
-            "url": "classes/Creationell-Captcha-CLI-List-Command.html#method_reject_reason"
+            "fqsen": "\\Creationell\\Captcha\\CLI\\List_Command\u003A\u003Aentry_reject_reason\u0028\u0029",
+            "name": "entry_reject_reason",
+            "summary": "A\u0020human\u002Dreadable\u0020reason\u0020why\u0020normalise_entry\u0028\u0029\u0020refused\u0020this\u0020value.",
+            "url": "classes/Creationell-Captcha-CLI-List-Command.html#method_entry_reject_reason"
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\List_Command\u003A\u003Aprefix_zero_reject_reason\u0028\u0029",
             "name": "prefix_zero_reject_reason",
@@ -1113,7 +1453,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Log_Command\u003A\u003Ashow\u0028\u0029",
             "name": "show",
-            "summary": "Zeigt\u0020einen\u0020einzelnen\u0020Event\u002DLog\u002DEintrag\u0020mit\u0020allen\u0020Spalten.",
+            "summary": "Shows\u0020a\u0020single\u0020event\u002Dlog\u0020row\u0020with\u0020all\u0020columns.",
             "url": "classes/Creationell-Captcha-CLI-Log-Command.html#method_show"
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Log_Command\u003A\u003Aescape_row\u0028\u0029",
@@ -1140,6 +1480,11 @@ Search.appendIndex(
             "name": "prune",
             "summary": "Deletes\u0020event\u002Dlog\u0020rows\u0020older\u0020than\u0020the\u0020configured\u0020retention\u0020period.",
             "url": "classes/Creationell-Captcha-CLI-Log-Command.html#method_prune"
+        },                {
+            "fqsen": "\\Creationell\\Captcha\\CLI\\Log_Command\u003A\u003Adb_error_suffix\u0028\u0029",
+            "name": "db_error_suffix",
+            "summary": "Die\u0020letzte\u0020Datenbank\u002DFehlermeldung\u0020als\u0020Anhang,\u0020falls\u0020es\u0020eine\u0020gibt.",
+            "url": "classes/Creationell-Captcha-CLI-Log-Command.html#method_db_error_suffix"
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Settings_Command",
             "name": "Settings_Command",
@@ -1223,7 +1568,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Test_Bypass_Command\u003A\u003A__invoke\u0028\u0029",
             "name": "__invoke",
-            "summary": "Simulates\u0020the\u0020bypass\u0020evaluation\u0020with\u0020the\u0020supplied\u0020flag\u0020values.\u0020Flags\u0020are\noptional\u0020\u2014\u0020anything\u0020not\u0020provided\u0020is\u0020treated\u0020as\u0020non\u002Dmatching.",
+            "summary": "Simulates\u0020the\u0020bypass\u0020evaluation\u0020with\u0020the\u0020supplied\u0020flag\u0020values.",
             "url": "classes/Creationell-Captcha-CLI-Test-Bypass-Command.html#method___invoke"
         },                {
             "fqsen": "\\Creationell\\Captcha\\CLI\\Test_Bypass_Command\u003A\u003Anote_ip_resolution_gap\u0028\u0029",
@@ -2011,6 +2356,11 @@ Search.appendIndex(
             "summary": "Dritte\u0020und\u0020letzte\u0020K\u00FCrzungsstufe\u003A\u0020z\u00E4hlt\u0020UTF\u002D8\u002DStartbytes.",
             "url": "namespaces/default.html#function_creationell_captcha_truncate_chars_by_bytes"
         },                {
+            "fqsen": "\\creationell_captcha_settings_notice\u0028\u0029",
+            "name": "creationell_captcha_settings_notice",
+            "summary": "Meldet\u0020eine\u0020Korrektur\u0020des\u0020Sanitizers\u0020an\u0020die\u0020Einstellungsseite\u0020\u2014\u0020falls\u0020es\u0020sie\nin\u0020diesem\u0020Request\u0020gibt.",
+            "url": "namespaces/default.html#function_creationell_captcha_settings_notice"
+        },                {
             "fqsen": "\\creationell_captcha_sanitize_settings\u0028\u0029",
             "name": "creationell_captcha_sanitize_settings",
             "summary": "Sanitises\u0020the\u0020settings\u0020array\u0020before\u0020it\u0020is\u0020stored.",
@@ -2205,6 +2555,11 @@ Search.appendIndex(
             "name": "creationell_captcha_register_assets",
             "summary": "Registers\u0020the\u0020widget\u0020script\u0020and\u0020\u2014\u0020for\u0020Argon2id\u0020\u2014\u0020its\u0020worker\u0020registration.",
             "url": "namespaces/default.html#function_creationell_captcha_register_assets"
+        },                {
+            "fqsen": "\\creationell_captcha_widget_error_script\u0028\u0029",
+            "name": "creationell_captcha_widget_error_script",
+            "summary": "Inline\u0020JS\u0020that\u0020sets\u0020the\u0020widget\u0027s\u0020\u0060formatError\u0060\u0020via\u0020\u0060\u0024altcha.defaults\u0060.",
+            "url": "namespaces/default.html#function_creationell_captcha_widget_error_script"
         },                {
             "fqsen": "\\creationell_captcha_safe_inline_css\u0028\u0029",
             "name": "creationell_captcha_safe_inline_css",

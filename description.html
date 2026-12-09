@@ -92,8 +92,10 @@ laden”-Schritt (Listen bleiben erhalten)</li>
 <code>wp creacaptcha</code> für Status, Diagnose, Modul-Aktivierung,
 Listen, Event-Log, Cloudflare-Refresh und Bypass-Tests</li>
 <li><strong>Self-Hosted-Updater</strong> — Updates direkt aus
-GitHub-Releases mit SHA-256-Manifest-Verifikation (timing-safe
-<code>hash_equals</code>)</li>
+GitHub-Releases, jedes Paket per SHA-256 gegen das Manifest geprüft
+(timing-safe <code>hash_equals</code>) und nur über HTTPS; ein Updater
+bedient alle installierten Creationell-Plugins, auch inaktive, solange
+eines mit diesem Updater aktiv ist</li>
 <li><strong>Kein Lizenz-Gate</strong> — Alle Funktionen sind dauerhaft
 aktiv. GPL-2.0-or-later</li>
 </ul>

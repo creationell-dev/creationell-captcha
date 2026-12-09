@@ -93,7 +93,10 @@ Plugin sauber?</h3>
 reicht für den Betrieb. Wer auch die Daten loswerden will, kann das
 Plugin anschließend löschen — der <code>uninstall.php</code>-Cleanup
 entfernt alle Options, Transients (inklusive <code>_cc_*</code>-Caches
-und <code>_git_update_*</code>-Locks) sowie die Event-Tabelle.</p>
+sowie Manifest-Cache, Fehlermarke und Sperre des Updaters) sowie die
+Event-Tabelle. Die mit den anderen Creationell-Plugins geteilte
+Host-Sperre des Updaters (höchstens 15 Minuten gültig) wird nur
+gelöscht, wenn kein anderes Creationell-Plugin mehr installiert ist.</p>
 <h3 id="funktioniert-das-plugin-mit-multisite">Funktioniert das Plugin
 mit Multisite?</h3>
 <p>Ja, allerdings pro Site einzeln aktivierbar. Es gibt aktuell keine
@@ -119,9 +122,18 @@ das Event-Log zeigt alle abgewiesenen Requests samt Grund.</p>
 auf eine neue Version?</h3>
 <p>Drei Wege: (1) Der eingebaute Self-Hosted-Updater zeigt neue
 Versionen automatisch im <strong>Plugins</strong>-Bildschirm — wie ein
-normales wp.org-Update. (2) ZIP von der GitHub-Release-Seite
-herunterladen und manuell über <strong>Plugins → Installieren → Plugin
-hochladen</strong> einspielen. (3) Per WP-CLI:
+normales wp.org-Update, auch solange das Plugin deaktiviert ist, sofern
+ein anderes Creationell-Plugin mit diesem Updater aktiv ist und das
+Plugin im Ordner <code>creationell-captcha</code> liegt. (2) ZIP von der
+GitHub-Release-Seite herunterladen und manuell über <strong>Plugins →
+Installieren → Plugin hochladen</strong> einspielen. Ein hochgeladenes
+ZIP wird nicht gegen das Manifest geprüft; die Prüfsumme vorher selbst
+mit der Datei <code>creationell-captcha.zip.sha256</code> des Releases
+vergleichen. Das ist auch der Weg zurück auf eine ältere Version. (3)
+Per WP-CLI:
 <code>wp plugin install --activate &lt;release-url&gt;</code> mit der
-URL aus den GitHub-Releases.</p>
+URL aus den GitHub-Releases; ist dabei ein Creationell-Plugin aktiv,
+prüft der Updater auch dieses Paket gegen die Prüfsumme im Manifest. Das
+geht nur für die aktuelle Version; die Release-URL einer anderen Version
+wird abgelehnt.</p>
 <hr />

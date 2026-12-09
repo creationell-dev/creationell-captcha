@@ -133,7 +133,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">21</span>
+    <span class="phpdocumentor-element-found-in__line">22</span>
 
     </aside>
 
@@ -192,8 +192,7 @@
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>Repairs a CreaCaptcha installation: secrets, event-log table, missing
-default keys, version option.</dd>
+<dd>Repairs a CreaCaptcha installation.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Creationell-Captcha-CLI-Command.html#method_stats">stats()</a>
@@ -251,7 +250,7 @@ default keys, version option.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">251</span>
+    <span class="phpdocumentor-element-found-in__line">258</span>
 
     </aside>
 
@@ -264,8 +263,7 @@ default keys, version option.</dd>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Exit-Code 1, wenn der Schalter nicht gesetzt werden konnte — siehe
-<code class="prettyprint">enable</code>.</p>
+        <section class="phpdocumentor-description"><p>Exits with code 1 if the switch could not be set (see <code class="prettyprint">enable</code>).</p>
 <h2>OPTIONS</h2>
 <feature>
 : Feature to disable: interceptor, firewall, ratelimit, underattack, event-log, email-obfuscation, code-challenge, comments, login, registration, password-reset, cf7, forminator, wpforms, woocommerce, wc-checkout, wc-login, wc-registration, wc-lost-password.
@@ -316,7 +314,7 @@ default keys, version option.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">229</span>
+    <span class="phpdocumentor-element-found-in__line">234</span>
 
     </aside>
 
@@ -329,10 +327,9 @@ default keys, version option.</dd>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Exit-Code 1, wenn der Schalter nicht gesetzt werden konnte — etwa weil
-das zugehörige Formular-Plugin nicht aktiv ist und die Einstellung
-deshalb gar nicht existiert (früher: Erfolgsmeldung mit Exit 0, ohne dass
-sich etwas änderte).</p>
+        <section class="phpdocumentor-description"><p>Exits with code 1 if the switch could not be set — for example because
+the form plugin it belongs to is not active, so the setting does not
+exist.</p>
 <h2>OPTIONS</h2>
 <feature>
 : Feature to enable: interceptor, firewall, ratelimit, underattack, event-log, email-obfuscation, code-challenge, comments, login, registration, password-reset, cf7, forminator, wpforms, woocommerce, wc-checkout, wc-login, wc-registration, wc-lost-password.
@@ -383,7 +380,7 @@ sich etwas änderte).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">133</span>
+    <span class="phpdocumentor-element-found-in__line">134</span>
 
     </aside>
 
@@ -446,12 +443,11 @@ sich etwas änderte).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">280</span>
+    <span class="phpdocumentor-element-found-in__line">287</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Repairs a CreaCaptcha installation: secrets, event-log table, missing
-default keys, version option.</p>
+        <p class="phpdocumentor-summary">Repairs a CreaCaptcha installation.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -460,13 +456,14 @@ default keys, version option.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Grenze des Werkzeugs (CLI-10): Repariert wird, was FEHLT — ein Secret,
-die Event-Log-Tabelle, ein Einstellungsschlüssel, die Versions-Option.
-Der INHALT vorhandener Einstellungswerte wird nicht gegen die
-Feldspezifikation geprüft; ein an den Plugin-Schreibwegen vorbei
-gesetzter Wert (<code class="prettyprint">wp option patch</code>, direkter DB-Zugriff) überlebt
-<code class="prettyprint">repair</code> und wird erst beim nächsten regulären Speichern normalisiert
-(Einstellungsseite speichern oder <code class="prettyprint">wp creacaptcha settings set &lt;key&gt; &lt;wert&gt;</code>).</p>
+        <section class="phpdocumentor-description"><p>Covers the secrets, the event-log table, missing default keys and the
+version option.</p>
+<p>Only what is missing is repaired. The content of existing setting
+values is not validated: a value written around the plugin (for
+example with <code class="prettyprint">wp option patch</code> or directly in the database) survives
+<code class="prettyprint">repair</code> and is normalised on the next regular save (saving the
+settings page or <code class="prettyprint">wp creacaptcha settings set &lt;key&gt; &lt;value&gt;</code>);
+<code class="prettyprint">wp creacaptcha doctor</code> reports such values.</p>
 <h2>OPTIONS</h2>
 <p>[--yes]
 : Skip the confirmation prompt.</p>
@@ -517,7 +514,7 @@ gesetzter Wert (<code class="prettyprint">wp option patch</code>, direkter DB-Zu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">175</span>
+    <span class="phpdocumentor-element-found-in__line">181</span>
 
     </aside>
 
@@ -582,7 +579,7 @@ gesetzter Wert (<code class="prettyprint">wp option patch</code>, direkter DB-Zu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">38</span>
+    <span class="phpdocumentor-element-found-in__line">39</span>
 
     </aside>
 
@@ -645,7 +642,7 @@ gesetzter Wert (<code class="prettyprint">wp option patch</code>, direkter DB-Zu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">338</span>
+    <span class="phpdocumentor-element-found-in__line">349</span>
 
     </aside>
 
@@ -684,7 +681,7 @@ gesetzter Wert (<code class="prettyprint">wp option patch</code>, direkter DB-Zu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-command.php"><a href="files/includes-cli-class-cli-command.html"><abbr title="includes/cli/class-cli-command.php">class-cli-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">368</span>
+    <span class="phpdocumentor-element-found-in__line">379</span>
 
     </aside>
 

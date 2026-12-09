@@ -213,7 +213,14 @@
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>Zeigt einen einzelnen Event-Log-Eintrag mit allen Spalten.</dd>
+<dd>Shows a single event-log row with all columns.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Creationell-Captcha-CLI-Log-Command.html#method_db_error_suffix">db_error_suffix()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Die letzte Datenbank-Fehlermeldung als Anhang, falls es eine gibt.</dd>
 
     </dl>
 
@@ -243,7 +250,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-log-command.php"><a href="files/includes-cli-class-cli-log-command.html"><abbr title="includes/cli/class-cli-log-command.php">class-cli-log-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">303</span>
+    <span class="phpdocumentor-element-found-in__line">308</span>
 
     </aside>
 
@@ -256,7 +263,8 @@
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><h2>OPTIONS</h2>
+        <section class="phpdocumentor-description"><p>Exits with code 1 if the database answers the delete with an error.</p>
+<h2>OPTIONS</h2>
 <p>[--yes]
 : Skip the confirmation prompt.</p>
 <h2>EXAMPLES</h2>
@@ -306,7 +314,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-log-command.php"><a href="files/includes-cli-class-cli-log-command.html"><abbr title="includes/cli/class-cli-log-command.php">class-cli-log-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">243</span>
+    <span class="phpdocumentor-element-found-in__line">246</span>
 
     </aside>
 
@@ -373,7 +381,7 @@ Verhindert wird die Steuerung des Terminals, nicht die Täuschung des Lesers.</p
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-log-command.php"><a href="files/includes-cli-class-cli-log-command.html"><abbr title="includes/cli/class-cli-log-command.php">class-cli-log-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">210</span>
+    <span class="phpdocumentor-element-found-in__line">213</span>
 
     </aside>
 
@@ -424,7 +432,7 @@ Verhindert wird die Steuerung des Terminals, nicht die Täuschung des Lesers.</p
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-log-command.php"><a href="files/includes-cli-class-cli-log-command.html"><abbr title="includes/cli/class-cli-log-command.php">class-cli-log-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">58</span>
+    <span class="phpdocumentor-element-found-in__line">59</span>
 
     </aside>
 
@@ -439,21 +447,22 @@ Verhindert wird die Steuerung des Terminals, nicht die Täuschung des Lesers.</p
     
         <section class="phpdocumentor-description"><h2>OPTIONS</h2>
 <p>[--number=<n>]
-: How many rows to show. Default: 20. Gedeckelt auf 1000
-(Analytics::query_events()) — ein größerer Wert wird still auf 1000
-begrenzt, ohne Meldung.</p>
+: How many rows to show. Default: 20. At most 1000; a larger value is
+reduced to 1000 with a warning.</p>
 <p>[--type=<type>]
 : Filter by event type (verified, failed, firewall, ratelimit, underattack, underattack_passed, challenge).</p>
 <p>[--fields=<fields>]
-: Komma-Liste der anzuzeigenden Spalten. Default: created_at,event_type,ip,path.
-Verfügbare Spalten: id, created_at, event_type, ip, user_id, user_agent,
+: Comma-separated list of columns to show. Default: created_at,event_type,ip,path.
+Available columns: id, created_at, event_type, ip, user_id, user_agent,
 referrer, path, plugin, action, form_id, interceptor, reason,
 verification_data, request_body.
-Ein unbekannter Spaltenname ist ein Fehler (Exit 1) — auch dann, wenn die
-Abfrage keine Zeilen liefert (E3c: die Prüfung läuft gegen die feste
-Spaltenliste oben, nicht mehr nur gegen die gefundenen Zeilen).</p>
+An unknown column name is an error (exit code 1), even if the query
+returns no rows.</p>
 <p>[--format=<format>]
-: Output format (table, json, yaml, csv).</p>
+: Output format (table, json, yaml, csv). WP-CLI 3 cuts table and csv
+cells longer than 2048 bytes and appends &quot;...&quot;; json and yaml show the
+complete value. Mostly affects user_agent, verification_data and
+request_body.</p>
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creacaptcha log list --number=50 --type=firewall
 wp creacaptcha log list --fields=created_at,event_type,plugin,form_id
@@ -517,7 +526,7 @@ wp creacaptcha log list --fields=created_at,event_type,plugin,form_id
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-log-command.php"><a href="files/includes-cli-class-cli-log-command.html"><abbr title="includes/cli/class-cli-log-command.php">class-cli-log-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">325</span>
+    <span class="phpdocumentor-element-found-in__line">335</span>
 
     </aside>
 
@@ -530,8 +539,10 @@ wp creacaptcha log list --fields=created_at,event_type,plugin,form_id
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><h2>EXAMPLES</h2>
-<p>wp creacaptcha log prune</p>
+        <section class="phpdocumentor-description"><p>Exits with code 1 if the database answers the delete with an error.</p>
+<h2>EXAMPLES</h2>
+<pre class="prettyprint"><code class="prettyprint">wp creacaptcha log prune
+</code></pre>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -576,7 +587,7 @@ wp creacaptcha log list --fields=created_at,event_type,plugin,form_id
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-log-command.php"><a href="files/includes-cli-class-cli-log-command.html"><abbr title="includes/cli/class-cli-log-command.php">class-cli-log-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">266</span>
+    <span class="phpdocumentor-element-found-in__line">269</span>
 
     </aside>
 
@@ -636,11 +647,11 @@ wp creacaptcha log list --fields=created_at,event_type,plugin,form_id
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-log-command.php"><a href="files/includes-cli-class-cli-log-command.html"><abbr title="includes/cli/class-cli-log-command.php">class-cli-log-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">167</span>
+    <span class="phpdocumentor-element-found-in__line">170</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Zeigt einen einzelnen Event-Log-Eintrag mit allen Spalten.</p>
+        <p class="phpdocumentor-summary">Shows a single event-log row with all columns.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -651,9 +662,11 @@ wp creacaptcha log list --fields=created_at,event_type,plugin,form_id
     
         <section class="phpdocumentor-description"><h2>OPTIONS</h2>
 <id>
-: Die Event-ID aus der Spalte `id` in `log list`.
+: The event ID from the `id` column of `log list`.
 <p>[--format=<format>]
-: Output format (table, json, yaml, csv). Default: table.</p>
+: Output format (table, json, yaml, csv). Default: table. WP-CLI 3 cuts
+table and csv cells longer than 2048 bytes and appends &quot;...&quot;; use
+<code class="prettyprint">--format=json</code> for a complete request_body or verification_data.</p>
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creacaptcha log show 42
 wp creacaptcha log show 42 --format=json
@@ -688,6 +701,45 @@ wp creacaptcha log show 42 --format=json
     
     
 </article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_db_error_suffix">
+        db_error_suffix()
+        <a href="classes/Creationell-Captcha-CLI-Log-Command.html#method_db_error_suffix" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-log-command.php"><a href="files/includes-cli-class-cli-log-command.html"><abbr title="includes/cli/class-cli-log-command.php">class-cli-log-command.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">352</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Die letzte Datenbank-Fehlermeldung als Anhang, falls es eine gibt.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">db_error_suffix</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
+</article>
             </section>
 
         
@@ -717,6 +769,7 @@ wp creacaptcha log show 42 --format=json
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-Log-Command.html#method_prune">prune()</a></li>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-Log-Command.html#method_resolve_fields">resolve_fields()</a></li>
                                             <li class=""><a href="classes/Creationell-Captcha-CLI-Log-Command.html#method_show">show()</a></li>
+                                            <li class=""><a href="classes/Creationell-Captcha-CLI-Log-Command.html#method_db_error_suffix">db_error_suffix()</a></li>
                                     </ul>
             </li>
                     </ul>

@@ -299,7 +299,7 @@ directory and would therefore likely be reachable over HTTP.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">556</span>
+    <span class="phpdocumentor-element-found-in__line">559</span>
 
     </aside>
 
@@ -344,7 +344,7 @@ directory and would therefore likely be reachable over HTTP.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">507</span>
+    <span class="phpdocumentor-element-found-in__line">510</span>
 
     </aside>
 
@@ -416,7 +416,7 @@ Begründung wie bei `sensitive_value_notice()` oben). Zählt nur VERLUSTE
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">242</span>
+    <span class="phpdocumentor-element-found-in__line">245</span>
 
     </aside>
 
@@ -429,16 +429,17 @@ Begründung wie bei `sensitive_value_notice()` oben). Zählt nur VERLUSTE
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Die Ausgabe enthält Klartext-Geheimnisse: <code class="prettyprint">bypass_cookies</code> sind
-<code class="prettyprint">name=wert</code>-Paare, mit denen jeder Client den kompletten Schutz umgeht,
-und <code class="prettyprint">firewall_ip_allow</code> beschreibt, wer ihn ohne Prüfung passiert. Nur
-die HMAC-Signaturschlüssel sind bewusst ausgenommen. Die Datei ist damit
-so schützenswert wie ein Passwort — <code class="prettyprint">--file</code> legt sie deshalb mit den
-Rechten 0600 an und weist auf einen Pfad im Web-Root hin (CLI-6).</p>
+        <section class="phpdocumentor-description"><p>The output contains secrets in plain text: <code class="prettyprint">bypass_cookies</code> are
+<code class="prettyprint">name=value</code> pairs that let any client skip the whole protection, and
+<code class="prettyprint">firewall_ip_allow</code> lists who passes without a check. Only the HMAC
+signing keys are left out. Protect the export like a password: <code class="prettyprint">--file</code>
+restricts the file to permissions 0600 and warns about a path inside the
+WordPress directory.</p>
 <h2>OPTIONS</h2>
 <p>[--file=<path>]
-: Write to this file instead of STDOUT. Die Datei wird mit den Rechten
-0600 (nur der ausführende Benutzer) angelegt.</p>
+: Write to this file instead of STDOUT. A regular file is given
+permissions 0600 (only the user running the command) before the
+settings are written; if that fails, nothing is written.</p>
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creacaptcha settings export --file=backup.json
 </code></pre>
@@ -486,7 +487,7 @@ Rechten 0600 an und weist auf einen Pfad im Web-Root hin (CLI-6).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">84</span>
+    <span class="phpdocumentor-element-found-in__line">86</span>
 
     </aside>
 
@@ -549,7 +550,7 @@ Rechten 0600 an und weist auf einen Pfad im Web-Root hin (CLI-6).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">377</span>
+    <span class="phpdocumentor-element-found-in__line">380</span>
 
     </aside>
 
@@ -614,7 +615,7 @@ Rechten 0600 an und weist auf einen Pfad im Web-Root hin (CLI-6).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">40</span>
+    <span class="phpdocumentor-element-found-in__line">42</span>
 
     </aside>
 
@@ -629,7 +630,9 @@ Rechten 0600 an und weist auf einen Pfad im Web-Root hin (CLI-6).</p>
     
         <section class="phpdocumentor-description"><h2>OPTIONS</h2>
 <p>[--format=<format>]
-: Output format (table, json, yaml, csv).</p>
+: Output format (table, json, yaml, csv). WP-CLI 3 cuts table and csv
+cells longer than 2048 bytes and appends &quot;...&quot;; json and yaml show the
+complete value.</p>
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creacaptcha settings list
 </code></pre>
@@ -692,7 +695,7 @@ Rechten 0600 an und weist auf einen Pfad im Web-Root hin (CLI-6).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">467</span>
+    <span class="phpdocumentor-element-found-in__line">470</span>
 
     </aside>
 
@@ -770,7 +773,7 @@ Rechten 0600 an und weist auf einen Pfad im Web-Root hin (CLI-6).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">574</span>
+    <span class="phpdocumentor-element-found-in__line">577</span>
 
     </aside>
 
@@ -832,7 +835,7 @@ einen Fehler statt eines stillen Gegenteils.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">429</span>
+    <span class="phpdocumentor-element-found-in__line">432</span>
 
     </aside>
 
@@ -895,7 +898,7 @@ einen Fehler statt eines stillen Gegenteils.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">112</span>
+    <span class="phpdocumentor-element-found-in__line">114</span>
 
     </aside>
 
@@ -911,7 +914,7 @@ dieselben zwei Felder, die `export()` schon benennt (B-M22).</p>
     
         <section class="phpdocumentor-description"><p>Öffentlich, weil dies die Entscheidungs-Nahtstelle ist, die
 <code class="prettyprint">tests/test-cli-output-accuracy.php</code> direkt prüfen muss (dasselbe Muster wie
-<code class="prettyprint">List_Command::normalise()</code>/<code class="prettyprint">reject_reason()</code>).</p>
+<code class="prettyprint">List_Command::normalise_entry()</code>/<code class="prettyprint">entry_reject_reason()</code>; statisch, damit WP-CLI keinen Unterbefehl daraus macht).</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -960,7 +963,7 @@ dieselben zwei Felder, die `export()` schon benennt (B-M22).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">142</span>
+    <span class="phpdocumentor-element-found-in__line">144</span>
 
     </aside>
 
@@ -977,8 +980,8 @@ dieselben zwei Felder, die `export()` schon benennt (B-M22).</p>
 <key>
 : The setting key.
 <value>
-: The new value. Checkboxes accept true/false/1/0/yes/no/on/off — jedes
-  andere Wort ist ein Fehler (Exit 1), kein stilles „false".
+: The new value. Checkboxes accept true/false/1/0/yes/no/on/off; any
+  other word is an error (exit code 1).
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creacaptcha settings set difficulty high
 </code></pre>
@@ -1026,7 +1029,7 @@ dieselben zwei Felder, die `export()` schon benennt (B-M22).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">525</span>
+    <span class="phpdocumentor-element-found-in__line">528</span>
 
     </aside>
 
@@ -1075,7 +1078,7 @@ default (off).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">540</span>
+    <span class="phpdocumentor-element-found-in__line">543</span>
 
     </aside>
 
@@ -1126,7 +1129,7 @@ default (off).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-cli-settings-command.php"><a href="files/includes-cli-class-cli-settings-command.html"><abbr title="includes/cli/class-cli-settings-command.php">class-cli-settings-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">334</span>
+    <span class="phpdocumentor-element-found-in__line">337</span>
 
     </aside>
 
