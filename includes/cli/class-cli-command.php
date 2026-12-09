@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+use Creationell\Captcha\Diagnostics;
 use WP_CLI;
 
 /**
@@ -135,7 +136,12 @@ class Command {
         $settings     = creationell_captcha_get_settings();
         $analytics    = creationell_captcha_analytics();
         $secrets      = get_option( 'creationell_captcha_secrets', [] );
-        $has_secrets  = is_array( $secrets ) && ! empty( $secrets['signature'] ) && ! empty( $secrets['key_signature'] );
+        // Dieselbe Frage wie Doctor-Check 2 und mit derselben Antwort: je Secret
+        // zuerst die wp-config-Konstante, dann die Option. Bis 1.2.3 las `info`
+        // nur die Option und meldete „nein" auf einer Installation, die beide
+        // Secrets per Konstante setzt — während `doctor` dort „gesetzt" meldete.
+        $has_secrets  = Diagnostics::secret_resolvable( 'CREATIONELL_CAPTCHA_HMAC_SECRET', $secrets, 'signature' )
+            && Diagnostics::secret_resolvable( 'CREATIONELL_CAPTCHA_HMAC_KEY_SECRET', $secrets, 'key_signature' );
         $table_exists = $analytics->table_exists();
 
         $rows = [
@@ -209,10 +215,9 @@ class Command {
     /**
      * Enables a CreaCaptcha module.
      *
-     * Exit-Code 1, wenn der Schalter nicht gesetzt werden konnte — etwa weil
-     * das zugehörige Formular-Plugin nicht aktiv ist und die Einstellung
-     * deshalb gar nicht existiert (früher: Erfolgsmeldung mit Exit 0, ohne dass
-     * sich etwas änderte).
+     * Exits with code 1 if the switch could not be set — for example because
+     * the form plugin it belongs to is not active, so the setting does not
+     * exist.
      *
      * ## OPTIONS
      *
@@ -227,14 +232,16 @@ class Command {
      * @param array<string, string> $assoc_args Associative arguments.
      */
     public function enable( $args, $assoc_args ): void {
+        // Vor CLI-3 (Modul 27) meldete enable/disable auch dann Erfolg mit
+        // Exit 0, wenn sich nichts änderte (Formular-Plugin inaktiv, Schalter
+        // existiert nicht) — Vorab- und Rückprüfung in set_feature().
         $this->set_feature( (string) ( $args[0] ?? '' ), true );
     }
 
     /**
      * Disables a CreaCaptcha module.
      *
-     * Exit-Code 1, wenn der Schalter nicht gesetzt werden konnte — siehe
-     * `enable`.
+     * Exits with code 1 if the switch could not be set (see `enable`).
      *
      * ## OPTIONS
      *
@@ -253,17 +260,17 @@ class Command {
     }
 
     /**
-     * Repairs a CreaCaptcha installation: secrets, event-log table, missing
-     * default keys, version option.
+     * Repairs a CreaCaptcha installation.
      *
-     * Grenze des Werkzeugs (CLI-10): Repariert wird, was FEHLT — ein Secret,
-     * die Event-Log-Tabelle, ein Einstellungsschlüssel, die Versions-Option.
-     * Der INHALT vorhandener Einstellungswerte wird nicht gegen die
-     * Feldspezifikation geprüft; ein an den Plugin-Schreibwegen vorbei
-     * gesetzter Wert (`wp option patch`, direkter DB-Zugriff) überlebt
-     * `repair` und wird erst beim nächsten regulären Speichern normalisiert
-     * (Einstellungsseite speichern oder `wp creacaptcha settings set <key>
-     * <wert>`).
+     * Covers the secrets, the event-log table, missing default keys and the
+     * version option.
+     *
+     * Only what is missing is repaired. The content of existing setting
+     * values is not validated: a value written around the plugin (for
+     * example with `wp option patch` or directly in the database) survives
+     * `repair` and is normalised on the next regular save (saving the
+     * settings page or `wp creacaptcha settings set <key> <value>`);
+     * `wp creacaptcha doctor` reports such values.
      *
      * ## OPTIONS
      *
@@ -278,6 +285,10 @@ class Command {
      * @param array<string, string> $assoc_args Associative arguments.
      */
     public function repair( $args, $assoc_args ): void {
+        // Grenze des Werkzeugs (CLI-10): Repariert wird, was FEHLT — ein
+        // Secret, die Event-Log-Tabelle, ein Einstellungsschlüssel, die
+        // Versions-Option. Der INHALT vorhandener Einstellungswerte wird nicht
+        // gegen die Feldspezifikation geprüft (dafür: `doctor`, Check 9).
         WP_CLI::confirm( 'Reparatur durchführen?', $assoc_args );
 
         $done = [];

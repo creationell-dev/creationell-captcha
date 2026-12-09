@@ -11,16 +11,17 @@
  * and don't need block-flow spacing; invisible is display:none on the inner
  * .altcha anyway.
  *
- * The --altcha-color-base override binds the widget's primary colour to the
- * plugin's own --creationell-captcha-primary variable. The plugin emits an
- * inline <style> block setting that variable only when widget_primary_color is
- * configured; if unset, the var() fallback to the original --altcha-color-base
- * preserves the theme's default colour.
+ * The accent colour (setting widget_primary_color) is NOT bound here. CSS has
+ * no way to fall back to the value a theme or ALTCHA's base stylesheet gives
+ * the same property — `--x: var( --y, var( --x ) )` is a dependency cycle and
+ * invalidates `--x` on every page. The binding is therefore emitted inline by
+ * creationell_captcha_build_widget_markup() only when a colour is configured
+ * (see there for the variables and the selector). Do not set
+ * --altcha-color-base for it: in widget v3 that is the background colour.
  */
 
 altcha-widget {
     display: block;
-    --altcha-color-base: var( --creationell-captcha-primary, var( --altcha-color-base ) );
 }
 
 altcha-widget[display="standard"] {

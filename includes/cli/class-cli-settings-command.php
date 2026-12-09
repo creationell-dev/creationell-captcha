@@ -26,7 +26,9 @@ class Settings_Command {
      * ## OPTIONS
      *
      * [--format=<format>]
-     * : Output format (table, json, yaml, csv).
+     * : Output format (table, json, yaml, csv). WP-CLI 3 cuts table and csv
+     *   cells longer than 2048 bytes and appends "..."; json and yaml show the
+     *   complete value.
      *
      * ## EXAMPLES
      *
@@ -104,7 +106,7 @@ class Settings_Command {
      *
      * Öffentlich, weil dies die Entscheidungs-Nahtstelle ist, die
      * `tests/test-cli-output-accuracy.php` direkt prüfen muss (dasselbe Muster wie
-     * `List_Command::normalise()`/`reject_reason()`).
+     * `List_Command::normalise_entry()`/`entry_reject_reason()`; statisch, damit WP-CLI keinen Unterbefehl daraus macht).
      *
      * @param string $key   Settings-Schlüssel.
      * @param mixed  $value Zugehöriger Wert.
@@ -129,8 +131,8 @@ class Settings_Command {
      * : The setting key.
      *
      * <value>
-     * : The new value. Checkboxes accept true/false/1/0/yes/no/on/off — jedes
-     *   andere Wort ist ein Fehler (Exit 1), kein stilles „false".
+     * : The new value. Checkboxes accept true/false/1/0/yes/no/on/off; any
+     *   other word is an error (exit code 1).
      *
      * ## EXAMPLES
      *
@@ -219,18 +221,19 @@ class Settings_Command {
     /**
      * Exports all settings as JSON.
      *
-     * Die Ausgabe enthält Klartext-Geheimnisse: `bypass_cookies` sind
-     * `name=wert`-Paare, mit denen jeder Client den kompletten Schutz umgeht,
-     * und `firewall_ip_allow` beschreibt, wer ihn ohne Prüfung passiert. Nur
-     * die HMAC-Signaturschlüssel sind bewusst ausgenommen. Die Datei ist damit
-     * so schützenswert wie ein Passwort — `--file` legt sie deshalb mit den
-     * Rechten 0600 an und weist auf einen Pfad im Web-Root hin (CLI-6).
+     * The output contains secrets in plain text: `bypass_cookies` are
+     * `name=value` pairs that let any client skip the whole protection, and
+     * `firewall_ip_allow` lists who passes without a check. Only the HMAC
+     * signing keys are left out. Protect the export like a password: `--file`
+     * restricts the file to permissions 0600 and warns about a path inside the
+     * WordPress directory.
      *
      * ## OPTIONS
      *
      * [--file=<path>]
-     * : Write to this file instead of STDOUT. Die Datei wird mit den Rechten
-     *   0600 (nur der ausführende Benutzer) angelegt.
+     * : Write to this file instead of STDOUT. A regular file is given
+     *   permissions 0600 (only the user running the command) before the
+     *   settings are written; if that fails, nothing is written.
      *
      * ## EXAMPLES
      *

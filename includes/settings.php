@@ -260,19 +260,19 @@ function creationell_captcha_settings_fields(): array {
             'label'   => __( 'Akzentfarbe', 'creationell-captcha' ),
             'type'    => 'color',
             'section' => 'creationell_captcha_widget_appearance',
-            'help'    => __( 'Überschreibt die Standard-Akzentfarbe des Widgets (Häkchen, Fokusrahmen). Hex-Format, z. B. #0064d1. Leer lassen für den Theme-Default.', 'creationell-captcha' ),
+            'help'    => __( 'Überschreibt die Akzentfarbe des Widgets, auch die eines gewählten Themes: Häkchen, Schalter, Fokusrahmen und die Schaltflächen der Bild-Code-Abfrage. Hex-Format, z. B. #0064d1. Leer lassen für die Farben des Themes.', 'creationell-captcha' ),
         ],
         'widget_custom_css'      => [
             'label'   => __( 'Eigenes CSS', 'creationell-captcha' ),
             'type'    => 'textblock',
             'section' => 'creationell_captcha_widget_appearance',
-            'help'    => __( 'Beliebige CSS-Regeln; werden als Inline-Stylesheet vor dem Widget ausgegeben. Maximal 5 KB. Beispiel: altcha-widget { --altcha-border-radius: 12px; --altcha-color-base: #f7f9fc; } — die kompletten ALTCHA-CSS-Variablen sind unter altcha.org/docs/v2/widget-customization dokumentiert.', 'creationell-captcha' ),
+            'help'    => __( 'Beliebige CSS-Regeln; werden als Inline-Stylesheet vor dem Widget ausgegeben. Maximal 5 KB. Beispiel: altcha-widget { --altcha-border-radius: 12px; --altcha-color-base: #f7f9fc; } — Themes und das Überschreiben der CSS-Variablen beschreibt die ALTCHA-Doku unter altcha.org/docs/integration/widget-customization#css--themes; die vollständige Variablenliste steht im mitgelieferten Basis-Stylesheet assets/css/altcha.css.', 'creationell-captcha' ),
         ],
         'widget_strings_override' => [
             'label'   => __( 'Übersetzungen überschreiben', 'creationell-captcha' ),
             'type'    => 'textblock',
             'section' => 'creationell_captcha_widget_appearance',
-            'help'    => __( 'Optionales JSON-Objekt zur Anpassung der Widget-Texte. Beispiel: {"label":"Ich bin Mensch","verifying":"Wird geprüft …","verified":"Verifiziert","error":"Fehler"}. Die vollständige Schlüssel-Liste ist in der ALTCHA-Doku unter altcha.org/docs/v2/website-integration#strings einsehbar. Leer lassen für die automatische Spracherkennung.', 'creationell-captcha' ),
+            'help'    => __( 'Optionales JSON-Objekt zur Anpassung der Widget-Texte. Beispiel: {"label":"Ich bin Mensch","verifying":"Wird geprüft …","verified":"Verifiziert","error":"Fehler"}. Wie die Texte überschrieben werden, beschreibt die ALTCHA-Doku unter altcha.org/docs/integration/widget-customization#customizing-translations; die vollständige Schlüssel-Liste steht in der mitgelieferten Sprachdatei assets/js/altcha-i18n/de.js. Leer lassen für die automatische Spracherkennung.', 'creationell-captcha' ),
         ],
         'code_challenge_enabled'              => [
             'label'   => __( 'Bild-Code-Challenge aktivieren', 'creationell-captcha' ),
@@ -1083,6 +1083,44 @@ function creationell_captcha_truncate_chars_by_bytes( string $value, int $max_ch
 }
 
 /**
+ * Meldet eine Korrektur des Sanitizers an die Einstellungsseite — falls es sie
+ * in diesem Request gibt.
+ *
+ * `add_settings_error()` lebt in wp-admin/includes/template.php. wp-admin und
+ * WP-CLI laden diese Datei, eine REST-, Cron- oder Frontend-Anfrage nicht. Bis
+ * 1.2.3 rief der Sanitizer die Funktion ungeschützt auf; das war harmlos, solange
+ * er nur aus wp-admin und WP-CLI heraus lief. Seit Doctor-Check 9 (und damit die
+ * Ability `creationell-captcha/diagnose`) ihn in einer REST-Anfrage zum Vergleich
+ * aufruft, hieß das: gespeicherte Einstellungen mit ungültigem JSON in
+ * „Übersetzungen überschreiben", einer verworfenen Listenzeile oder Argon2id ohne
+ * sodium → `Call to undefined function add_settings_error()` — auf WordPress 6.9
+ * ein Fatal, ab 7.0 ein WP_Error statt der Diagnose.
+ *
+ * Gelöst hier, an der Wurzel, und nicht durch Nachladen von template.php im
+ * Aufrufer: der Sanitizer ist laut seinem eigenen Vertrag seiteneffektfrei und
+ * für lesende Aufrufer benutzbar, also darf er nicht von einer wp-admin-Datei
+ * abhängen — gleich, wer ihn ruft. Ein Nachladen in der Diagnose hätte nur diesen
+ * einen Aufrufer geheilt und ein Stück wp-admin in jede REST-Anfrage gezogen.
+ *
+ * Ohne Einstellungsseite gibt es niemanden, dem der Hinweis angezeigt würde; er
+ * entfällt dann still. Das ist dieselbe Wirkung wie bisher unter WP-CLI, wo
+ * `add_settings_error()` zwar existiert, die Meldung aber nie ausgegeben wird —
+ * die CLI-Befehle melden ihre Korrekturen selbst (Rückprüfung am gespeicherten
+ * Stand).
+ *
+ * @since 1.3.0
+ *
+ * @param string $code    Kennung des Hinweises.
+ * @param string $message Hinweistext.
+ * @param string $type    Hinweistyp (`warning`, `error`, `success`, `info`).
+ */
+function creationell_captcha_settings_notice( string $code, string $message, string $type = 'warning' ): void {
+    if ( function_exists( 'add_settings_error' ) ) {
+        add_settings_error( 'creationell_captcha_settings', $code, $message, $type );
+    }
+}
+
+/**
  * Sanitises the settings array before it is stored.
  *
  * @param mixed  $input   Raw input from the settings form.
@@ -1215,8 +1253,7 @@ function creationell_captcha_sanitize_settings(
         $parsed = json_decode( (string) $clean['widget_strings_override'], true );
         if ( ! is_array( $parsed ) ) {
             $clean['widget_strings_override'] = '';
-            add_settings_error(
-                'creationell_captcha_settings',
+            creationell_captcha_settings_notice(
                 'widget_strings_invalid',
                 __( '„Übersetzungen überschreiben" enthielt ungültiges JSON und wurde verworfen.', 'creationell-captcha' ),
                 'warning'
@@ -1240,8 +1277,7 @@ function creationell_captcha_sanitize_settings(
         }
         $clean['firewall_ip_allow'] = $valid_lines;
         if ( $invalid_count > 0 ) {
-            add_settings_error(
-                'creationell_captcha_settings',
+            creationell_captcha_settings_notice(
                 'ip_allow_invalid',
                 sprintf(
                     /* translators: %d is the number of dropped entries. */
@@ -1273,8 +1309,7 @@ function creationell_captcha_sanitize_settings(
         }
         $clean['code_challenge_watchlist'] = $valid_lines;
         if ( $invalid_count > 0 ) {
-            add_settings_error(
-                'creationell_captcha_settings',
+            creationell_captcha_settings_notice(
                 'code_challenge_watchlist_invalid',
                 sprintf(
                     /* translators: %d is the number of dropped entries. */
@@ -1310,8 +1345,7 @@ function creationell_captcha_sanitize_settings(
         }
         $clean['interceptor_actions'] = $valid_lines;
         if ( $invalid_count > 0 ) {
-            add_settings_error(
-                'creationell_captcha_settings',
+            creationell_captcha_settings_notice(
                 'interceptor_actions_invalid',
                 sprintf(
                     /* translators: %d is the number of dropped entries. */
@@ -1347,8 +1381,7 @@ function creationell_captcha_sanitize_settings(
         }
         $clean['bypass_cookies'] = $valid_lines;
         if ( $invalid_count > 0 ) {
-            add_settings_error(
-                'creationell_captcha_settings',
+            creationell_captcha_settings_notice(
                 'bypass_cookies_invalid',
                 sprintf(
                     /* translators: %d is the number of dropped entries. */
@@ -1378,8 +1411,7 @@ function creationell_captcha_sanitize_settings(
         }
         $clean['firewall_trusted_proxies'] = $valid_lines;
         if ( $invalid_count > 0 ) {
-            add_settings_error(
-                'creationell_captcha_settings',
+            creationell_captcha_settings_notice(
                 'trusted_proxies_invalid',
                 sprintf(
                     /* translators: %d is the number of dropped entries. */
@@ -1399,8 +1431,7 @@ function creationell_captcha_sanitize_settings(
     // Argon2id needs ext-sodium; refuse the selection otherwise.
     if ( 'argon2id' === $clean['algorithm'] && ! creationell_captcha_sodium_available() ) {
         $clean['algorithm'] = 'pbkdf2';
-        add_settings_error(
-            'creationell_captcha_settings',
+        creationell_captcha_settings_notice(
             'argon2id_unavailable',
             __( 'Argon2id benötigt die PHP-Erweiterung „sodium" — es wurde auf PBKDF2 zurückgestellt.', 'creationell-captcha' ),
             'warning'

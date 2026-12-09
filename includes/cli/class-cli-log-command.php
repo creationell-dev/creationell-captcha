@@ -26,24 +26,25 @@ class Log_Command {
      * ## OPTIONS
      *
      * [--number=<n>]
-     * : How many rows to show. Default: 20. Gedeckelt auf 1000
-     *   (Analytics::query_events()) — ein größerer Wert wird still auf 1000
-     *   begrenzt, ohne Meldung.
+     * : How many rows to show. Default: 20. At most 1000; a larger value is
+     *   reduced to 1000 with a warning.
      *
      * [--type=<type>]
      * : Filter by event type (verified, failed, firewall, ratelimit, underattack, underattack_passed, challenge).
      *
      * [--fields=<fields>]
-     * : Komma-Liste der anzuzeigenden Spalten. Default: created_at,event_type,ip,path.
-     *   Verfügbare Spalten: id, created_at, event_type, ip, user_id, user_agent,
+     * : Comma-separated list of columns to show. Default: created_at,event_type,ip,path.
+     *   Available columns: id, created_at, event_type, ip, user_id, user_agent,
      *   referrer, path, plugin, action, form_id, interceptor, reason,
      *   verification_data, request_body.
-     *   Ein unbekannter Spaltenname ist ein Fehler (Exit 1) — auch dann, wenn die
-     *   Abfrage keine Zeilen liefert (E3c: die Prüfung läuft gegen die feste
-     *   Spaltenliste oben, nicht mehr nur gegen die gefundenen Zeilen).
+     *   An unknown column name is an error (exit code 1), even if the query
+     *   returns no rows.
      *
      * [--format=<format>]
-     * : Output format (table, json, yaml, csv).
+     * : Output format (table, json, yaml, csv). WP-CLI 3 cuts table and csv
+     *   cells longer than 2048 bytes and appends "..."; json and yaml show the
+     *   complete value. Mostly affects user_agent, verification_data and
+     *   request_body.
      *
      * ## EXAMPLES
      *
@@ -146,15 +147,17 @@ class Log_Command {
     }
 
     /**
-     * Zeigt einen einzelnen Event-Log-Eintrag mit allen Spalten.
+     * Shows a single event-log row with all columns.
      *
      * ## OPTIONS
      *
      * <id>
-     * : Die Event-ID aus der Spalte `id` in `log list`.
+     * : The event ID from the `id` column of `log list`.
      *
      * [--format=<format>]
-     * : Output format (table, json, yaml, csv). Default: table.
+     * : Output format (table, json, yaml, csv). Default: table. WP-CLI 3 cuts
+     *   table and csv cells longer than 2048 bytes and appends "..."; use
+     *   `--format=json` for a complete request_body or verification_data.
      *
      * ## EXAMPLES
      *
@@ -288,6 +291,8 @@ class Log_Command {
     /**
      * Empties the event-log table.
      *
+     * Exits with code 1 if the database answers the delete with an error.
+     *
      * ## OPTIONS
      *
      * [--yes]
@@ -309,11 +314,16 @@ class Log_Command {
 
         WP_CLI::confirm( 'Alle Einträge aus dem Event-Log löschen?', $assoc_args );
         $deleted = $analytics->clear_events();
+        if ( null === $deleted ) {
+            WP_CLI::error( 'Das Event-Log konnte nicht geleert werden — die Datenbank hat das Löschen mit einem Fehler beantwortet.' . self::db_error_suffix() );
+        }
         WP_CLI::success( sprintf( '%d Einträge gelöscht.', $deleted ) );
     }
 
     /**
      * Deletes event-log rows older than the configured retention period.
+     *
+     * Exits with code 1 if the database answers the delete with an error.
      *
      * ## EXAMPLES
      *
@@ -330,6 +340,20 @@ class Log_Command {
         }
 
         $deleted = $analytics->prune_events();
+        if ( null === $deleted ) {
+            WP_CLI::error( 'Abgelaufene Einträge konnten nicht entfernt werden — die Datenbank hat das Löschen mit einem Fehler beantwortet.' . self::db_error_suffix() );
+        }
         WP_CLI::success( sprintf( '%d abgelaufene Einträge entfernt.', $deleted ) );
+    }
+
+    /**
+     * Die letzte Datenbank-Fehlermeldung als Anhang, falls es eine gibt.
+     */
+    private static function db_error_suffix(): string {
+        global $wpdb;
+
+        $error = isset( $wpdb ) && is_object( $wpdb ) && isset( $wpdb->last_error ) ? trim( (string) $wpdb->last_error ) : '';
+
+        return '' === $error ? '' : ' Datenbank: ' . $error;
     }
 }

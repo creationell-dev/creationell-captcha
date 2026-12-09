@@ -29,9 +29,15 @@ function creationell_captcha_register_assets(): void {
 
     // ALTCHA's own base stylesheet — default CSS variables, display-mode
     // positioning (floating/overlay/bar/bottomsheet/invisible) and styling for
-    // checkbox/switch/popover/spinner. The UMD JS bundle does not ship CSS;
-    // without this file the non-standard display modes have no positioning
-    // and the theme attribute has no visual effect.
+    // checkbox/switch/popover/spinner. The dist/main bundle (altcha.min.js)
+    // also injects the same rules itself, as <style id="altcha-css"> at the
+    // end of <head>, when no element with that id exists yet; the link below
+    // has a different id, so the rules are present twice — harmless, both
+    // copies come from the same release. The file is still registered: the
+    // theme stylesheets and widget.css depend on this handle for their order,
+    // it styles the widget before the footer bundle has run, and it still
+    // applies where a Content-Security-Policy blocks the injected inline
+    // <style>. Update JS and CSS together (DEVELOPMENT.md §3).
     wp_register_style(
         'creationell-captcha-altcha-base',
         CREATIONELL_CAPTCHA_PLUGIN_URL . 'assets/css/altcha.css',
@@ -39,9 +45,9 @@ function creationell_captcha_register_assets(): void {
         CREATIONELL_CAPTCHA_VERSION
     );
 
-    // Plugin overrides — must load AFTER altcha-base so the
-    // --creationell-captcha-primary binding and margin-block-end take
-    // precedence over ALTCHA's defaults.
+    // Plugin overrides — must load AFTER altcha-base so display:block and the
+    // block-end spacing take precedence over ALTCHA's defaults. (The accent
+    // colour binding is inline, see creationell_captcha_build_widget_markup().)
     wp_register_style(
         'creationell-captcha-widget',
         CREATIONELL_CAPTCHA_PLUGIN_URL . 'assets/css/widget.css',
@@ -56,8 +62,65 @@ function creationell_captcha_register_assets(): void {
     if ( '' !== $inline ) {
         wp_add_inline_script( 'creationell-captcha-altcha', $inline, 'after' );
     }
+
+    // Error texts for the widget (formatError) — always, independent of the
+    // algorithm. Kept apart from the Argon2id script above, which is empty
+    // without Argon2id.
+    wp_add_inline_script( 'creationell-captcha-altcha', creationell_captcha_widget_error_script(), 'after' );
 }
 add_action( 'init', 'creationell_captcha_register_assets' );
+
+/**
+ * Inline JS that sets the widget's `formatError` via `$altcha.defaults`.
+ *
+ * Since altcha 3.6.0 the widget shows the raw English message of a failed
+ * request (`Error: Server responded with 401 - invalid_code`) instead of its
+ * translated `error` string — unless `formatError` is configured: then it
+ * shows that function's return value, and falls back to `strings.error`
+ * (the locale bundle's text or the admin's strings override) when it returns
+ * null. Source: altcha 3.8.0, dist/main/altcha.umd.cjs — `requestJson()`
+ * wraps every failure in a `RequestError` carrying the original message,
+ * `validateResponse()` builds `Server responded with ${status} -
+ * ${json.error}`, `setError()` stores `formatError(err) || null`, and the
+ * template renders `errorMessage || strings.error`.
+ *
+ * The function maps the two errors of the image-code stage
+ * (includes/code-challenge.php: 401 `invalid_code`, 410 `token_expired`) to
+ * texts of their own and returns null for everything else, so all other
+ * failures (rate limit, firewall, network) show the familiar error text again.
+ * It depends on the upstream message format — checked when vendoring a new
+ * widget (DEVELOPMENT.md §3) and pinned by tests/test-widget-format-error.php.
+ *
+ * Functions cannot travel in the `configuration` JSON attribute, hence the
+ * defaults store; a `formatError` a site sets via `widget.configure()` still
+ * wins (user configuration is merged after the defaults). Shared by the form
+ * widget (wp_add_inline_script 'after') and the under-attack interstitial
+ * (<head>, right after the widget bundle).
+ *
+ * @return string JS; never empty.
+ */
+function creationell_captcha_widget_error_script(): string {
+    $texts = [
+        /* translators: Error shown in the captcha widget when the code typed from the image was wrong. The widget starts a new check with a new image when the visitor clicks it again. */
+        'invalid_code'  => __( 'Der eingegebene Code ist nicht korrekt. Bitte starten Sie die Sicherheitsabfrage erneut.', 'creationell-captcha' ),
+        /* translators: Error shown in the captcha widget when the check (image code or proof of work) has expired or is no longer valid. */
+        'token_expired' => __( 'Die Sicherheitsabfrage ist abgelaufen. Bitte starten Sie sie erneut.', 'creationell-captcha' ),
+    ];
+
+    // JSON_HEX_TAG/AMP: the result is printed raw inside <script> — a
+    // translation containing `</script>` or `<!--` must not end or alter it.
+    // A translation that cannot be encoded (invalid UTF-8) drops both texts;
+    // the widget then shows its regular error text.
+    $json = wp_json_encode( $texts, JSON_HEX_TAG | JSON_HEX_AMP );
+    if ( ! is_string( $json ) ) {
+        $json = '{}';
+    }
+
+    return sprintf(
+        '(function(){var a=window.$altcha;if(!a||!a.defaults||"function"!==typeof a.defaults.set){return;}var t=%s;a.defaults.set("formatError",function(e){var m=e&&"string"===typeof e.message?/^Server responded with \d+ - (invalid_code|token_expired)$/.exec(e.message):null;return m&&t[m[1]]?t[m[1]]:null;});})();',
+        $json
+    );
+}
 
 /**
  * Macht eine gespeicherte CSS-Zeichenkette sicher für die Ausgabe in einem
@@ -282,6 +345,34 @@ function creationell_captcha_build_widget_markup(): string {
     $primary    = trim( (string) ( $settings['widget_primary_color'] ?? '' ) );
     if ( '' !== $primary ) {
         $inline_css .= ':root{--creationell-captcha-primary:' . esc_attr( $primary ) . ';}';
+        // Akzentfarbe an die Variablen des Widgets v3 binden: Häkchen-Kästchen
+        // und Schalter (--altcha-color-success), Fokusrahmen
+        // (--altcha-checkbox-outline-color), Typ „native" (accent-color) sowie
+        // Schaltflächen und Eingabefokus der Bild-Code-Abfrage
+        // (--altcha-color-primary). NICHT --altcha-color-base — das ist in v3
+        // der Hintergrund. Nur hier, nur bei gesetzter Farbe: Ein statisches
+        // `var( --creationell-captcha-primary, … )` in widget.css kann nicht auf
+        // den Theme-Wert zurückfallen (siehe dort).
+        //
+        // `:root altcha-widget[theme]` (Spezifität 0,2,1) schlägt die
+        // Theme-Selektoren `altcha-widget[theme=…]` (0,1,1) unabhängig davon,
+        // ob das Theme-Stylesheet vor oder — bei spät eingereihten Styles im
+        // Footer — nach diesem Block gedruckt wird: Die gesetzte Farbe
+        // überschreibt laut Hilfetext auch die des Themes. Ohne Theme genügt
+        // `altcha-widget`; eigenes CSS folgt dahinter und gewinnt dort.
+        //
+        // `html:root`: Bei Code-Challenge-Anzeige „overlay" und „bottomsheet"
+        // hängt das Widget das Bild-Code-Popover an <body>; dort erreicht es
+        // keine Regel auf <altcha-widget>, es erbt von <html>. `html:root`
+        // (0,1,1) schlägt ALTCHAs `:root{--altcha-color-primary:…}` (0,1,0)
+        // auch dann, wenn altcha.css im Footer nach diesem Block steht. Im
+        // Widget selbst gilt weiter die Regel auf <altcha-widget>.
+        $inline_css .= 'html:root,altcha-widget,:root altcha-widget[theme]{'
+            . '--altcha-color-primary:var(--creationell-captcha-primary);'
+            . '--altcha-color-success:var(--creationell-captcha-primary);'
+            . '--altcha-checkbox-outline-color:var(--creationell-captcha-primary);'
+            . '--altcha-checkbox-native-accent-color:var(--creationell-captcha-primary);'
+            . '}';
     }
     $user_css = trim( (string) ( $settings['widget_custom_css'] ?? '' ) );
     if ( '' !== $user_css ) {

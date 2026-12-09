@@ -21,38 +21,34 @@ use WP_CLI;
 class Test_Bypass_Command {
 
     /**
-     * Simulates the bypass evaluation with the supplied flag values. Flags are
-     * optional — anything not provided is treated as non-matching.
+     * Simulates the bypass evaluation with the supplied flag values.
+     *
+     * Flags are optional — anything not provided is treated as non-matching.
      *
      * Exit code: 0 if the request would be bypassed, 1 otherwise.
      *
-     * Was dieses Werkzeug tut — und was nicht (CLI-9): Es ist ein
-     * REGEL-SIMULATOR. Die übergebenen Werte werden unverändert gegen die
-     * Bypass-Regeln gehalten. Ein echter Request durchläuft vorher
-     * `creationell_captcha_get_client_ip()`, das je nach Proxy-Konfiguration
-     * eine ANDERE IP ermittelt als die des unmittelbaren Peers. „Kein Bypass"
-     * ist deshalb eine Aussage über die Regeln bei DIESER Eingabe, kein Nachweis,
-     * dass ein realer Request nicht durchkommt.
+     * This is a rule simulator: the values given are checked against the
+     * bypass rules exactly as given. A real request first goes through the
+     * plugin's client-IP resolution, which, depending on the proxy settings,
+     * may arrive at a different IP than the one of the immediate peer. "No
+     * bypass" is therefore a statement about the rules for this input, not
+     * proof that a real request will not get through.
      *
      * ## OPTIONS
      *
      * [--ip=<ip>]
-     * : IP address (IPv4 or IPv6) to test against the IP allowlist. Wird
-     *   unverändert an die Regelprüfung übergeben — siehe die Anmerkung zur
-     *   Proxy-Auflösung oben. Eine IPv4-mapped Schreibweise (`::ffff:a.b.c.d`,
-     *   wie sie REMOTE_ADDR auf manchen Servern liefert) muss NICHT vorab
-     *   umgeschrieben werden: creationell_captcha_ip_in_list() — die einzige
-     *   Engstelle, durch die die Erlaubnisliste läuft — kanonisiert das
-     *   Subjekt seit 1.1.0 selbst, unabhängig vom Aufrufer.
+     * : IP address (IPv4 or IPv6) to test against the IP allowlist. Passed to
+     *   the rules unchanged (see the note on proxy resolution above). An
+     *   IPv4-mapped address (`::ffff:a.b.c.d`, as some servers report in
+     *   REMOTE_ADDR) does not need to be rewritten first.
      *
      * [--ua=<user-agent>]
      * : User-Agent string to test against the UA bypass patterns.
      *
      * [--cookie=<name_value>]
      * : Cookie pair to test against the cookie bypass list (format: name=value).
-     *   Mehrere Cookies in EINEM Flag, mit `;` getrennt — WP-CLI wertet bei
-     *   mehrfach angegebenem `--cookie` nur das LETZTE aus, die früheren
-     *   verschwinden ohne Meldung.
+     *   To test several cookies, pass them in one flag separated by `;`. If
+     *   `--cookie` is given more than once, WP-CLI uses only the last one.
      *
      * ## EXAMPLES
      *
@@ -68,21 +64,37 @@ class Test_Bypass_Command {
      * @param array<string, string|array<int,string>> $assoc_args Associative arguments.
      */
     public function __invoke( array $args, array $assoc_args ): void {
+        // Was dieses Werkzeug tut — und was nicht (CLI-9): Es ist ein
+        // REGEL-SIMULATOR. Die übergebenen Werte gehen unverändert an
+        // creationell_captcha_evaluate_bypass(); ein echter Request durchläuft
+        // vorher creationell_captcha_get_client_ip(). Eine IPv4-mapped
+        // Schreibweise muss hier NICHT umgeschrieben werden:
+        // creationell_captcha_ip_in_list() — die einzige Engstelle, durch die
+        // die Erlaubnisliste läuft — kanonisiert das Subjekt seit 1.1.0 selbst,
+        // unabhängig vom Aufrufer.
         $ip = isset( $assoc_args['ip'] ) ? (string) $assoc_args['ip'] : null;
         $ua = isset( $assoc_args['ua'] ) ? (string) $assoc_args['ua'] : null;
 
         $cookies     = [];
         $cookie_args = $assoc_args['cookie'] ?? [];
         // CLI-8: `--cookie` ist NICHT wiederholbar und wird auch nicht als
-        // wiederholbar deklariert. WP-CLI baut die assoc-Argumente in
-        // Configurator::unmix_assoc_args() mit `$assoc_args[$key] = $value`
-        // auf — bei mehrfachem `--cookie=` überlebt nur das letzte, unabhängig
-        // von der Synopsis. Ein `...` im Synopsis-Token würde die Hilfe zu
-        // einem Versprechen machen, das die Laufzeit nicht hält. Stattdessen:
-        // ein Flag, mehrere Paare per `;` — dieselbe Trennung, die auch ein
-        // echter Cookie-Header verwendet. Der Array-Zweig bleibt für Aufrufer
-        // über WP_CLI::run_command(), die assoc-Argumente direkt als Array
-        // übergeben und den Zeichenketten-Parser gar nicht durchlaufen.
+        // wiederholbar deklariert. Bei mehrfachem `--cookie=` gewinnt das
+        // letzte — in beiden WP-CLI-Generationen, über verschiedene Wege:
+        //   - WP-CLI 2.x baut die assoc-Argumente in
+        //     Configurator::unmix_assoc_args() mit `$assoc_args[$key] = $value`
+        //     auf; jedes weitere `--cookie=` überschreibt das vorige,
+        //     unabhängig von der Synopsis.
+        //   - WP-CLI 3 (geprüft: 3.0.1) sammelt wiederholte Optionen erst in
+        //     einem Array (Configurator::add_assoc_arg()) und reduziert es in
+        //     Dispatcher\Subcommand für jede Option, deren Synopsis KEIN `...`
+        //     trägt, wieder auf den letzten Wert.
+        // Ein `...` im Synopsis-Token hielte unter WP-CLI 3 alle Werte, unter
+        // 2.x nur den letzten — die Hilfe würde je nach installierter Version
+        // etwas anderes versprechen. Deshalb: ein Flag, mehrere Paare per `;`
+        // — dieselbe Trennung, die auch ein echter Cookie-Header verwendet, und
+        // dieselbe Wirkung unter beiden Versionen. Der Array-Zweig bleibt für
+        // Aufrufer über WP_CLI::run_command(), die assoc-Argumente direkt als
+        // Array übergeben und den Zeichenketten-Parser gar nicht durchlaufen.
         if ( ! is_array( $cookie_args ) ) {
             $cookie_args = explode( ';', (string) $cookie_args );
         }

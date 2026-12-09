@@ -1,14 +1,1961 @@
 # Copyright (C) 2026 creationell® – die Werbeagentur
-# This file is distributed under the GPL-2.0-or-later license.
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CreaCaptcha 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/creationell-dev/creationell-captcha/issues\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-20T00:00:00+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-09T12:26:44+00:00\n"
+"Project-Id-Version: CreaCaptcha 1.3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/creationell-dev/creationell-captcha/issues\n"
 "X-Domain: creationell-captcha\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: creationell-captcha.php:3
+#: includes/abilities.php:364
+#: includes/admin-page.php:19
+#: includes/admin-page.php:20
+#: includes/admin-page.php:50
+msgid "CreaCaptcha"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: creationell-captcha.php:4
+msgid "https://github.com/creationell-dev/creationell-captcha"
+msgstr ""
+
+#. Description of the plugin
+#: creationell-captcha.php:5
+msgid "Datenschutzfreundlicher Proof-of-Work-Captcha, Firewall, Rate-Limiter, Under-Attack-Modus, E-Mail-Obfuskation und Bild-Code-Challenge — vollständig selbst-gehostet ohne externe Dienste."
+msgstr ""
+
+#. Author of the plugin
+#: creationell-captcha.php:7
+msgid "creationell® – die Werbeagentur"
+msgstr ""
+
+#. Author URI of the plugin
+#: creationell-captcha.php:8
+msgid "https://www.creationell.de/"
+msgstr ""
+
+#. translators: %s: required PHP version.
+#: creationell-captcha.php:93
+#, php-format
+msgid "Erfordert PHP %s oder neuer."
+msgstr ""
+
+#. translators: %s: required WordPress version.
+#: creationell-captcha.php:103
+#, php-format
+msgid "Erfordert WordPress %s oder neuer."
+msgstr ""
+
+#: creationell-captcha.php:109
+msgid "Abhängigkeiten fehlen — bitte „composer install\" im Plugin-Verzeichnis ausführen."
+msgstr ""
+
+#: includes/abilities.php:239
+msgid "The CreaCaptcha diagnosis could not be completed on this site. This is a condition on the site, not a problem with the request, so repeating the call unchanged will not help. Run `wp creacaptcha doctor` on the server for details."
+msgstr ""
+
+#: includes/abilities.php:260
+msgid "Diagnose CreaCaptcha"
+msgstr ""
+
+#: includes/abilities.php:261
+msgid "Runs the CreaCaptcha self-check on this site (the same checks as `wp creacaptcha doctor`) and returns one row per check with a stable id, a status (ok, warn, error) and a message. It covers the bundled library, HMAC secrets, the event-log table, cron schedules, the kill switch, conflicting captcha plugins, PHP extensions, stored settings that deviate from the field specification, form coverage, exclusion patterns, legacy configuration, proxy settings and the under-attack mode. The answer is redacted: no file system paths, no list entries (only list names and counts), no IP addresses and no secrets. Messages are in German. Read-only; it changes nothing. healthy is false when at least one check reports error."
+msgstr ""
+
+#: includes/abilities.php:282
+msgid "False when at least one check reports error, otherwise true. Warnings do not make the site unhealthy."
+msgstr ""
+
+#: includes/abilities.php:286
+msgid "Number of checks per status."
+msgstr ""
+
+#: includes/abilities.php:297
+msgid "One entry per check, in a fixed order."
+msgstr ""
+
+#: includes/abilities.php:305
+msgid "Stable identifier of the check, for example hmac_secrets or legacy_configuration."
+msgstr ""
+
+#: includes/abilities.php:309
+msgid "Name of the check, in German."
+msgstr ""
+
+#: includes/abilities.php:317
+msgid "What the check found, in German. ok means the check found nothing, not that the configuration is right."
+msgstr ""
+
+#: includes/abilities.php:324
+msgid "The running CreaCaptcha version."
+msgstr ""
+
+#: includes/abilities.php:365
+msgid "Read-only diagnostics of the CreaCaptcha plugin on this site."
+msgstr ""
+
+#: includes/admin-page.php:114
+msgid "CreaCaptcha — vor dem Import beachten:"
+msgstr ""
+
+#: includes/admin-page.php:115
+msgid "Ein Import ersetzt die gesamte Konfiguration. Einstellungen, die in der Datei fehlen, werden auf ihren Standardwert zurückgesetzt — auch Schutzschalter. Die Datei wird nicht auf ihre Herkunft geprüft: nur Dateien importieren, deren Quelle bekannt ist. Vorher die aktuelle Konfiguration exportieren."
+msgstr ""
+
+#: includes/admin-page.php:155
+msgid "CreaCaptcha:"
+msgstr ""
+
+#: includes/admin-page.php:156
+msgid "Der Proxy-Modus ist aktiv, aber keine vertrauenswürdigen Proxies konfiguriert. IP-basierte Schutzmaßnahmen wirken aktuell nicht."
+msgstr ""
+
+#: includes/admin-page.php:157
+msgid "→ Einstellungen anpassen"
+msgstr ""
+
+#: includes/analytics-export.php:65
+msgid "Keine Berechtigung für diesen Export."
+msgstr ""
+
+#: includes/analytics-export.php:94
+msgid "Die Event-Log-Tabelle fehlt. Bitte die Einstellungen einmal speichern oder „wp creacaptcha repair\" ausführen."
+msgstr ""
+
+#: includes/analytics-export.php:95
+#: includes/analytics-export.php:134
+msgid "Export nicht möglich"
+msgstr ""
+
+#: includes/analytics-export.php:133
+msgid "Für den aktuellen Filter gibt es keine Ereignisse zu exportieren."
+msgstr ""
+
+#. translators: 1: number of matching rows, 2: maximum rows per export.
+#: includes/analytics-export.php:173
+#, php-format
+msgid "Der Filter trifft %1$s Ereignisse, exportiert werden höchstens %2$s. Bitte den Zeitraum eingrenzen — ein größerer Export würde mitten im Download abbrechen und eine unvollständige Datei hinterlassen, die vollständig aussieht."
+msgstr ""
+
+#: includes/analytics-export.php:178
+msgid "Export zu groß"
+msgstr ""
+
+#: includes/analytics-export.php:201
+msgid "Zeitpunkt (UTC)"
+msgstr ""
+
+#: includes/analytics-export.php:202
+#: includes/analytics-page.php:293
+#: includes/analytics-page.php:465
+#: includes/analytics-page.php:512
+msgid "Ereignis"
+msgstr ""
+
+#: includes/analytics-export.php:203
+#: includes/analytics-page.php:466
+#: includes/analytics-page.php:514
+msgid "Plugin"
+msgstr ""
+
+#: includes/analytics-export.php:204
+#: includes/analytics-page.php:467
+#: includes/analytics-page.php:515
+msgid "Aktion"
+msgstr ""
+
+#: includes/analytics-export.php:205
+#: includes/analytics-page.php:468
+#: includes/analytics-page.php:516
+msgid "Formular-ID"
+msgstr ""
+
+#: includes/analytics-export.php:206
+#: includes/analytics-page.php:517
+msgid "Interceptor"
+msgstr ""
+
+#: includes/analytics-export.php:207
+#: includes/analytics-page.php:518
+msgid "Grund"
+msgstr ""
+
+#: includes/analytics-export.php:208
+#: includes/analytics-page.php:469
+#: includes/analytics-page.php:519
+msgid "IP-Adresse"
+msgstr ""
+
+#: includes/analytics-export.php:209
+#: includes/analytics-page.php:520
+msgid "Benutzer-ID"
+msgstr ""
+
+#: includes/analytics-export.php:210
+msgid "Pfad"
+msgstr ""
+
+#: includes/analytics-export.php:211
+#: includes/analytics-page.php:522
+msgid "Referrer"
+msgstr ""
+
+#: includes/analytics-export.php:212
+#: includes/analytics-page.php:523
+msgid "User-Agent"
+msgstr ""
+
+#: includes/analytics-export.php:213
+#: includes/analytics-page.php:524
+msgid "Verifizierungsdaten"
+msgstr ""
+
+#: includes/analytics-export.php:214
+#: includes/analytics-page.php:525
+msgid "Request-Body"
+msgstr ""
+
+#: includes/analytics-export.php:246
+#: includes/analytics-page.php:446
+msgid "nein"
+msgstr ""
+
+#: includes/analytics-export.php:247
+#: includes/analytics-page.php:447
+msgid "ja"
+msgstr ""
+
+#: includes/analytics-page.php:20
+#: includes/analytics-page.php:21
+msgid "Statistik"
+msgstr ""
+
+#: includes/analytics-page.php:37
+msgid "Captcha gelöst"
+msgstr ""
+
+#: includes/analytics-page.php:38
+msgid "Captcha fehlgeschlagen"
+msgstr ""
+
+#: includes/analytics-page.php:39
+#: includes/analytics-page.php:71
+msgid "Firewall-Blocks"
+msgstr ""
+
+#: includes/analytics-page.php:40
+#: includes/analytics-page.php:72
+msgid "Rate-Limit-Blocks"
+msgstr ""
+
+#: includes/analytics-page.php:41
+msgid "Under-Attack-Abfragen"
+msgstr ""
+
+#: includes/analytics-page.php:42
+msgid "Under-Attack bestanden"
+msgstr ""
+
+#: includes/analytics-page.php:43
+#: includes/analytics-page.php:87
+msgid "Challenges ausgestellt"
+msgstr ""
+
+#: includes/analytics-page.php:60
+msgid "Formular-Captchas"
+msgstr ""
+
+#: includes/analytics-page.php:61
+msgid "Captcha-Prüfungen beim Absenden geschützter Formulare (Kommentare, Login, CF7, Forminator, WPForms, WooCommerce, Interceptor)"
+msgstr ""
+
+#: includes/analytics-page.php:63
+msgid "Gelöst"
+msgstr ""
+
+#: includes/analytics-page.php:64
+msgid "Fehlgeschlagen"
+msgstr ""
+
+#: includes/analytics-page.php:68
+msgid "Abgewehrte Zugriffe"
+msgstr ""
+
+#: includes/analytics-page.php:69
+msgid "Hart blockierte Anfragen — diese Besucher kamen nicht durch"
+msgstr ""
+
+#: includes/analytics-page.php:76
+#: includes/settings.php:94
+msgid "Under-Attack-Modus"
+msgstr ""
+
+#: includes/analytics-page.php:77
+msgid "Besucher, denen die Under-Attack-Sicherheitsprüfung gestellt wurde. „Bestanden\" zeigt, wie viele Besucher die Prüfung gelöst haben und durchgelassen wurden — die Differenz blieb außen vor (kein JavaScript, Bots) oder hat die Prüfung noch nicht gelöst."
+msgstr ""
+
+#: includes/analytics-page.php:79
+msgid "Abfragen gestellt"
+msgstr ""
+
+#: includes/analytics-page.php:80
+msgid "Bestanden"
+msgstr ""
+
+#: includes/analytics-page.php:84
+msgid "Technisch"
+msgstr ""
+
+#: includes/analytics-page.php:85
+msgid "Ausgestellte PoW-Aufgaben — der Zähler steigt bei jedem Laden eines Captcha-Widgets und ist daher höher als die Zahl der gelösten Captchas"
+msgstr ""
+
+#: includes/analytics-page.php:100
+msgid "Übersicht"
+msgstr ""
+
+#: includes/analytics-page.php:101
+msgid "Verlauf"
+msgstr ""
+
+#: includes/analytics-page.php:102
+msgid "Ereignisse"
+msgstr ""
+
+#: includes/analytics-page.php:166
+msgid "CreaCaptcha — Statistik"
+msgstr ""
+
+#: includes/analytics-page.php:177
+msgid "↻ Aktualisieren"
+msgstr ""
+
+#: includes/analytics-page.php:219
+msgid "24 Stunden"
+msgstr ""
+
+#: includes/analytics-page.php:220
+msgid "7 Tage"
+msgstr ""
+
+#: includes/analytics-page.php:221
+msgid "30 Tage"
+msgstr ""
+
+#: includes/analytics-page.php:222
+msgid "90 Tage"
+msgstr ""
+
+#: includes/analytics-page.php:236
+msgid "Weitere Ereignisse"
+msgstr ""
+
+#: includes/analytics-page.php:237
+msgid "Ereignistypen, die noch keiner Gruppe zugeordnet sind"
+msgstr ""
+
+#: includes/analytics-page.php:249
+msgid "Captcha gelöst (24 h)"
+msgstr ""
+
+#: includes/analytics-page.php:250
+msgid "Formulare + Interceptor"
+msgstr ""
+
+#: includes/analytics-page.php:255
+msgid "Abgewehrt (24 h)"
+msgstr ""
+
+#: includes/analytics-page.php:256
+msgid "Firewall + Rate-Limit"
+msgstr ""
+
+#: includes/analytics-page.php:261
+msgid "Under-Attack (24 h)"
+msgstr ""
+
+#: includes/analytics-page.php:262
+msgid "Abfragen / bestanden"
+msgstr ""
+
+#: includes/analytics-page.php:267
+msgid "Captcha fehlgeschlagen (24 h)"
+msgstr ""
+
+#: includes/analytics-page.php:322
+msgid "Verlauf (letzte 30 Tage)"
+msgstr ""
+
+#: includes/analytics-page.php:326
+msgid "Tag"
+msgstr ""
+
+#: includes/analytics-page.php:397
+msgid "Detaillierter Event-Log"
+msgstr ""
+
+#: includes/analytics-page.php:398
+msgid "Der detaillierte Event-Log ist nicht aktiv. Er lässt sich unter „Einstellungen → CreaCaptcha\" im Abschnitt „Analytics\" einschalten."
+msgstr ""
+
+#: includes/analytics-page.php:408
+msgid "Noch keine Ereignisse aufgezeichnet."
+msgstr ""
+
+#: includes/analytics-page.php:433
+msgid "Keine Ereignisse für die aktuelle Filterung."
+msgstr ""
+
+#: includes/analytics-page.php:449
+msgid "0 (anonym)"
+msgstr ""
+
+#: includes/analytics-page.php:463
+#: includes/analytics-page.php:511
+msgid "ID"
+msgstr ""
+
+#: includes/analytics-page.php:464
+#: includes/analytics-page.php:513
+msgid "Zeit (UTC)"
+msgstr ""
+
+#: includes/analytics-page.php:470
+msgid "Details"
+msgstr ""
+
+#: includes/analytics-page.php:486
+msgid "ⓘ Info"
+msgstr ""
+
+#: includes/analytics-page.php:521
+msgid "URL / Pfad"
+msgstr ""
+
+#: includes/analytics-page.php:532
+msgid "Ereignis-Details"
+msgstr ""
+
+#: includes/analytics-page.php:533
+msgid "Schließen"
+msgstr ""
+
+#: includes/analytics-page.php:583
+msgid "IP-Adresse oder Pfad"
+msgstr ""
+
+#: includes/analytics-page.php:585
+msgid "Ereignistyp"
+msgstr ""
+
+#: includes/analytics-page.php:586
+msgid "Alle Ereignistypen"
+msgstr ""
+
+#: includes/analytics-page.php:592
+msgid "Datum von"
+msgstr ""
+
+#: includes/analytics-page.php:593
+msgid "Datum bis"
+msgstr ""
+
+#: includes/analytics-page.php:595
+msgid "Filtern"
+msgstr ""
+
+#: includes/analytics-page.php:598
+#: includes/tools-page.php:102
+msgid "Zurücksetzen"
+msgstr ""
+
+#: includes/analytics-page.php:601
+msgid "Als CSV exportieren"
+msgstr ""
+
+#: includes/analytics-page.php:632
+msgid "‹ Zurück"
+msgstr ""
+
+#: includes/analytics-page.php:633
+msgid "Weiter ›"
+msgstr ""
+
+#: includes/analytics.php:62
+#: includes/forms/comments.php:82
+#: includes/forms/login.php:180
+#: includes/forms/password-reset.php:171
+#: includes/forms/registration.php:70
+#: includes/integrations/cf7.php:128
+#: includes/integrations/forminator.php:106
+#: includes/integrations/woocommerce.php:226
+#: includes/integrations/woocommerce.php:318
+#: includes/integrations/woocommerce.php:528
+#: includes/integrations/wpforms.php:101
+msgid "Challenge ungültig oder fehlend"
+msgstr ""
+
+#: includes/analytics.php:88
+msgid "Rate-Limit überschritten"
+msgstr ""
+
+#: includes/class-email-obfuscator.php:153
+msgid "[E-Mail-Adresse — bitte JavaScript aktivieren]"
+msgstr ""
+
+#: includes/class-firewall.php:63
+msgid "IP-Adresse blockiert"
+msgstr ""
+
+#: includes/class-firewall.php:89
+msgid "User-Agent blockiert"
+msgstr ""
+
+#: includes/class-firewall.php:105
+msgid "Firewall-Regel"
+msgstr ""
+
+#: includes/class-firewall.php:123
+msgid "Ihre Anfrage wurde von der Firewall blockiert."
+msgstr ""
+
+#: includes/class-interceptor.php:523
+#: includes/forms/comments.php:86
+msgid "Die Sicherheitsabfrage wurde nicht bestanden. Bitte gehen Sie zurück und versuchen Sie es erneut."
+msgstr ""
+
+#: includes/class-interceptor.php:534
+#: includes/forms/comments.php:87
+msgid "Sicherheitsabfrage fehlgeschlagen"
+msgstr ""
+
+#: includes/class-plugin-updater.php:1515
+msgid "Security verification failed: the update manifest carries no usable SHA-256 checksum for this package."
+msgstr ""
+
+#. translators: %s: Error message from the failed download
+#: includes/class-plugin-updater.php:1556
+#, php-format
+msgid "Download failed: %s"
+msgstr ""
+
+#: includes/class-plugin-updater.php:1623
+msgid "Security verification failed: the update package must be downloaded over HTTPS."
+msgstr ""
+
+#. translators: %s: version number of the current release, e.g. 1.3.0
+#: includes/class-plugin-updater.php:1638
+#, php-format
+msgid "Installation by URL refused: only the current release (version %s) can be installed by URL, because the update manifest carries the checksum of that release only."
+msgstr ""
+
+#: includes/class-plugin-updater.php:1656
+msgid "Security verification failed: the update manifest could not be loaded, so the package cannot be verified. Please try again later."
+msgstr ""
+
+#. translators: 1: expected SHA-256 hash, 2: calculated SHA-256 hash
+#: includes/class-plugin-updater.php:1672
+#, php-format
+msgid "Security verification failed: Plugin checksum mismatch. Expected: %1$s, Got: %2$s"
+msgstr ""
+
+#: includes/class-rate-limiter.php:103
+msgid "Zu viele Anfragen. Bitte versuchen Sie es später erneut."
+msgstr ""
+
+#: includes/class-under-attack.php:358
+msgid "Sicherheitsprüfung"
+msgstr ""
+
+#: includes/class-under-attack.php:361
+msgid "Die Website wird gerade besonders geschützt"
+msgstr ""
+
+#: includes/class-under-attack.php:364
+msgid "Ihr Browser wird kurz geprüft — einen Moment bitte."
+msgstr ""
+
+#: includes/class-under-attack.php:367
+msgid "Für die Sicherheitsprüfung muss JavaScript aktiviert sein."
+msgstr ""
+
+#: includes/forms/login.php:186
+#: includes/forms/password-reset.php:179
+#: includes/forms/registration.php:78
+#: includes/integrations/woocommerce.php:324
+#: includes/integrations/woocommerce.php:535
+msgid "<strong>Fehler:</strong> Die Sicherheitsabfrage wurde nicht bestanden."
+msgstr ""
+
+#: includes/forms/password-reset.php:112
+msgid "Administrativer Passwort-Reset"
+msgstr ""
+
+#: includes/forms/password-reset.php:114
+msgid "REST-Request"
+msgstr ""
+
+#: includes/forms/password-reset.php:116
+msgid "XML-RPC-Request"
+msgstr ""
+
+#: includes/forms/password-reset.php:118
+msgid "Cron-Lauf"
+msgstr ""
+
+#: includes/forms/password-reset.php:120
+msgid "Kommandozeile (WP-CLI)"
+msgstr ""
+
+#: includes/hardening-migration.php:342
+#: includes/hardening-migration.php:457
+#: includes/settings.php:519
+msgid "IP-Erlaubnisliste (global)"
+msgstr ""
+
+#. translators: %1$s: Adressfamilie des Eintrags — „IPv4" oder „IPv6".
+#: includes/hardening-migration.php:352
+#, php-format
+msgid "Dieser Eintrag trifft auf jede %1$s-Adresse zu. Damit ist jeder Besucher, der über %1$s kommt, von Sicherheitsabfrage, Firewall, Rate-Limit und Under-Attack-Modus ausgenommen — für diese Adressen hebt die Erlaubnisliste den gesamten Schutz auf."
+msgstr ""
+
+#: includes/hardening-migration.php:357
+#: includes/hardening-migration.php:462
+#: includes/settings.php:543
+msgid "Vertrauenswürdige Proxies"
+msgstr ""
+
+#. translators: 1: Adressfamilie des Eintrags („IPv4" oder „IPv6"), 2: die jeweils andere Familie.
+#: includes/hardening-migration.php:386
+#, php-format
+msgid "Dieser Eintrag stuft jede %1$s-Gegenstelle als Ihren eigenen Proxy ein — das hat zwei Folgen. Erstens zählt für Besucher, die über %1$s kommen, nur noch die Adresse der unmittelbar verbundenen Gegenstelle, hinter einem echten Proxy also für alle dieselbe: Das Rate-Limit wird zu einem gemeinsamen Zähler, IP-Sperren treffen den einzelnen Besucher nicht mehr, und steht diese eine Adresse in der Erlaubnisliste, ist jeder ausgenommen. Zweitens gilt der Eintrag für %2$s NICHT: Wer über %1$s verbunden ist und eine %2$s-Adresse in den Proxy-Header schreibt, wird unter genau dieser selbst gewählten Adresse geführt und kann sie bei jeder Anfrage wechseln — Rate-Limit und IP-Sperren laufen dann ins Leere, und steht eine %2$s-Adresse in der Erlaubnisliste, kann sich jeder als diese ausgeben. Hier gehören nur die Adressen Ihrer eigenen Proxies hinein."
+msgstr ""
+
+#. translators: 1: Adressfamilie des Eintrags („IPv4" oder „IPv6"), 2: die jeweils andere Familie.
+#: includes/hardening-migration.php:392
+#, php-format
+msgid "Dieser Eintrag stuft jede %1$s-Gegenstelle als Ihren eigenen Proxy ein. Er wirkt zurzeit nicht, weil der Proxy-Modus ausgeschaltet ist — sobald Sie ihn einschalten, zählt für Besucher über %1$s nur noch die Adresse der unmittelbar verbundenen Gegenstelle (ein gemeinsamer Rate-Limit-Zähler für alle), und wer über %1$s verbunden ist, kann sich mit einer selbst gewählten %2$s-Adresse im Proxy-Header eine beliebige Absenderadresse geben. Zeile jetzt entfernen oder durch die Adressen Ihrer eigenen Proxies ersetzen."
+msgstr ""
+
+#: includes/hardening-migration.php:398
+#: includes/hardening-migration.php:467
+msgid "Watch-Liste (Bild-Code)"
+msgstr ""
+
+#. translators: %1$s: Adressfamilie des Eintrags — „IPv4" oder „IPv6".
+#: includes/hardening-migration.php:407
+#, php-format
+msgid "Dieser Eintrag trifft auf jede %1$s-Adresse zu. Damit bekommt jeder Besucher, der über %1$s kommt, zusätzlich die Bild-Eingabe vorgelegt — für diese Adressen wirkt die Liste nicht mehr als Auswahl, sondern schaltet die zweite Stufe pauschal ein."
+msgstr ""
+
+#. translators: %1$s: Adressfamilie des Eintrags — „IPv4" oder „IPv6".
+#: includes/hardening-migration.php:412
+#, php-format
+msgid "Dieser Eintrag trifft auf jede %1$s-Adresse zu. Er wirkt zurzeit nicht, weil die Bild-Eingabe über die Watch-Liste gerade nicht aktiv ist — sobald sie es ist, bekommt jeder Besucher über %1$s zusätzlich die Bild-Eingabe vorgelegt statt nur die aufgeführten Adressen. Zeile jetzt entfernen oder auf die Adressen einschränken, die Sie wirklich meinen."
+msgstr ""
+
+#: includes/hardening-migration.php:459
+msgid "Bis zu diesem Update waren die davon erfassten Besucher auf solchen Servern von Sicherheitsabfrage, Firewall, Rate-Limit und Under-Attack-Modus ausgenommen; jetzt ist es niemand mehr."
+msgstr ""
+
+#: includes/hardening-migration.php:464
+msgid "Bis zu diesem Update galt auf solchen Servern jede davon erfasste Gegenstelle als Ihr eigener Proxy — der weitergeleitete Header wurde übernommen, die Absenderadresse war damit frei wählbar. Jetzt gilt keine mehr: der Header wird ignoriert, und alle Besucher hinter diesem Proxy zählen unter dessen Adresse (ein gemeinsamer Rate-Limit-Zähler)."
+msgstr ""
+
+#: includes/hardening-migration.php:469
+msgid "Bis zu diesem Update bekamen die davon erfassten Besucher auf solchen Servern zusätzlich die Bild-Eingabe vorgelegt; jetzt bekommt sie über diese Zeile niemand mehr."
+msgstr ""
+
+#: includes/hardening-migration.php:472
+#: includes/settings.php:513
+msgid "IP-Blockliste"
+msgstr ""
+
+#: includes/hardening-migration.php:474
+msgid "Bis zu diesem Update wurden die davon erfassten Adressen auf solchen Servern mit HTTP 403 abgewiesen; jetzt kommen sie durch — die Sperre besteht nur noch auf dem Papier."
+msgstr ""
+
+#. translators: %s: der Bereich in gewöhnlicher IPv4-Schreibweise, z. B. „203.0.113.0/24".
+#: includes/hardening-migration.php:491
+#, php-format
+msgid "In gewöhnlicher Schreibweise lautet der Bereich %s."
+msgstr ""
+
+#. translators: %s: der Bereich in gewöhnlicher IPv4-Schreibweise, hier immer mit Präfix 0.
+#: includes/hardening-migration.php:497
+#, php-format
+msgid "In gewöhnlicher Schreibweise lautet der Bereich %s — er deckt also den gesamten IPv4-Adressraum ab, und genau diese Zeile nimmt die Eingabeprüfung seit dieser Version nicht mehr an, weil sie die ganze Liste aufhebt."
+msgstr ""
+
+#: includes/hardening-migration.php:508
+msgid "Dieser Bereich ist in IPv4-mapped Schreibweise notiert („::ffff:…\"). Seit dieser Version wird die Adresse des Besuchers auf die gewöhnliche IPv4-Schreibweise vereinheitlicht — ein CIDR-Bereich in mapped Notation trifft damit keine Adresse mehr und wirkt nicht."
+msgstr ""
+
+#: includes/hardening-migration.php:511
+msgid "Zeile entfernen oder durch den gewöhnlich geschriebenen Bereich ersetzen."
+msgstr ""
+
+#: includes/hardening-migration.php:540
+#: includes/hardening-migration.php:554
+#: includes/settings.php:531
+msgid "Cookie-Bypass"
+msgstr ""
+
+#: includes/hardening-migration.php:544
+msgid "Dieser Eintrag hat keinen Wert. Er wird seit dieser Version übersprungen und wirkt nicht mehr — vorher kam damit jeder durch, der das Cookie leer mitschickte. Zeile entfernen oder einen langen Zufallswert eintragen."
+msgstr ""
+
+#: includes/hardening-migration.php:558
+msgid "Der Wert dieses Eintrags besteht nur aus Leerzeichen. Er wirkt weiterhin: wer das Cookie mit genau diesem Inhalt setzt, ist vom gesamten Schutz ausgenommen — als geheimer Wert ist er wertlos. Zeile entfernen oder einen langen Zufallswert eintragen."
+msgstr ""
+
+#: includes/hardening-migration.php:572
+#: includes/hardening-migration.php:590
+#: includes/settings.php:525
+msgid "User-Agent-Bypass"
+msgstr ""
+
+#: includes/hardening-migration.php:576
+msgid "Dieses Muster passt auf jeden Browser-Kennzeichner. Es wird seit dieser Version übersprungen und wirkt nicht mehr — vorher war damit jede Anfrage vom gesamten Schutz ausgenommen. Zeile entfernen oder ein konkretes Muster eintragen, etwa *pingdom*."
+msgstr ""
+
+#: includes/hardening-migration.php:594
+msgid "Dieses Muster passt auf jeden realistischen Browser- und Werkzeug-Kennzeichner — geprüft gegen Browser, curl, Bibliotheken und Suchmaschinen-Bots. Es ist damit kein Bypass für einzelne Dienste, sondern hebt den gesamten Schutz für jede Anfrage auf, und es wirkt: der Guard gegen ein blosses Sternchen greift bei dieser Schreibweise nicht. Zeile entfernen oder ein konkretes Muster eintragen, etwa *pingdom*."
+msgstr ""
+
+#: includes/hardening-migration.php:755
+msgid "CreaCaptcha: gespeicherte Einstellungen prüfen"
+msgstr ""
+
+#: includes/hardening-migration.php:756
+msgid "Diese Einträge stammen aus einer früheren Version und werden heute nicht mehr angenommen. CreaCaptcha ändert sie nicht von selbst — bitte einmal ansehen:"
+msgstr ""
+
+#. translators: %s: der beanstandete Eintrag, wörtlich wie gespeichert.
+#: includes/hardening-migration.php:774
+#, php-format
+msgid "— Eintrag „%s\":"
+msgstr ""
+
+#: includes/hardening-migration.php:780
+msgid "→ zur Einstellung"
+msgstr ""
+
+#: includes/hardening-migration.php:785
+msgid "Diesen Hinweis ausblenden"
+msgstr ""
+
+#: includes/integrations/forminator.php:111
+#: includes/integrations/woocommerce.php:233
+#: includes/integrations/wpforms.php:109
+msgid "Die Sicherheitsabfrage wurde nicht bestanden."
+msgstr ""
+
+#: includes/settings-manager.php:76
+msgid "Die Datei ist keine gültige CreaCaptcha-Einstellungsdatei."
+msgstr ""
+
+#: includes/settings-manager.php:83
+msgid "Das Format dieser Einstellungsdatei wird von dieser Plugin-Version nicht unterstützt."
+msgstr ""
+
+#: includes/settings-manager.php:90
+msgid "Die Einstellungsdatei enthält keine Einstellungen."
+msgstr ""
+
+#. translators: 1: plugin version the file was exported with, 2: current plugin version.
+#: includes/settings-manager.php:119
+#, php-format
+msgid "Hinweis: Die Datei wurde mit Version %1$s erstellt, aktuell läuft %2$s."
+msgstr ""
+
+#: includes/settings-manager.php:133
+msgid "Die Datei nennt keine Herkunfts-Website."
+msgstr ""
+
+#. translators: %s: site URL the settings file was exported from.
+#: includes/settings-manager.php:137
+#, php-format
+msgid "Achtung: Die Datei stammt von einer anderen Website (%s)."
+msgstr ""
+
+#. translators: %s: site URL the settings file was exported from.
+#: includes/settings-manager.php:143
+#, php-format
+msgid "Herkunft der Datei: %s."
+msgstr ""
+
+#: includes/settings.php:24
+msgid "Captcha"
+msgstr ""
+
+#: includes/settings.php:25
+msgid "Formulare"
+msgstr ""
+
+#: includes/settings.php:26
+msgid "Firewall"
+msgstr ""
+
+#: includes/settings.php:27
+msgid "Under-Attack"
+msgstr ""
+
+#: includes/settings.php:28
+msgid "Analytics"
+msgstr ""
+
+#: includes/settings.php:29
+msgid "E-Mail-Schutz"
+msgstr ""
+
+#: includes/settings.php:44
+msgid "Proof-of-Work-Engine"
+msgstr ""
+
+#: includes/settings.php:49
+msgid "Widget-Erscheinungsbild"
+msgstr ""
+
+#: includes/settings.php:54
+msgid "Bild-Code-Challenge"
+msgstr ""
+
+#: includes/settings.php:59
+msgid "WordPress-Kernformulare"
+msgstr ""
+
+#: includes/settings.php:64
+msgid "Eigene Formular-Pfade (Interceptor)"
+msgstr ""
+
+#: includes/settings.php:69
+msgid "Formular-Plugins"
+msgstr ""
+
+#: includes/settings.php:74
+msgid "Proxy & IP-Ermittlung"
+msgstr ""
+
+#: includes/settings.php:79
+msgid "IP- & User-Agent-Firewall"
+msgstr ""
+
+#: includes/settings.php:84
+msgid "Bypass"
+msgstr ""
+
+#: includes/settings.php:89
+msgid "Rate-Limiting"
+msgstr ""
+
+#: includes/settings.php:99
+msgid "Erscheinungsbild"
+msgstr ""
+
+#: includes/settings.php:104
+msgid "E-Mail-Obfuskation"
+msgstr ""
+
+#: includes/settings.php:109
+msgid "Event-Logging"
+msgstr ""
+
+#: includes/settings.php:126
+msgid "Algorithmus"
+msgstr ""
+
+#: includes/settings.php:133
+msgid "PBKDF2 ist der ressourcenschonende Default — funktioniert mit jedem PHP-Standard ohne weitere Extensions. Argon2id ist moderner und resistenter gegen GPU-Cracking, erfordert aber die PHP-Extension „sodium\". Im Zweifel bei PBKDF2 bleiben."
+msgstr ""
+
+#: includes/settings.php:136
+msgid "Schwierigkeit"
+msgstr ""
+
+#: includes/settings.php:140
+msgid "Niedrig"
+msgstr ""
+
+#: includes/settings.php:141
+msgid "Mittel"
+msgstr ""
+
+#: includes/settings.php:142
+msgid "Hoch"
+msgstr ""
+
+#: includes/settings.php:144
+msgid "Steuert den Rechenaufwand für die Sicherheitsabfrage. „Niedrig\" ≈ ~0,1 s auf einem Mittelklasse-Handy, „Mittel\" ≈ ~0,3–0,5 s, „Hoch\" ≈ ~1–2 s. Höhere Stufen erhöhen den Aufwand für Bot-Farmen, verzögern aber jeden echten Submit. „Mittel\" ist der empfohlene Default. Die Zeiten gelten für PBKDF2; mit Argon2id (32 MiB) dauert „Mittel\" auf einem Desktop mit 8 Threads etwa 3 s."
+msgstr ""
+
+#: includes/settings.php:147
+msgid "Argon2id-Speicher (MiB)"
+msgstr ""
+
+#: includes/settings.php:152
+msgid "Nur wirksam, wenn als Algorithmus Argon2id gewählt ist. Speicher je Rechenvorgang im Browser des Besuchers. Der Browser rechnet mit mehreren Workern parallel (höchstens so viele, wie das Gerät Kerne hat), insgesamt aber standardmäßig nie mit mehr als 512 MiB: Bei höheren Werten begrenzt das Plugin die Zahl der Worker, die Sicherheitsabfrage dauert dann deutlich länger. Empfohlen: 32–64 MiB. Gemessen auf einem Desktop mit 8 Threads, Schwierigkeit „Mittel\", im Mittel: 32 MiB ≈ 3 s, 256 MiB ≈ 45 s."
+msgstr ""
+
+#: includes/settings.php:155
+msgid "Challenge-Gültigkeit (Sekunden)"
+msgstr ""
+
+#: includes/settings.php:160
+msgid "Wie lange eine ausgestellte Sicherheitsabfrage gültig bleibt, bevor der Browser eine neue anfordern muss. Kurze Werte (60–120 s) reduzieren Replay-Risiko, können aber bei langsam ausgefüllten Formularen zu „abgelaufen\"-Fehlern führen. Default 300 s = 5 Minuten."
+msgstr ""
+
+#: includes/settings.php:163
+msgid "Anzeige-Modus"
+msgstr ""
+
+#: includes/settings.php:167
+msgid "Standard (sichtbar im Formular)"
+msgstr ""
+
+#: includes/settings.php:168
+msgid "Schwebend (am Anchor-Element)"
+msgstr ""
+
+#: includes/settings.php:169
+#: includes/settings.php:209
+msgid "Overlay (Vollbild-Modal)"
+msgstr ""
+
+#: includes/settings.php:170
+msgid "Bar (am Bildschirmrand)"
+msgstr ""
+
+#: includes/settings.php:171
+msgid "Unsichtbar (im Hintergrund)"
+msgstr ""
+
+#: includes/settings.php:173
+msgid "Wie das Widget im Frontend dargestellt wird. „Schwebend\" positioniert sich relativ zu einem Anchor (Standard: erster Submit-Button im selben Formular — siehe „Floating-Anchor\" unten). Ohne gültigen Anchor bleibt das Widget unsichtbar."
+msgstr ""
+
+#: includes/settings.php:176
+msgid "Floating-Anchor"
+msgstr ""
+
+#: includes/settings.php:179
+msgid "CSS-Selektor für das Anchor-Element des „Schwebend\"-Modus. Beispiele: input[type=\"submit\"], #my-form .submit-row, .wpcf7-submit. Wird das Element nicht gefunden, bleibt das Widget unsichtbar. Leer lassen für den Default: erster Submit-Button im umgebenden Formular."
+msgstr ""
+
+#: includes/settings.php:183
+msgid "Floating-Position"
+msgstr ""
+
+#: includes/settings.php:187
+msgid "Automatisch"
+msgstr ""
+
+#: includes/settings.php:188
+msgid "Oberhalb des Anchors"
+msgstr ""
+
+#: includes/settings.php:189
+msgid "Unterhalb des Anchors"
+msgstr ""
+
+#: includes/settings.php:191
+msgid "Wo das schwebende Widget relativ zum Anchor erscheint."
+msgstr ""
+
+#: includes/settings.php:195
+msgid "Floating-Abstand (px)"
+msgstr ""
+
+#: includes/settings.php:200
+msgid "Vertikaler Abstand zwischen schwebendem Widget und Anchor in Pixeln. ALTCHA-Default: 12."
+msgstr ""
+
+#: includes/settings.php:204
+msgid "Code-Challenge-Anzeige"
+msgstr ""
+
+#: includes/settings.php:208
+msgid "Standard (Inline)"
+msgstr ""
+
+#: includes/settings.php:210
+msgid "Bottom-Sheet (von unten)"
+msgstr ""
+
+#: includes/settings.php:212
+msgid "Wie die Bild-Code-Eingabe im Widget dargestellt wird, sobald sie als zweite Stufe ausgelöst wurde."
+msgstr ""
+
+#: includes/settings.php:216
+msgid "Interaktions-Typ"
+msgstr ""
+
+#: includes/settings.php:220
+msgid "Checkbox (Klassiker)"
+msgstr ""
+
+#: includes/settings.php:221
+msgid "Switch (Toggle)"
+msgstr ""
+
+#: includes/settings.php:222
+msgid "Native Browser-Checkbox"
+msgstr ""
+
+#: includes/settings.php:224
+msgid "Optik des Kontrollelements im Widget. „Checkbox\" ist der klassische ALTCHA-Look, „Switch\" ein Toggle-Schalter, „Native Browser-Checkbox\" verwendet das browsereigene Element (passt sich am ehesten dem Theme an)."
+msgstr ""
+
+#: includes/settings.php:227
+msgid "Automatische Auslösung"
+msgstr ""
+
+#: includes/settings.php:231
+msgid "Keine (Nutzer klickt selbst)"
+msgstr ""
+
+#: includes/settings.php:232
+msgid "Beim Laden der Seite"
+msgstr ""
+
+#: includes/settings.php:233
+msgid "Beim Abschicken des Formulars"
+msgstr ""
+
+#: includes/settings.php:235
+msgid "Wann die Sicherheitsabfrage selbsttätig startet. Im unsichtbaren Modus typischerweise „beim Laden\" — sonst wirkt das Widget passiv."
+msgstr ""
+
+#: includes/settings.php:238
+msgid "Theme"
+msgstr ""
+
+#: includes/settings.php:242
+msgid "Standard"
+msgstr ""
+
+#: includes/settings.php:243
+msgid "Aqua"
+msgstr ""
+
+#: includes/settings.php:244
+msgid "Business"
+msgstr ""
+
+#: includes/settings.php:245
+msgid "Caramel"
+msgstr ""
+
+#: includes/settings.php:246
+msgid "Cupcake"
+msgstr ""
+
+#: includes/settings.php:247
+msgid "Cyberpunk"
+msgstr ""
+
+#: includes/settings.php:248
+msgid "Lime"
+msgstr ""
+
+#: includes/settings.php:249
+msgid "Wireframe"
+msgstr ""
+
+#: includes/settings.php:251
+msgid "Vorgefertigtes Farbschema des Widgets. „Standard\" ist neutral und passt auf die meisten Themes. Eine Live-Vorschau aller Themes gibt es im ALTCHA-Playground (Link in der Sektionsbeschreibung oben)."
+msgstr ""
+
+#: includes/settings.php:254
+msgid "ALTCHA-Branding ausblenden"
+msgstr ""
+
+#: includes/settings.php:257
+msgid "Blendet den ALTCHA-Footer und das Logo aus."
+msgstr ""
+
+#: includes/settings.php:260
+msgid "Akzentfarbe"
+msgstr ""
+
+#: includes/settings.php:263
+msgid "Überschreibt die Akzentfarbe des Widgets, auch die eines gewählten Themes: Häkchen, Schalter, Fokusrahmen und die Schaltflächen der Bild-Code-Abfrage. Hex-Format, z. B. #0064d1. Leer lassen für die Farben des Themes."
+msgstr ""
+
+#: includes/settings.php:266
+#: includes/settings.php:669
+msgid "Eigenes CSS"
+msgstr ""
+
+#: includes/settings.php:269
+msgid "Beliebige CSS-Regeln; werden als Inline-Stylesheet vor dem Widget ausgegeben. Maximal 5 KB. Beispiel: altcha-widget { --altcha-border-radius: 12px; --altcha-color-base: #f7f9fc; } — Themes und das Überschreiben der CSS-Variablen beschreibt die ALTCHA-Doku unter altcha.org/docs/integration/widget-customization#css--themes; die vollständige Variablenliste steht im mitgelieferten Basis-Stylesheet assets/css/altcha.css."
+msgstr ""
+
+#: includes/settings.php:272
+msgid "Übersetzungen überschreiben"
+msgstr ""
+
+#: includes/settings.php:275
+msgid "Optionales JSON-Objekt zur Anpassung der Widget-Texte. Beispiel: {\"label\":\"Ich bin Mensch\",\"verifying\":\"Wird geprüft …\",\"verified\":\"Verifiziert\",\"error\":\"Fehler\"}. Wie die Texte überschrieben werden, beschreibt die ALTCHA-Doku unter altcha.org/docs/integration/widget-customization#customizing-translations; die vollständige Schlüssel-Liste steht in der mitgelieferten Sprachdatei assets/js/altcha-i18n/de.js. Leer lassen für die automatische Spracherkennung."
+msgstr ""
+
+#: includes/settings.php:278
+msgid "Bild-Code-Challenge aktivieren"
+msgstr ""
+
+#: includes/settings.php:281
+msgid "Master-Schalter. Wenn aus, wird nie eine Code-Challenge ausgestellt — unabhängig von den Trigger-Bedingungen unten."
+msgstr ""
+
+#: includes/settings.php:284
+msgid "Trigger: Immer (für Tests/erhöhte Sicherheit)"
+msgstr ""
+
+#: includes/settings.php:287
+msgid "Jeder Captcha-Request bekommt zusätzlich eine Code-Challenge — unabhängig von Under-Attack, Rate-Limit oder Watch-Liste. Sinnvoll fürs lokale Testen oder pauschal erhöhte Sicherheit. Default aus."
+msgstr ""
+
+#: includes/settings.php:291
+msgid "Trigger: Under-Attack-Modus"
+msgstr ""
+
+#: includes/settings.php:294
+msgid "Wenn der Under-Attack-Modus global aktiv ist, bekommt jeder Captcha-Request zusätzlich eine Code-Challenge."
+msgstr ""
+
+#: includes/settings.php:298
+msgid "Trigger: Rate-Limit-Schwelle erreicht"
+msgstr ""
+
+#: includes/settings.php:301
+msgid "Wenn der Rate-Limit-Zähler dieser IP über den unten gewählten Prozentsatz steigt, wird zusätzlich eine Code-Challenge ausgestellt. Setzt voraus, dass das Rate-Limiting unter „Firewall → Rate-Limiting\" eingeschaltet ist — sonst hat dieser Trigger keine Wirkung."
+msgstr ""
+
+#: includes/settings.php:305
+msgid "Rate-Limit-Schwellwert (%)"
+msgstr ""
+
+#: includes/settings.php:310
+msgid "Ab welchem Prozentsatz des konfigurierten Rate-Limits die Code-Challenge ausgespielt wird. Default 75 %."
+msgstr ""
+
+#: includes/settings.php:314
+msgid "Trigger: IP in Watch-Liste"
+msgstr ""
+
+#: includes/settings.php:317
+msgid "IPs auf der Watch-Liste (unten) werden NICHT blockiert — sie bekommen zusätzlich zur PoW eine Bild-Code-Eingabe."
+msgstr ""
+
+#: includes/settings.php:321
+msgid "Watch-Liste (IPs/CIDRs)"
+msgstr ""
+
+#: includes/settings.php:324
+msgid "Eine IP-Adresse oder ein CIDR-Bereich je Zeile, z. B. 203.0.113.4 oder 2a06:98c0::/29. Diese IPs werden NICHT blockiert — sie bekommen zusätzlich zur PoW eine Bild-Code-Eingabe. Für komplette Sperrung: IP-Blockliste unter Firewall. Hinweis zur Schreibweise: Ein CIDR-Bereich in IPv4-mapped Notation („::ffff:203.0.113.0/120\") trifft seit Version 1.1.0 keine Adresse mehr — die Adresse des Besuchers wird vorher auf die gewöhnliche IPv4-Schreibweise vereinheitlicht. Bereiche also gewöhnlich schreiben („203.0.113.0/24\"). Einzelne Adressen in mapped Schreibweise wirken weiterhin. Bestehende Einträge in mapped Notation meldet CreaCaptcha als Hinweis im Backend."
+msgstr ""
+
+#: includes/settings.php:328
+msgid "Code-Länge (Zeichen)"
+msgstr ""
+
+#: includes/settings.php:333
+msgid "Anzahl der Zeichen im Bild-Code. Default 5."
+msgstr ""
+
+#: includes/settings.php:337
+msgid "Code-Zeichensatz"
+msgstr ""
+
+#: includes/settings.php:341
+msgid "Nur Ziffern (0–9)"
+msgstr ""
+
+#: includes/settings.php:342
+msgid "Buchstaben + Ziffern (A–Z, 0–9)"
+msgstr ""
+
+#: includes/settings.php:343
+msgid "Buchstaben + Ziffern ohne Verwechsler (Default)"
+msgstr ""
+
+#: includes/settings.php:345
+msgid "Der „ohne Verwechsler\"-Charset entfernt 0/O/1/I/l für bessere Lesbarkeit."
+msgstr ""
+
+#: includes/settings.php:349
+msgid "Token-Gültigkeit (Sekunden)"
+msgstr ""
+
+#: includes/settings.php:354
+msgid "Wie lange ein ausgestellter Code-Challenge-Token gültig bleibt. Kurz halten reduziert Replay-Risiko. Default 300 s (5 min)."
+msgstr ""
+
+#: includes/settings.php:358
+msgid "Kommentarformular schützen"
+msgstr ""
+
+#: includes/settings.php:363
+msgid "Login-Formular schützen"
+msgstr ""
+
+#: includes/settings.php:366
+msgid "Schützt /wp-login.php sowie theme-/widget-basierte Login-Formulare, die über die WordPress-Funktion wp_login_form() eingebunden sind. Deckt NICHT das WooCommerce-„Mein Konto\"-Login ab (eigenes Formular mit anderen Feldnamen) — dafür separat unter „WooCommerce schützen\" → „My-Account-Login schützen\" aktivieren."
+msgstr ""
+
+#: includes/settings.php:369
+msgid "Registrierung schützen"
+msgstr ""
+
+#: includes/settings.php:372
+msgid "Schützt das Standard-Registrierungsformular (wp-login.php?action=register). Wirkt unabhängig vom „Mitgliedschaft\"-Toggle in den allgemeinen WordPress-Einstellungen."
+msgstr ""
+
+#: includes/settings.php:375
+msgid "Passwort-Reset schützen"
+msgstr ""
+
+#: includes/settings.php:378
+msgid "Schützt /wp-login.php?action=lostpassword. Bei aktivem WooCommerce wird auch die Woo-„Passwort vergessen\"-Seite mit abgedeckt — die WooCommerce-Lost-Password-Option ist nur für das Widget-Rendering zuständig, die Server-Verifikation läuft hier. Nicht betroffen sind Resets, die im Backend von einem Konto mit Benutzerverwaltungsrecht ausgelöst werden (Knopf im Benutzerprofil, Massenaktion in der Benutzerliste), sowie Aufrufe über WP-CLI, Cron, XML-RPC und die REST-Schnittstelle — dort wird nie eine Sicherheitsabfrage angezeigt, die sich lösen ließe."
+msgstr ""
+
+#: includes/settings.php:381
+msgid "Kommentar-Captcha für angemeldete Nutzer überspringen"
+msgstr ""
+
+#: includes/settings.php:384
+msgid "Wirkt ausschließlich für das Kommentarformular — die Login-, Registrierungs- und Passwort-Reset-Formulare sind für angemeldete Nutzer ohnehin nicht relevant."
+msgstr ""
+
+#: includes/settings.php:387
+msgid "Interceptor aktivieren"
+msgstr ""
+
+#: includes/settings.php:390
+msgid "Generischer serverseitiger Schutz für eigene Formular-Pfade. Ohne eingetragene Pfade, Aktionen oder Inject-Pfade ohne Wirkung."
+msgstr ""
+
+#: includes/settings.php:393
+msgid "Geschützte Pfade"
+msgstr ""
+
+#: includes/settings.php:396
+msgid "Ein URL-Pfad-Muster je Zeile, z. B. /kontakt-senden oder /custom/*. Der Stern „*\" ist ein Platzhalter. POST-Anfragen auf passende Pfade müssen eine gelöste Sicherheitsabfrage mitführen. Bei Installationen in einem Unterverzeichnis das Verzeichnis im Muster mitangeben. Beginnt eine Zeile mit „!\", ist sie ein Ausschluss-Muster (Allow-Liste-Ausnahme). Achtung: Ein Ausschluss-Treffer hebt die GESAMTE Liste auf, nicht nur die eine Zeile — und das unabhängig von der Reihenfolge. Ein zu weit gefasstes Muster (etwa „!*\", oder „!/kontakt*\" neben „/kontakt-senden\") schaltet den Schutz für alle Pfade dieser Liste ab; die Seite meldet dabei keinen Fehler. „wp creacaptcha doctor\" warnt, wenn ein Ausschluss-Muster die eigene Liste aufhebt."
+msgstr ""
+
+#: includes/settings.php:400
+msgid "Geschützte Aktionen"
+msgstr ""
+
+#: includes/settings.php:403
+msgid "Ein Wildcard-Muster je Zeile für WordPress-Action-Namen (z. B. my_form_submit, my_form_*). Anfragen mit passendem $_POST[action] oder $_GET[action] müssen eine gelöste Sicherheitsabfrage mitführen — auch in wp-admin/admin-post.php oder admin-ajax.php. Erlaubte Zeichen: a–z, 0–9, „_\", „-\", „*\". Beginnt eine Zeile mit „!\", ist sie ein Ausschluss-Muster — ein Treffer darauf hebt die GESAMTE Liste auf, nicht nur die eine Zeile, und das unabhängig von der Reihenfolge. Ein zu weit gefasstes Muster wie „!*\" schaltet den Action-Schutz also komplett ab; „wp creacaptcha doctor\" warnt in diesem Fall. Angemeldete Nutzer mit Rechten ab edit_posts (Autoren/Editoren/Admins) sind weiterhin ausgenommen — der Schutz wirkt nur gegen anonyme bzw. Subscriber-Anfragen."
+msgstr ""
+
+#: includes/settings.php:407
+msgid "Inject-Pfade"
+msgstr ""
+
+#: includes/settings.php:410
+msgid "Ein URL-Pfad-Muster je Zeile. Auf passenden Seiten wird die Sicherheitsabfrage automatisch vor jedem „</form>\" injiziert — nützlich für Theme- oder Drittanbieter-Formulare, die sich nicht direkt modifizieren lassen. „*\" als Platzhalter; Zeilen mit „!\" als Ausschluss. Wichtig: Diese Liste steuert NUR die Anzeige. Serverseitig geprüft wird ein Absenden erst, wenn derselbe Pfad zusätzlich unter „Geschützte Pfade\" steht (oder die verarbeitende Aktion unter „Geschützte Aktionen\"). Fehlt dieses Gegenstück, sieht das Formular geschützt aus, ohne es zu sein — ein Bot, der die Sicherheitsabfrage einfach weglässt, kommt durch. „wp creacaptcha doctor\" listet Inject-Pfade ohne Gegenstück auf."
+msgstr ""
+
+#: includes/settings.php:414
+msgid "Interceptor für angemeldete Nutzer überspringen"
+msgstr ""
+
+#: includes/settings.php:417
+msgid "Wenn aktiv, läuft der Interceptor für alle angemeldeten Nutzer (egal welcher Rolle) leer — die Sicherheitsabfrage wird im Inject-Pfade-Modus weiterhin angezeigt, aber nicht serverseitig erzwungen. Nützlich für Member-Bereiche, in denen POSTs nicht bot-anfällig sind."
+msgstr ""
+
+#: includes/settings.php:424
+msgid "Contact Form 7 schützen"
+msgstr ""
+
+#: includes/settings.php:427
+msgid "Schützt alle CF7-Formulare per Auto-Inject vor dem Submit-Button. Position manuell steuern: den Form-Tag [creationell_captcha] an die gewünschte Stelle des CF7-Formulars setzen."
+msgstr ""
+
+#: includes/settings.php:433
+msgid "Forminator schützen"
+msgstr ""
+
+#: includes/settings.php:436
+msgid "Schützt alle Forminator-Custom-Forms per Auto-Inject vor dem Submit-Button. Polls und Quizzes sind ausgenommen."
+msgstr ""
+
+#: includes/settings.php:442
+msgid "WPForms schützen"
+msgstr ""
+
+#: includes/settings.php:445
+msgid "Schützt alle WPForms-Formulare per Auto-Inject vor dem Submit-Button."
+msgstr ""
+
+#: includes/settings.php:451
+msgid "WooCommerce schützen"
+msgstr ""
+
+#: includes/settings.php:454
+msgid "Schützt Checkout, My-Account-Login, Registrierung und Lost-Password. Produkt-Bewertungen sind durch „Kommentare schützen\" abgedeckt. Alle vier Widgets werden über die jeweiligen WooCommerce-Template-Hooks eingefügt — ein Theme, das eines dieser Templates kopiert und den zugehörigen Hook-Aufruf weglässt, verliert dort das Widget; die serverseitige Prüfung bleibt trotzdem aktiv und weist die Anfrage dann ab (fail-closed, kein Sicherheitsproblem, aber das Formular wirkt „kaputt\")."
+msgstr ""
+
+#: includes/settings.php:457
+msgid "Checkout schützen"
+msgstr ""
+
+#: includes/settings.php:462
+msgid "Achtung: Die aktive Checkout-Seite nutzt den WooCommerce-Block-Checkout (Block „wp:woocommerce/checkout\"). Dieser Schalter hat dort KEINE Wirkung — kein Widget, keine Prüfung, da die Block-Checkout-Store-API einen anderen Code-Pfad nutzt als der hier geschützte klassische Checkout. Nur ein Checkout über den [woocommerce_checkout]-Shortcode wird erfasst. Siehe „wp creacaptcha doctor\"."
+msgstr ""
+
+#: includes/settings.php:463
+msgid "Schützt den klassischen Checkout ([woocommerce_checkout]-Shortcode bzw. process_checkout()). Ein WooCommerce-Block-Checkout (Block „wp:woocommerce/checkout\") läuft über die Store-API und wird von dieser Option NICHT erfasst — „wp creacaptcha doctor\" meldet, falls die aktive Checkout-Seite ein Block-Checkout ist."
+msgstr ""
+
+#: includes/settings.php:466
+msgid "My-Account-Login schützen"
+msgstr ""
+
+#: includes/settings.php:470
+msgid "Das WooCommerce-„Mein Konto\"-Login-Formular postet andere Feldnamen als /wp-login.php und wird deshalb NICHT von „Login-Formular schützen\" (Kernformulare) mitgeschützt — diese Option ist der alleinige Schalter dafür."
+msgstr ""
+
+#: includes/settings.php:473
+msgid "My-Account-Registrierung schützen"
+msgstr ""
+
+#: includes/settings.php:479
+msgid "Lost-Password schützen"
+msgstr ""
+
+#: includes/settings.php:483
+msgid "Zeigt NUR das Widget auf der Woo-Lost-Password-Seite — dieser Schalter prüft nichts selbst. Die serverseitige Verifikation läuft ausschließlich über „Passwort-Reset schützen\" (WP-Kernformular, unten). Beide Schalter sind unabhängig: nur dieser an = Widget ohne Prüfung (Reset geht immer durch); nur „Passwort-Reset schützen\" an = jede Reset-Anfrage über diese Seite scheitert (kein Widget vorhanden). Für ein funktionierendes, tatsächlich geschütztes Formular beide aktivieren — „wp creacaptcha doctor\" meldet einen erkannten Split."
+msgstr ""
+
+#: includes/settings.php:488
+msgid "Firewall aktivieren"
+msgstr ""
+
+#: includes/settings.php:491
+msgid "IP- und User-Agent-Blockierung. Ohne eingetragene Listen ohne Wirkung."
+msgstr ""
+
+#: includes/settings.php:494
+msgid "Site läuft hinter einem Reverse-Proxy/CDN"
+msgstr ""
+
+#: includes/settings.php:497
+msgid "Nur aktivieren, wenn die Site tatsächlich hinter einem Proxy/CDN läuft — sonst lässt sich die Client-IP fälschen."
+msgstr ""
+
+#: includes/settings.php:500
+msgid "Proxy-Header für die Client-IP"
+msgstr ""
+
+#: includes/settings.php:509
+msgid "Welcher Header die echte Client-IP trägt. „X-Forwarded-For\" ist Standard bei nginx, Apache mod_remoteip und den meisten CDNs. „CF-Connecting-IP\" verwendet Cloudflare nativ. „X-Real-IP\" / „True-Client-IP\" sind seltener, kommen aber bei Akamai bzw. einigen nginx-Setups vor. Nur wirksam, wenn der Proxy-Modus aktiv ist. Wichtig: Liefert der Proxy Einträge, die keine IP-Adresse sind („unknown\", obfuskierte Kennungen, „ip:port\"), fällt die Erkennung auf die Adresse des Proxys zurück — dann zählt die ganze Website als ein einziger Client, mit einem gemeinsamen Rate-Limit-Zähler, und IP-Sperren treffen den einzelnen Besucher nicht mehr. Wenn Sperren oder Limits unerwartet alle treffen, ist das der erste Ort zum Nachsehen."
+msgstr ""
+
+#: includes/settings.php:516
+msgid "Eine IP-Adresse oder ein CIDR-Bereich je Zeile, z. B. 203.0.113.4, 203.0.113.0/24 oder 2a06:98c0::/29. Anfragen von diesen Adressen werden mit HTTP 403 abgewiesen — bevor sie WordPress laden. Maximal 50 Einträge. Hinweis zur Schreibweise: Ein CIDR-Bereich in IPv4-mapped Notation („::ffff:203.0.113.0/120\") trifft seit Version 1.1.0 keine Adresse mehr — die Adresse des Besuchers wird vorher auf die gewöhnliche IPv4-Schreibweise vereinheitlicht. Bereiche also gewöhnlich schreiben („203.0.113.0/24\"). Einzelne Adressen in mapped Schreibweise wirken weiterhin. Bestehende Einträge in mapped Notation meldet CreaCaptcha als Hinweis im Backend."
+msgstr ""
+
+#: includes/settings.php:522
+msgid "Eine IP-Adresse oder ein CIDR-Bereich (z. B. 203.0.113.0/24, 2a06:98c0::/29) je Zeile. Diese IPs werden von der Firewall, vom Rate-Limiter, vom Captcha und vom Under-Attack-Modus durchgewinkt. Hinweis zur Schreibweise: Ein CIDR-Bereich in IPv4-mapped Notation („::ffff:203.0.113.0/120\") trifft seit Version 1.1.0 keine Adresse mehr — die Adresse des Besuchers wird vorher auf die gewöhnliche IPv4-Schreibweise vereinheitlicht. Bereiche also gewöhnlich schreiben („203.0.113.0/24\"). Einzelne Adressen in mapped Schreibweise wirken weiterhin. Bestehende Einträge in mapped Notation meldet CreaCaptcha als Hinweis im Backend."
+msgstr ""
+
+#: includes/settings.php:528
+msgid "Eine Wildcard pro Zeile, „*\" als Platzhalter (z. B. *pingdom*, *StatusCake*). Anfragen mit passendem User-Agent werden vom gesamten Schutz ausgenommen."
+msgstr ""
+
+#: includes/settings.php:534
+msgid "Eine Zeile pro Eintrag im Format „cookie_name=wert\" (exakter Wert-Match). Anfragen mit passendem Cookie werden vom gesamten Schutz ausgenommen — typischer Anwendungsfall: ein internes Monitoring-Tool setzt einen Cookie monitoring_token=<sehr-langer-zufallswert> und kann damit die Site überwachen, ohne von der Firewall blockiert zu werden. „name\" muss alphanumerisch sein (zusätzlich „_\" und „-\"); der Wert darf bis 200 Zeichen lang sein."
+msgstr ""
+
+#: includes/settings.php:537
+msgid "User-Agent-Blockliste"
+msgstr ""
+
+#: includes/settings.php:540
+msgid "Ein Wildcard-Muster je Zeile, „*\" als Platzhalter (Groß-/Kleinschreibung egal). Beispiele: *badbot*, MJ12bot/*, *python-requests/*. Anfragen mit passendem User-Agent werden mit HTTP 403 abgewiesen. Hinweis: Ausschluss-Muster mit „!\"-Präfix werden hier NICHT unterstützt — Ausnahmen unter „User-Agent-Bypass\" (Sektion Bypass) eintragen."
+msgstr ""
+
+#: includes/settings.php:546
+msgid "Eine IP-Adresse oder ein CIDR-Bereich (z. B. 203.0.113.0/24, 2a06:98c0::/29) je Zeile. Nur Anfragen, die von einer dieser IPs kommen, dürfen den weitergeleiteten Header setzen. Hinweis zur Schreibweise: Ein CIDR-Bereich in IPv4-mapped Notation („::ffff:203.0.113.0/120\") trifft seit Version 1.1.0 keine Adresse mehr — die Adresse des Besuchers wird vorher auf die gewöhnliche IPv4-Schreibweise vereinheitlicht. Bereiche also gewöhnlich schreiben („203.0.113.0/24\"). Einzelne Adressen in mapped Schreibweise wirken weiterhin. Bestehende Einträge in mapped Notation meldet CreaCaptcha als Hinweis im Backend."
+msgstr ""
+
+#: includes/settings.php:550
+msgid "Private/Loopback-Netze vertrauen"
+msgstr ""
+
+#: includes/settings.php:553
+msgid "Vertraut 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, ::1/128 und fc00::/7. Bequem für Setups hinter NAT; in mehrmandantigen Hosting-Umgebungen (Shared Hosting) mit Vorsicht aktivieren."
+msgstr ""
+
+#: includes/settings.php:557
+msgid "Cloudflare-Netze vertrauen"
+msgstr ""
+
+#: includes/settings.php:560
+msgid "Vertraut den von Cloudflare veröffentlichten IPv4-/IPv6-Ranges. Ein Snapshot wird mit dem Plugin ausgeliefert."
+msgstr ""
+
+#: includes/settings.php:564
+msgid "CF-Ranges automatisch aktualisieren"
+msgstr ""
+
+#: includes/settings.php:567
+msgid "Aktualisiert die Cloudflare-Range-Liste täglich über WP-Cron von cloudflare.com. Setzt einen funktionierenden Cron voraus — bei Sites mit DISABLE_WP_CRON=true sicherstellen, dass ein System-Cron wp-cron.php aufruft. Status (letzter Lauf, nächste Ausführung) sichtbar unter „CreaCaptcha → Werkzeuge → Cloudflare-IP-Cache\"."
+msgstr ""
+
+#: includes/settings.php:571
+msgid "Rate-Limiting aktivieren"
+msgstr ""
+
+#: includes/settings.php:574
+msgid "Begrenzt die Anzahl der POST-Anfragen pro IP-Adresse innerhalb eines Zeitfensters. Wenn das Limit überschritten wird, antwortet der Server mit HTTP 429 (Too Many Requests)."
+msgstr ""
+
+#: includes/settings.php:577
+msgid "Rate-Limit-Bereich"
+msgstr ""
+
+#: includes/settings.php:581
+msgid "Login & WP-Kernformulare"
+msgstr ""
+
+#: includes/settings.php:582
+msgid "Zusätzlich CF7- & Forminator-Formulare (Whitelist)"
+msgstr ""
+
+#: includes/settings.php:583
+msgid "Alle Front-End-Anfragen"
+msgstr ""
+
+#: includes/settings.php:585
+msgid "Wofür der Rate-Limiter zählt. „Login & WP-Kernformulare\" — sehr eng, Default-Wert 30/300 passt. „Zusätzlich CF7- & Forminator-Formulare\" — etwas größer wählen (z. B. 60/300). „Alle Front-End-Anfragen\" — bei jedem Seitenaufruf wird gezählt; Wert deutlich höher setzen (z. B. 300/300), ein persistenter Object-Cache wird empfohlen."
+msgstr ""
+
+#: includes/settings.php:588
+msgid "Max. Anfragen pro Fenster"
+msgstr ""
+
+#: includes/settings.php:593
+msgid "Maximalzahl an POST-Anfragen pro IP-Adresse je Zeitfenster, bevor blockiert wird. Defaults (30 Anfragen / 300 Sekunden = 5 Minuten) sind eine vorsichtige Grundeinstellung für Login/Comments. Für Scope „Alle Front-End-Anfragen\" deutlich höher setzen (z. B. 300/300)."
+msgstr ""
+
+#: includes/settings.php:596
+msgid "Zeitfenster (Sekunden)"
+msgstr ""
+
+#: includes/settings.php:601
+msgid "Dauer des Zähl-Fensters in Sekunden. Ein neuer Bucket beginnt jeweils zur vollen Minute/Stunde; ein 300-Sekunden-Fenster entspricht 5 Minuten. Werte zwischen 60 und 900 sind üblich."
+msgstr ""
+
+#: includes/settings.php:605
+msgid "Under-Attack-Modus aktivieren"
+msgstr ""
+
+#: includes/settings.php:608
+msgid "Notfall-Modus: Jeder anonyme Besucher der Frontend-Seiten muss erst eine Sicherheitsabfrage bestehen, bevor er HTML bekommt. WP-Admin, REST-API und Cron-Jobs sind inherent ausgenommen (wirken weiter normal). Ein aktiver Full-Page-Cache muss währenddessen deaktiviert/umgangen werden, sonst wird der Modus für gecachte Seiten umgangen. Angemeldete Nutzer aller Rollen sehen das Interstitial nicht."
+msgstr ""
+
+#: includes/settings.php:611
+msgid "Pass-Dauer (Sekunden)"
+msgstr ""
+
+#: includes/settings.php:616
+msgid "Wie lange ein Besucher nach bestandener Abfrage frei surfen darf, bevor er erneut geprüft wird."
+msgstr ""
+
+#: includes/settings.php:620
+msgid "Logo-URL"
+msgstr ""
+
+#: includes/settings.php:624
+msgid "URL zu einer Bilddatei (z. B. aus der Mediathek kopiert). Wird zentriert über der Überschrift angezeigt. Leer lassen = kein Logo. Die Höhe ist auf 128 px gedeckelt; für Feinjustierung das Feld „Eigenes CSS\" mit dem Selektor .crea-ua-logo verwenden."
+msgstr ""
+
+#: includes/settings.php:627
+msgid "Browser-Tab-Titel"
+msgstr ""
+
+#: includes/settings.php:631
+msgid "Wird als <title>-Tag der Interstitial-Seite ausgegeben. Leer lassen für den Default „Sicherheitsprüfung\"."
+msgstr ""
+
+#: includes/settings.php:634
+msgid "Überschrift"
+msgstr ""
+
+#: includes/settings.php:638
+msgid "Große Überschrift mittig auf der Seite. Leer lassen für den Default „Die Website wird gerade besonders geschützt\"."
+msgstr ""
+
+#: includes/settings.php:641
+msgid "Hinweistext"
+msgstr ""
+
+#: includes/settings.php:645
+msgid "Erläuternder Text unter der Überschrift. Leer lassen für den Default „Ihr Browser wird kurz geprüft — einen Moment bitte.\"."
+msgstr ""
+
+#: includes/settings.php:648
+msgid "NoScript-Hinweis"
+msgstr ""
+
+#: includes/settings.php:652
+msgid "Wird nur angezeigt, wenn der Browser JavaScript deaktiviert hat. Leer lassen für den Default „Für die Sicherheitsprüfung muss JavaScript aktiviert sein.\"."
+msgstr ""
+
+#: includes/settings.php:655
+msgid "Hintergrundfarbe"
+msgstr ""
+
+#: includes/settings.php:659
+msgid "Hex-Format, z. B. #0a0a0a. Leer lassen für den Default #f0f0f1."
+msgstr ""
+
+#: includes/settings.php:662
+msgid "Textfarbe"
+msgstr ""
+
+#: includes/settings.php:666
+msgid "Hex-Format, z. B. #ffffff. Leer lassen für den Default #1d2327."
+msgstr ""
+
+#: includes/settings.php:673
+msgid "Beliebige CSS-Regeln. Werden im <head> nach dem Default-Stylesheet ausgegeben und überschreiben dort alles. Beispielselektoren: body { ... }, .crea-ua { ... }, .crea-ua h1 { ... }, .crea-ua p { ... }. CSS-Variablen: --creationell-captcha-ua-bg, --creationell-captcha-ua-text."
+msgstr ""
+
+#: includes/settings.php:677
+msgid "Detaillierten Event-Log aktivieren"
+msgstr ""
+
+#: includes/settings.php:680
+msgid "Schreibt zusätzlich zu den aggregierten Zählern jedes Ereignis mit Zeitstempel, IP, Pfad und Kontextdaten in eine eigene Datenbanktabelle. IP-Adressen sind personenbezogene Daten — bitte den Datenschutzhinweis der Website entsprechend ergänzen oder die „IP-Adressen anonymisieren\"-Option unten aktiv lassen (Default). Die Tabelle wächst mit dem Traffic; die aggregierte Zählung bleibt davon unabhängig klein."
+msgstr ""
+
+#: includes/settings.php:683
+msgid "Event-Log-Aufbewahrung (Tage)"
+msgstr ""
+
+#: includes/settings.php:688
+msgid "Ältere Einträge im Event-Log werden täglich automatisch entfernt — auch dann, wenn der Event-Log inzwischen ausgeschaltet ist (sonst blieben genau die bereits gespeicherten Daten für immer stehen). Ausnahme: Ist in der wp-config.php CREATIONELL_CAPTCHA_DISABLE gesetzt, löscht der Durchlauf nichts; „wp creacaptcha log prune\" räumt dann einmalig auf."
+msgstr ""
+
+#: includes/settings.php:691
+msgid "Erfolgreiche Verifikationen loggen"
+msgstr ""
+
+#: includes/settings.php:694
+msgid "Schreibt erfolgreich verifizierte Captcha-Lösungen in den Detail-Log."
+msgstr ""
+
+#: includes/settings.php:698
+msgid "Fehlgeschlagene Verifikationen loggen"
+msgstr ""
+
+#: includes/settings.php:701
+msgid "Schreibt fehlgeschlagene Captcha-Lösungen in den Detail-Log."
+msgstr ""
+
+#: includes/settings.php:705
+msgid "Firewall-Blocks loggen"
+msgstr ""
+
+#: includes/settings.php:708
+msgid "Schreibt Firewall-Treffer in den Detail-Log."
+msgstr ""
+
+#: includes/settings.php:712
+msgid "Rate-Limit-Blocks loggen"
+msgstr ""
+
+#: includes/settings.php:715
+msgid "Schreibt Rate-Limit-Überschreitungen in den Detail-Log."
+msgstr ""
+
+#: includes/settings.php:719
+msgid "Under-Attack-Abfragen loggen"
+msgstr ""
+
+#: includes/settings.php:722
+msgid "Schreibt jede ausgelieferte Under-Attack-Sicherheitsabfrage in den Detail-Log."
+msgstr ""
+
+#: includes/settings.php:726
+msgid "Bestandene Under-Attack-Prüfungen loggen"
+msgstr ""
+
+#: includes/settings.php:729
+msgid "Schreibt jede bestandene Under-Attack-Sicherheitsabfrage in den Detail-Log."
+msgstr ""
+
+#: includes/settings.php:733
+msgid "Ausgestellte Challenges loggen"
+msgstr ""
+
+#: includes/settings.php:736
+msgid "Schreibt jeden REST-Aufruf der Challenge-Route in den Detail-Log. Hochvolumig — nur aktivieren, wenn explizit gebraucht. Aggregierte Tages- und Stundenzähler erfassen Challenges unabhängig von dieser Einstellung."
+msgstr ""
+
+#: includes/settings.php:740
+msgid "Request-Body-Fingerabdruck speichern"
+msgstr ""
+
+#: includes/settings.php:743
+msgid "Speichert pro Event-Log-Zeile eine JSON-Map aus Feldnamen und Wertlängen — ohne die Werte selbst. Hilft bei der Analyse von Angriffsmustern."
+msgstr ""
+
+#: includes/settings.php:747
+msgid "IP-Adressen anonymisieren"
+msgstr ""
+
+#: includes/settings.php:750
+msgid "Setzt bei IPv4-Adressen das letzte Oktett auf 0 (es bleiben die ersten drei erhalten) und nullt bei IPv6-Adressen die letzten 80 Bit (die ersten 48 bleiben erhalten), bevor sie in den Event-Log geschrieben werden. Die Kürzung betrifft ausschließlich die Spalte „IP\". Unverändert gespeichert werden weiterhin User-Agent, Referrer, die Benutzer-ID einer angemeldeten Sitzung, der aufgerufene Pfad (ohne Query-String) sowie — falls eingeschaltet — der Request-Body-Fingerabdruck. Eine Zeile kann damit trotz gekürzter IP einer Person zuzuordnen sein; der Detail-Log ist insgesamt optional und wird nach der eingestellten Aufbewahrungsdauer gelöscht."
+msgstr ""
+
+#: includes/settings.php:755
+msgid "E-Mail-Obfuskation aktivieren"
+msgstr ""
+
+#: includes/settings.php:758
+msgid "Verschleiert mailto-Links und E-Mail-Adressen in Beitragsinhalten, Auszügen, Text-Widgets und Kommentaren, sodass Spam-Bots sie nicht auslesen können. Ohne JavaScript erscheint statt der Adresse ein Platzhalter."
+msgstr ""
+
+#: includes/settings.php:761
+msgid "Verarbeitungs-Modus"
+msgstr ""
+
+#: includes/settings.php:765
+msgid "Content-Filter (Beiträge, Auszüge, Widgets, Kommentare)"
+msgstr ""
+
+#: includes/settings.php:766
+msgid "Ganzseiten-Buffer (gesamte Seite, auch Theme-Templates)"
+msgstr ""
+
+#: includes/settings.php:768
+msgid "Content-Filter ist leichtgewichtig und sicher — er sieht nur Beitragsinhalte, Auszüge, Widget-Texte und Kommentare. Der Ganzseiten-Buffer erfasst zusätzlich theme-hart-kodierte Adressen (z. B. im Footer/Header), verarbeitet dafür das gesamte Seiten-HTML je Aufruf (CPU-Aufwand bei jedem Pageview; ggf. mit Full-Page-Cache kombinieren). Nur wirksam, wenn die E-Mail-Obfuskation oben aktiv ist."
+msgstr ""
+
+#: includes/settings.php:1258
+msgid "„Übersetzungen überschreiben\" enthielt ungültiges JSON und wurde verworfen."
+msgstr ""
+
+#. translators: %d is the number of dropped entries.
+#: includes/settings.php:1284
+#, php-format
+msgid "%d ungültige Zeile in „IP-Erlaubnisliste\" wurde verworfen."
+msgid_plural "%d ungültige Zeilen in „IP-Erlaubnisliste\" wurden verworfen."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d is the number of dropped entries.
+#: includes/settings.php:1316
+#, php-format
+msgid "%d ungültige Zeile in „Watch-Liste\" wurde verworfen."
+msgid_plural "%d ungültige Zeilen in „Watch-Liste\" wurden verworfen."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d is the number of dropped entries.
+#: includes/settings.php:1352
+#, php-format
+msgid "%d ungültige Zeile in „Geschützte Aktionen\" wurde verworfen."
+msgid_plural "%d ungültige Zeilen in „Geschützte Aktionen\" wurden verworfen."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d is the number of dropped entries.
+#: includes/settings.php:1388
+#, php-format
+msgid "%d ungültige Zeile in „Cookie-Bypass\" wurde verworfen."
+msgid_plural "%d ungültige Zeilen in „Cookie-Bypass\" wurden verworfen."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d is the number of dropped entries.
+#: includes/settings.php:1418
+#, php-format
+msgid "%d ungültige Zeile in „Vertrauenswürdige Proxies\" wurde verworfen."
+msgid_plural "%d ungültige Zeilen in „Vertrauenswürdige Proxies\" wurden verworfen."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/settings.php:1436
+msgid "Argon2id benötigt die PHP-Erweiterung „sodium\" — es wurde auf PBKDF2 zurückgestellt."
+msgstr ""
+
+#: includes/settings.php:1644
+msgid "Einstellungen für die Proof-of-Work-Sicherheitsabfrage. Der Browser muss eine kleine kryptografische Rechenaufgabe lösen, bevor das Formular abgeschickt werden darf — was für echte Nutzer in Millisekunden passiert, kostet Bots Sekunden. Die Lösung wird vom Server verifiziert; ein abgelaufenes oder gefälschtes Ergebnis führt zur Ablehnung."
+msgstr ""
+
+#. translators: %s: link to the ALTCHA playground.
+#: includes/settings.php:1655
+#, php-format
+msgid "Erscheinungsbild und Verhalten der Sicherheitsabfrage. Zum Ausprobieren der Themes und Display-Modi vor dem Speichern: %s."
+msgstr ""
+
+#: includes/settings.php:1667
+msgid "Eine zweite Captcha-Stufe nach der Proof-of-Work-Verifikation: ein vom Server ausgestelltes Bild mit Code, das der User abtippt. Wird ausgespielt, sobald mindestens eine der unten konfigurierten Trigger-Bedingungen zutrifft (OR-Logik). Voraussetzung: PHP-GD-Extension."
+msgstr ""
+
+#: includes/settings.php:1673
+msgid "Achtung:"
+msgstr ""
+
+#: includes/settings.php:1676
+msgid "Die PHP-GD-Extension ist auf diesem Server nicht verfügbar. Das Bild-Code-Challenge-Feature ist deaktiviert, bis die Extension installiert wird."
+msgstr ""
+
+#: includes/settings.php:1687
+msgid "Proof-of-Work-Schutz für die mitgelieferten WordPress-Formulare."
+msgstr ""
+
+#: includes/settings.php:1694
+msgid "Generischer serverseitiger Schutz für eigene Formular-Pfade — etwa für Theme- oder Custom-Formulare mit dem Shortcode [creationell_captcha]."
+msgstr ""
+
+#: includes/settings.php:1711
+msgid "Automatischer Proof-of-Work-Schutz für die Formulare unterstützter Formular-Plugins."
+msgstr ""
+
+#: includes/settings.php:1714
+msgid "Kein unterstütztes Formular-Plugin aktiv. Sobald Contact Form 7, Forminator, WPForms oder WooCommerce aktiviert ist, erscheint hier der zugehörige Schalter."
+msgstr ""
+
+#: includes/settings.php:1721
+msgid "IP-Ermittlung hinter Reverse-Proxies/CDNs. Der weitergeleitete Header wird nur akzeptiert, wenn die direkte Verbindung selbst aus einem vertrauenswürdigen Hop kommt."
+msgstr ""
+
+#: includes/settings.php:1728
+msgid "Anfragen, die einem dieser Bypass-Einträge entsprechen, werden vom gesamten Schutz ausgenommen — Firewall, Rate-Limiter, Captcha und Under-Attack-Modus."
+msgstr ""
+
+#: includes/settings.php:1735
+msgid "IP- und User-Agent-Firewall. Anfragen werden abgewiesen, bevor WordPress sie verarbeitet. CIDR-Notation ist erlaubt: 203.0.113.4 trifft genau eine IP, 203.0.113.0/24 einen ganzen 256-Adressen-Block, 203.0.113.0/29 acht aufeinanderfolgende Adressen."
+msgstr ""
+
+#: includes/settings.php:1742
+msgid "Begrenzt die Anzahl der Anfragen je IP-Adresse innerhalb eines Zeitfensters."
+msgstr ""
+
+#: includes/settings.php:1749
+msgid "Notfall-Modus für Bot-Angriffe: Anonyme Besucher müssen vor dem Zugriff eine Sicherheitsabfrage bestehen."
+msgstr ""
+
+#: includes/settings.php:1756
+msgid "Optional — bei leeren Feldern werden die Standardwerte verwendet. Eigene CSS-Regeln greifen nach dem Default-Stylesheet und können beliebige Selektoren überschreiben."
+msgstr ""
+
+#: includes/settings.php:1763
+msgid "Aufzeichnung der Sicherheitsereignisse. Die aggregierte Tagesstatistik läuft immer; der detaillierte Event-Log ist optional. Auswertung unter „CreaCaptcha → Statistik\"."
+msgstr ""
+
+#: includes/settings.php:1770
+msgid "Schutz von E-Mail-Adressen vor Spam-Harvestern. Adressen werden im Seitenquelltext verschleiert und erst im Browser wiederhergestellt."
+msgstr ""
+
+#. translators: %s: label of the prerequisite setting.
+#: includes/settings.php:1797
+#, php-format
+msgid "Gesperrt, solange „%s\" nicht aktiv ist. Ein gesperrtes Feld sendet beim Speichern keinen Wert — zuerst die Voraussetzung aktivieren und speichern, danach ist dieses Feld bearbeitbar."
+msgstr ""
+
+#. translators: 1: label of the prerequisite setting, 2: value that setting must have.
+#: includes/settings.php:1806
+#, php-format
+msgid "Gesperrt, solange „%1$s\" nicht auf „%2$s\" steht. Ein gesperrtes Feld sendet beim Speichern keinen Wert — zuerst die Voraussetzung setzen und speichern, danach ist dieses Feld bearbeitbar."
+msgstr ""
+
+#: includes/settings.php:1823
+msgid "ext-sodium nicht verfügbar"
+msgstr ""
+
+#: includes/settings.php:1854
+msgid "Aktiviert"
+msgstr ""
+
+#: includes/tools-actions.php:41
+msgid "Keine Berechtigung."
+msgstr ""
+
+#: includes/tools-actions.php:85
+msgid "Import fehlgeschlagen: keine Datei empfangen."
+msgstr ""
+
+#: includes/tools-actions.php:93
+msgid "Import fehlgeschlagen: die Datei ist zu groß (max. 1 MiB)."
+msgstr ""
+
+#: includes/tools-actions.php:103
+msgid "Import fehlgeschlagen: die Datei ist kein gültiges JSON."
+msgstr ""
+
+#: includes/tools-actions.php:116
+msgid "Einstellungen importiert — die bisherige Konfiguration wurde vollständig ersetzt."
+msgstr ""
+
+#: includes/tools-actions.php:176
+msgid "Auf Werkseinstellungen zurückgesetzt; die Listen wurden geleert."
+msgstr ""
+
+#: includes/tools-actions.php:189
+msgid "Standardwerte geladen; die Listen blieben erhalten."
+msgstr ""
+
+#. translators: %s: error message from the refresh helper.
+#: includes/tools-actions.php:207
+#, php-format
+msgid "Cloudflare-Aktualisierung fehlgeschlagen: %s"
+msgstr ""
+
+#: includes/tools-actions.php:208
+msgid "unbekannter Fehler"
+msgstr ""
+
+#. translators: 1: IPv4 count, 2: IPv6 count.
+#: includes/tools-actions.php:217
+#, php-format
+msgid "Cloudflare-Ranges aktualisiert: %1$d IPv4, %2$d IPv6."
+msgstr ""
+
+#: includes/tools-actions.php:234
+msgid "Cloudflare-IP-Cache geleert. Nächster Zugriff nutzt die gebündelten Ranges."
+msgstr ""
+
+#: includes/tools-actions.php:240
+msgid "Kein Cache vorhanden — nichts zu leeren."
+msgstr ""
+
+#: includes/tools-page.php:21
+#: includes/tools-page.php:22
+msgid "Werkzeuge"
+msgstr ""
+
+#: includes/tools-page.php:59
+msgid "Wirklich alle Einstellungen inklusive aller gepflegten Listen (IP-Block-/Allow-, User-Agent-, Bypass-, Interceptor-Pfade & -Actions) auf Werkseinstellungen zurücksetzen?"
+msgstr ""
+
+#: includes/tools-page.php:60
+msgid "Alle Konfigurationswerte auf Standard zurücksetzen? Die Listen bleiben erhalten."
+msgstr ""
+
+#: includes/tools-page.php:63
+msgid "CreaCaptcha — Werkzeuge"
+msgstr ""
+
+#: includes/tools-page.php:67
+msgid "Einstellungen exportieren"
+msgstr ""
+
+#: includes/tools-page.php:68
+msgid "Lädt die aktuelle Konfiguration als JSON-Datei herunter. Die HMAC-Sicherheitsschlüssel sind nicht enthalten."
+msgstr ""
+
+#: includes/tools-page.php:73
+msgid "Exportieren"
+msgstr ""
+
+#: includes/tools-page.php:79
+msgid "Einstellungen importieren"
+msgstr ""
+
+#: includes/tools-page.php:80
+msgid "Lädt eine zuvor exportierte JSON-Datei. Die bestehende Konfiguration wird vollständig ersetzt."
+msgstr ""
+
+#: includes/tools-page.php:86
+msgid "Importieren"
+msgstr ""
+
+#: includes/tools-page.php:92
+msgid "Auf Werkseinstellungen zurücksetzen"
+msgstr ""
+
+#: includes/tools-page.php:94
+msgid "Achtung — destruktiv:"
+msgstr ""
+
+#: includes/tools-page.php:95
+msgid "Diese Option leert auch die gepflegten IP-, User-Agent-, Bypass- und Interceptor-Listen — das ist meist nicht gewünscht. Für das Zurücksetzen der Konfiguration unter Beibehaltung der Listen die nächste Karte „Standardwerte laden\" verwenden."
+msgstr ""
+
+#: includes/tools-page.php:97
+msgid "Setzt alle Einstellungen auf die Standardwerte zurück — einschließlich aller gepflegten IP-, User-Agent-, Bypass- und Interceptor-Listen, die dabei geleert werden."
+msgstr ""
+
+#: includes/tools-page.php:108
+#: includes/tools-page.php:114
+msgid "Standardwerte laden"
+msgstr ""
+
+#: includes/tools-page.php:109
+msgid "Setzt alle Konfigurationswerte auf den Standard zurück, behält aber die gepflegten IP- und User-Agent-Listen sowie die Interceptor-Pfade."
+msgstr ""
+
+#: includes/tools-page.php:120
+msgid "Cloudflare-IP-Cache"
+msgstr ""
+
+#: includes/tools-page.php:126
+msgid "Jetzt aktualisieren"
+msgstr ""
+
+#: includes/tools-page.php:131
+msgid "Den Cloudflare-IP-Cache wirklich leeren?"
+msgstr ""
+
+#: includes/tools-page.php:131
+msgid "Cache leeren"
+msgstr ""
+
+#: includes/tools-page.php:146
+msgid "Kein Cache vorhanden — die gebündelten Cloudflare-Ranges sind aktiv."
+msgstr ""
+
+#. translators: 1: absolute timestamp, 2: relative age.
+#: includes/tools-page.php:157
+#, php-format
+msgid "Letzter Refresh: %1$s UTC (vor %2$s)"
+msgstr ""
+
+#. translators: 1: IPv4 count, 2: IPv6 count, 3: source label.
+#: includes/tools-page.php:165
+#, php-format
+msgid "IPv4: %1$d Ranges · IPv6: %2$d Ranges · Quelle: %3$s"
+msgstr ""
+
+#: includes/tools-page.php:175
+msgid "Nächster Cron-Run: kein Cron geplant."
+msgstr ""
+
+#. translators: 1: absolute timestamp, 2: relative time.
+#: includes/tools-page.php:180
+#, php-format
+msgid "Nächster Cron-Run: %1$s UTC (in %2$s)"
+msgstr ""
+
+#. translators: Error shown in the captcha widget when the code typed from the image was wrong. The widget starts a new check with a new image when the visitor clicks it again.
+#: includes/widget.php:105
+msgid "Der eingegebene Code ist nicht korrekt. Bitte starten Sie die Sicherheitsabfrage erneut."
+msgstr ""
+
+#. translators: Error shown in the captcha widget when the check (image code or proof of work) has expired or is no longer valid.
+#: includes/widget.php:107
+msgid "Die Sicherheitsabfrage ist abgelaufen. Bitte starten Sie sie erneut."
+msgstr ""
+
+#: includes/widget.php:339
+msgid "Für die Sicherheitsabfrage muss JavaScript aktiviert sein."
+msgstr ""

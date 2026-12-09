@@ -10,6 +10,7 @@
  *   string                $field         Hidden-field name for the solved challenge.
  *   string                $worker_inline Inline Argon2id JS: worker registration + memory-budget
  *                                        cap on the solver workers (or '').
+ *   string                $error_inline  Inline JS that sets the widget's formatError (error texts).
  *   array<string, string> $texts         Four interstitial strings: title, heading, message, noscript.
  *   array<string, string> $colors        Two hex colour strings: background, text (each may be '').
  *   string                $user_css      Custom CSS appended after the default <style> block (or '').
@@ -29,6 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** @var string $challenge_url */
 /** @var string $field */
 /** @var string $worker_inline */
+/** @var string $error_inline */
 /** @var array<string, string> $texts */
 /** @var array<string, string> $colors */
 /** @var string $user_css */
@@ -61,6 +63,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <?php if ( '' !== $worker_inline ) : ?>
     <script><?php echo $worker_inline; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from wp_json_encode of a plugin URL. ?></script>
     <?php endif; ?>
+    <script><?php echo $error_inline; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from wp_json_encode( …, JSON_HEX_TAG | JSON_HEX_AMP ) of two translated strings. ?></script>
 </head>
 <body>
     <div class="crea-ua">

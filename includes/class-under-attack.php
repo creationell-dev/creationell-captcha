@@ -339,6 +339,10 @@ class UnderAttack {
         // Argon2id worker registration + memory-budget cap, printed in <head>
         // right after the widget bundle (includes/argon2id-budget.php).
         $worker_inline = creationell_captcha_argon2id_worker_script();
+        // The widget's error texts (formatError), likewise in <head> after the
+        // bundle. The widget here is invisible, so a visitor rarely sees them;
+        // printed anyway so every page with the widget behaves the same.
+        $error_inline = creationell_captcha_widget_error_script();
 
         // Customisation values from the appearance section (Modul 21).
         // Texts fall back to the i18n default when the admin field is empty;

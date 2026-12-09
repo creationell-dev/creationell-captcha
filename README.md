@@ -3,15 +3,15 @@
 **Plugin Name:** CreaCaptcha  
 **Plugin URI:** https://github.com/creationell-dev/creationell-captcha  
 **Description:** Datenschutzfreundlicher Proof-of-Work-Captcha, Firewall, Rate-Limiter, Under-Attack-Modus, E-Mail-Obfuskation und Bild-Code-Challenge — vollständig selbst-gehostet ohne externe Dienste.  
-**Version:** 1.2.3  
+**Version:** 1.3.0  
 **Author:** creationell® – die Werbeagentur <marketing@creationell.de>  
 **Author URI:** https://www.creationell.de/  
 **Contributors:** creationell-dev, JPKCom  
 **Tags:** captcha, spam, anti-spam, anti-bot, proof of work  
 **Requires at least:** 6.9  
-**Tested up to:** 7.1  
+**Tested up to:** 7.2  
 **Requires PHP:** 8.3  
-**Stable tag:** 1.2.3  
+**Stable tag:** 1.3.0  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Text Domain:** creationell-captcha  
@@ -52,7 +52,7 @@ Das Plugin schützt die vier WordPress-Kernformulare (Kommentare, Login, Registr
 - **Backend-UI mit sechs Tabs** — Captcha, Formulare, Firewall, Under-Attack, **Analytics**, E-Mail-Schutz — alles unter einem gemeinsamen „Änderungen speichern"
 - **Werkzeuge-Seite** — Export / Import der Einstellungen als JSON, vollständiger Werksreset und ein gesonderter „Standardwerte laden"-Schritt (Listen bleiben erhalten)
 - **WP-CLI-Integration** — Befehlsgruppe `wp creacaptcha` für Status, Diagnose, Modul-Aktivierung, Listen, Event-Log, Cloudflare-Refresh und Bypass-Tests
-- **Self-Hosted-Updater** — Updates direkt aus GitHub-Releases mit SHA-256-Manifest-Verifikation (timing-safe `hash_equals`)
+- **Self-Hosted-Updater** — Updates direkt aus GitHub-Releases, jedes Paket per SHA-256 gegen das Manifest geprüft (timing-safe `hash_equals`) und nur über HTTPS; ein Updater bedient alle installierten Creationell-Plugins, auch inaktive, solange eines mit diesem Updater aktiv ist
 - **Kein Lizenz-Gate** — Alle Funktionen sind dauerhaft aktiv. GPL-2.0-or-later
 
 ---
@@ -77,7 +77,15 @@ Das Plugin prüft die Mindestversionen beim Aktivieren und zeigt im Admin-Bereic
 
 ### Updates
 
-Updates kommen direkt aus dem GitHub-Repo. Der eingebaute Self-Hosted-Updater (`includes/class-plugin-updater.php`) prüft regelmäßig das Manifest, vergleicht Versionen und installiert das offiziell signierte ZIP samt SHA-256-Checksum.
+Updates kommen direkt aus den GitHub-Releases. Der eingebaute Self-Hosted-Updater (`includes/class-plugin-updater.php`) liest das Update-Manifest, vergleicht Versionen und installiert nur ein ZIP, dessen SHA-256-Prüfsumme zum Manifest passt. Fehlt die Prüfsumme, ist das Manifest nicht erreichbar oder kommt das Paket nicht über HTTPS, bricht das Update ab, statt ungeprüft zu installieren.
+
+- **Ein Updater für alle Creationell-Plugins.** Jedes Creationell-Plugin bringt dieselbe Updater-Kopie mit. Die neueste geladene Kopie übernimmt die Updates aller installierten Creationell-Plugins — auch inaktiver, deren eigener Code gar nicht läuft, und aktiver, die ohne eigenen Updater ausgeliefert wurden (CreaBootstrapBlocks 1.0.0 bis 1.0.3). Das setzt voraus, dass mindestens ein Creationell-Plugin mit diesem Updater aktiv ist; sind alle deaktiviert, läuft kein Updater, und es wird nichts angeboten. Erkannt wird ein Creationell-Plugin an seiner Plugin-URI `https://github.com/creationell-dev/<slug>` im Ordner `<slug>/<slug>.php`.
+- **Auch bei unvollständiger Installation.** Der Updater startet vor der Umgebungsprüfung: Fehlt die gebündelte Bibliothek (`lib/`), zeigt das Plugin eine Admin-Notice, ein reparierendes Update wird aber trotzdem angeboten.
+- **Arbeitskopien bleiben unberührt.** Ein Plugin in einem Git-, SVN-, Mercurial- oder Bazaar-Checkout (auch Git-Worktree) bekommt die neue Version angezeigt, aber kein Ein-Klick-Update — es würde den Arbeitsstand ersetzen. Es zählt nur der Plugin-Ordner selbst: Liegt `wp-content` oder die ganze Website in einem Git-Repository, werden die Plugins normal aktualisiert. Ein aktives Plugin in einem umbenannten Ordner (z. B. `creationell-captcha-main`) bekommt ebenfalls die neue Version angezeigt, aber kein Ein-Klick-Update; ein inaktives in einem umbenannten Ordner wird nicht erkannt und zeigt kein Update.
+- **Installation per URL.** `wp plugin install <url>` wird ebenfalls gegen das Manifest geprüft, wenn die URL ein Release-Asset von `github.com/creationell-dev` ist oder die Datei `creationell-captcha.zip` bzw. `crea-bootstrap-blocks.zip` heißt — vorausgesetzt, ein Creationell-Plugin mit diesem Updater ist aktiv. Geprüft wird gegen ein frisch geladenes Manifest, und das nennt die Prüfsumme genau einer Version: Per URL lässt sich nur die aktuelle Version installieren. Eine Release-URL einer anderen Version (etwa für einen Rollback) wird mit einer eigenen Meldung abgelehnt, die die aktuelle Version nennt. Eine ältere Version wird als ZIP über **Plugins → Installieren → Plugin hochladen** oder als lokale Datei (`wp plugin install ./creationell-captcha.zip --force`) eingespielt — ein hochgeladenes oder lokales ZIP wird **nicht** gegen das Manifest geprüft; die Prüfsumme vorher selbst mit der Datei `creationell-captcha.zip.sha256` des Releases vergleichen.
+- **Schonende Abrufe.** Manifeste werden etwa einen Tag zwischengespeichert (auf Multisite einmal fürs ganze Netzwerk) und beim Anzeigen von Update-Daten nur für Benutzer mit `update_plugins`, per Cron oder WP-CLI abgerufen — höchstens fünf ungecachte pro Seitenaufruf. Ist der Manifest-Host gestört oder langsam, pausieren diese Abrufe für alle Creationell-Plugins 15 Minuten. Ist der Abruf eines Plugins fehlgeschlagen, wird dessen Manifest beim Anzeigen eine Stunde lang nicht erneut geladen. Ein angeklicktes Update, eine Installation per URL und „Details ansehen" versuchen es in beiden Fällen trotzdem.
+- **Multisite.** Mindestens ein Creationell-Plugin mit diesem Updater muss netzwerkweit oder auf der Hauptseite aktiv sein; ein nur auf einer Unterseite aktives Plugin kann keine Updates anbieten (installiert wird dann auch nichts Ungeprüftes).
+- **Löschen.** Wird ein Creationell-Plugin gelöscht, entfernt der Updater Manifest-Cache, Fehlermarke und Sperre dieses Plugins — auch für ein Plugin, das keinen eigenen Updater dieser Fassung mitbringt und dessen Deinstallation diese Einträge deshalb nicht kennt (etwa CreaBootstrapBlocks bis 1.0.5). Die geteilte Host-Sperre bleibt; sie läuft nach höchstens 15 Minuten ab.
 
 ---
 
@@ -124,7 +132,7 @@ Vier unabhängige Toggles für Kommentare, Login, Registrierung und Passwort-Res
 | Auto-Trigger | `none` / `onload` / `onsubmit` |
 | Theme | Eines der acht ALTCHA-v3-Themes |
 | ALTCHA-Branding ausblenden | Versteckt Footer und Logo |
-| Akzentfarbe | Color-Picker; wird als CSS-Variable `--creationell-captcha-primary` ausgespielt |
+| Akzentfarbe | Color-Picker; färbt Häkchen, Schalter, Fokusrahmen und die Schaltflächen der Bild-Code-Abfrage, auch bei gewähltem Theme (`--altcha-color-primary`, `--altcha-color-success`, `--altcha-checkbox-outline-color`, `--altcha-checkbox-native-accent-color`); zusätzlich als CSS-Variable `--creationell-captcha-primary` ausgespielt |
 | Eigenes CSS | Wird inline nach dem Theme-CSS ausgegeben — beliebige Überschreibungen möglich |
 | Übersetzungstexte überschreiben | JSON-Map zum Überschreiben einzelner Widget-Strings |
 | Floating-Anchor | CSS-Selektor für den Anker des schwebenden Modus (leer = erster Submit-Button) |
@@ -534,6 +542,13 @@ Alle Plugin-Funktionen sind per `wp creacaptcha` automatisierbar. Eine Übersich
 wp help creacaptcha
 ```
 
+Abgeglichen mit WP-CLI 3.0.1 (Argumente, Ausgabeformate, Erkennung der Unterbefehle): Die Befehle verhalten sich wie unter WP-CLI 2.12. Zwei Eigenheiten von WP-CLI 3, die bei diesen Befehlen auffallen können:
+
+- In der Ausgabe als Tabelle oder CSV kürzt WP-CLI 3 jeden Wert über 2048 Bytes und hängt `...` an — etwa lange Doctor-Meldungen, Einstellungen wie „Eigenes CSS" oder den Request-Body im Event-Log. `--format=json` (oder `yaml`) zeigt den vollständigen Wert.
+- Ein Listeneintrag mit zwei Bindestrichen am Anfang (`--x`) wird von WP-CLI immer als Option gelesen, seit WP-CLI 3 auch einer aus einem Bindestrich und genau einem Buchstaben (`-x`, `-x=…`). Andere Einträge mit Bindestrich am Anfang (`-bot`, `-1`) kommen als Eintrag an. Unter WP-CLI 3 solche Einträge hinter `--` stellen, das die Optionen beendet: `wp creacaptcha ua-blocklist add -- -x`. Unter WP-CLI 2.x gibt es dieses Trennzeichen nicht: Dort würde `--` selbst als Eintrag gespeichert, `-x` kommt ohnehin als Eintrag an, und `--x` lässt sich nicht eintragen.
+
+In Skripten Befehle mit Sicherheitsabfrage (`repair`, `settings import|reset|load-defaults`, `<liste> clear`, `log clear`, `cloudflare clear`) immer mit `--yes` aufrufen: ohne Terminal beantwortet WP-CLI die Abfrage nicht und beendet den Befehl mit Exit 0, ohne dass etwas passiert ist.
+
 ### Betriebsbefehle
 
 | Befehl | Zweck |
@@ -544,10 +559,10 @@ wp help creacaptcha
 | `wp creacaptcha enable <feature>` | Modul/Feature aktivieren (siehe unten) |
 | `wp creacaptcha disable <feature>` | Modul/Feature deaktivieren |
 | `wp creacaptcha repair` | Selbstheilung: fehlende Secrets generieren, Event-Log-Tabelle anlegen, Default-Keys ergänzen |
-| `wp creacaptcha doctor` | Pflicht-Checks: Lib, Secrets, Tabelle, Cron, Konflikte, PHP-/GD-/Sodium-Versionen, Settings-Defaults |
+| `wp creacaptcha doctor` | Pflicht-Checks: Lib, Secrets, Tabelle, Cron, Konflikte, PHP-/GD-/Sodium-Versionen, Settings-Defaults; dieselbe Diagnose gibt es geschwärzt als Ability (siehe „Diagnose für KI-Assistenten und Automatisierung") |
 | `wp creacaptcha test-bypass [--ip=…] [--ua=…] [--cookie=…]` | Simuliert die Bypass-Auswertung; Exit 0 bei Bypass, Exit 1 sonst |
 
-Die `<feature>`-Schlüssel für `enable`/`disable`: `captcha`, `comments`, `login`, `registration`, `password-reset`, `cf7`, `forminator`, `wpforms`, `woocommerce`, `wc-checkout`, `wc-login`, `wc-registration`, `wc-lost-password`, `firewall`, `ratelimit`, `under-attack`, `analytics`, `event-log`, `email-obfuscation`, `code-challenge`.
+Die `<feature>`-Schlüssel für `enable`/`disable`: `interceptor`, `firewall`, `ratelimit`, `underattack`, `event-log`, `email-obfuscation`, `code-challenge`, `comments`, `login`, `registration`, `password-reset`, `cf7`, `forminator`, `wpforms`, `woocommerce`, `wc-checkout`, `wc-login`, `wc-registration`, `wc-lost-password`.
 
 ### Einstellungen
 
@@ -594,10 +609,38 @@ Der frühere Alias `wp creacaptcha refresh-cloudflare-ips` wurde mit v1.0.1 entf
 |--------|-------|
 | `wp creacaptcha log list [--fields=…] [--format=…] [--limit=…]` | Event-Log-Einträge auflisten; ohne `--fields` 4-Spalten-Default, mit `--fields=` alle 15 Spalten verfügbar |
 | `wp creacaptcha log show <id>` | Einen Event mit allen 15 Spalten anzeigen |
-| `wp creacaptcha log clear` | Event-Log komplett leeren |
-| `wp creacaptcha log prune` | Alte Einträge gemäß Aufbewahrungsdauer löschen |
+| `wp creacaptcha log clear` | Event-Log komplett leeren (Exit 1, wenn die Datenbank das Löschen mit einem Fehler beantwortet) |
+| `wp creacaptcha log prune` | Alte Einträge gemäß Aufbewahrungsdauer löschen (Exit 1 bei einem Datenbankfehler) |
 
 Die Werkzeuge-Seite im Backend (siehe nächster Abschnitt) bietet dieselben Export-/Import-/Reset-/Load-Defaults-Aktionen.
+
+---
+
+## Diagnose für KI-Assistenten und Automatisierung
+
+Ab WordPress 6.9 meldet CreaCaptcha eine Fähigkeit („Ability") bei WordPress an: **`creationell-captcha/diagnose`**. Sie führt dieselben Prüfungen aus wie `wp creacaptcha doctor` und liefert das Ergebnis über die REST-API (`/wp-json/wp-abilities/v1/abilities/creationell-captcha/diagnose/run`) und an KI-Assistenten, die über MCP mit der Website verbunden sind (z. B. über den MCP-Adapter, den Rank Math mitbringt).
+
+**Was sie zurückgibt:** je Prüfung eine Zeile mit Kennung, Name, Status (`ok`, `warn`, `error`) und Meldung, dazu die Zahl der Prüfungen je Status, `healthy` (falsch, sobald eine Prüfung `error` meldet) und die Plugin-Version. Die Meldungen sind die deutschen Texte von `doctor`. Die Ability liest nur und ändert nichts.
+
+**Wer sie ausführen darf:** nur angemeldete Benutzer mit der Berechtigung `manage_options` (Administratoren). Sehen, dass es die Ability gibt (Name, Beschreibung, Schema), kann jeder angemeldete Benutzer mit der Berechtigung `read` — das ist die Regel von WordPress für alle Abilities. Ab WordPress 7.2 nennt die Ability die verlangte Berechtigung (`required_capabilities`), und WordPress prüft sie selbst, bevor das Plugin gefragt wird. Die Liste der Abilities (`GET /wp-json/wp-abilities/v1/abilities`) zeigt sie trotzdem weiter jedem dieser Benutzer: Nur wenn der Client `?has_required_capabilities=true` mitschickt, lässt WordPress die Abilities weg, deren Berechtigung der Benutzer nicht hat.
+
+**Was sie nie herausgibt** — anders als `doctor`, das auf dem Server läuft:
+
+- keine Dateipfade des Servers,
+- keine Listeneinträge: keine IP-Adressen oder -Bereiche, keine Cookie-Namen und -Werte des Cookie-Bypass, keine Pfad- oder Aktionsmuster — nur, welche Liste betroffen ist und wie viele Einträge,
+- keine IP-Adressen aus dem Event-Log und nicht die Adresse des Aufrufers,
+- keine HMAC-Secrets, keinen frei gesetzten Optionswert,
+- die PHP-Version nur als Haupt- und Nebenversion (`8.4`, nicht `8.4.28`).
+
+Wer die Einträge selbst sehen muss, ruft `wp creacaptcha doctor` auf dem Server auf. Eigene Prüfungen, die über den Filter `creationell_captcha_doctor_checks` ergänzt werden, erscheinen nur bei `doctor`, nicht in der Ability.
+
+**Abschalten:**
+
+```php
+add_filter( 'creationell_captcha_register_abilities', '__return_false' );
+```
+
+in einem (MU-)Plugin oder in der `functions.php` des Themes. Die Berechtigung lässt sich mit dem Filter `creationell_captcha_ability_capability` ändern (z. B. auf eine eigene Capability); ein leerer Wert sperrt die Ability für alle, auch für Super-Admins einer Multisite (das Plugin verlangt dann `do_not_allow`). Der Kill-Switch `CREATIONELL_CAPTCHA_DISABLE` schaltet die Ability bewusst nicht ab — sie ist der Weg, zu sehen, dass er gesetzt ist.
 
 ---
 
@@ -623,7 +666,7 @@ Die wichtigsten Konstanten, Hooks und Filter im Überblick:
 
 | Konstante | Default | Zweck |
 |-----------|---------|-------|
-| `CREATIONELL_CAPTCHA_VERSION` | `'1.2.3'` | Plugin-Version |
+| `CREATIONELL_CAPTCHA_VERSION` | `'1.3.0'` | Plugin-Version |
 | `CREATIONELL_CAPTCHA_FILE` | `__FILE__` | Plugin-Hauptdatei |
 | `CREATIONELL_CAPTCHA_PLUGIN_PATH` | `plugin_dir_path(...)` | Plugin-Ordner |
 | `CREATIONELL_CAPTCHA_PLUGIN_URL` | `plugin_dir_url(...)` | Plugin-URL |
@@ -663,7 +706,9 @@ Die wichtigsten Konstanten, Hooks und Filter im Überblick:
 | `creationell_captcha_wc_registration_autoinject` | WooCommerce-Registrierungs-Autoinject toggeln |
 | `creationell_captcha_wc_lost_password_autoinject` | WooCommerce-Lost-Password-Autoinject toggeln |
 | `creationell_captcha_request_body_sensitive_patterns` | Sensitive Feldnamen-Patterns für die Body-Fingerprint-Maskierung erweitern |
-| `creationell_captcha_doctor_checks` | Eigene Doctor-Checks zur WP-CLI-Diagnose ergänzen |
+| `creationell_captcha_doctor_checks` | Eigene Doctor-Checks zur WP-CLI-Diagnose ergänzen (nur `wp creacaptcha doctor`, nicht die Ability) |
+| `creationell_captcha_register_abilities` | Die Ability `creationell-captcha/diagnose` abschalten (`false`; Default `true`) |
+| `creationell_captcha_ability_capability` | Capability, die das Ausführen der Ability verlangt (`string $capability`, `string $ability`; Default `manage_options`, `''` sperrt alle, auch Multisite-Super-Admins) |
 | `creationell_captcha_max_derive_cost` | Obergrenze der akzeptierten PBKDF2-Iterationen (`cost`) einer eingehenden Payload (Default 20000) |
 | `creationell_captcha_max_derive_time_cost` | Obergrenze der akzeptierten Argon2id-Zeitkosten (`cost`/opslimit, Default 5) |
 | `creationell_captcha_max_derive_memory_cost` | Obergrenze der akzeptierten Argon2id-Speicherkosten in KiB (Default 262144) |
@@ -759,7 +804,7 @@ Out-of-the-box ist die IP-Anonymisierung im Event-Log aktiv (IPv4 auf letztes Ok
 
 ### Wie deaktiviere ich das Plugin sauber?
 
-Über **Plugins → Installierte Plugins** deaktivieren reicht für den Betrieb. Wer auch die Daten loswerden will, kann das Plugin anschließend löschen — der `uninstall.php`-Cleanup entfernt alle Options, Transients (inklusive `_cc_*`-Caches und `_git_update_*`-Locks) sowie die Event-Tabelle.
+Über **Plugins → Installierte Plugins** deaktivieren reicht für den Betrieb. Wer auch die Daten loswerden will, kann das Plugin anschließend löschen — der `uninstall.php`-Cleanup entfernt alle Options, Transients (inklusive `_cc_*`-Caches sowie Manifest-Cache, Fehlermarke und Sperre des Updaters) sowie die Event-Tabelle. Die mit den anderen Creationell-Plugins geteilte Host-Sperre des Updaters (höchstens 15 Minuten gültig) wird nur gelöscht, wenn kein anderes Creationell-Plugin mehr installiert ist.
 
 ### Funktioniert das Plugin mit Multisite?
 
@@ -775,11 +820,171 @@ Mit `define( 'CREATIONELL_CAPTCHA_DEBUG', true );` (oder global `WP_DEBUG`) schr
 
 ### Wie aktualisiere ich auf eine neue Version?
 
-Drei Wege: (1) Der eingebaute Self-Hosted-Updater zeigt neue Versionen automatisch im **Plugins**-Bildschirm — wie ein normales wp.org-Update. (2) ZIP von der GitHub-Release-Seite herunterladen und manuell über **Plugins → Installieren → Plugin hochladen** einspielen. (3) Per WP-CLI: `wp plugin install --activate <release-url>` mit der URL aus den GitHub-Releases.
+Drei Wege: (1) Der eingebaute Self-Hosted-Updater zeigt neue Versionen automatisch im **Plugins**-Bildschirm — wie ein normales wp.org-Update, auch solange das Plugin deaktiviert ist, sofern ein anderes Creationell-Plugin mit diesem Updater aktiv ist und das Plugin im Ordner `creationell-captcha` liegt. (2) ZIP von der GitHub-Release-Seite herunterladen und manuell über **Plugins → Installieren → Plugin hochladen** einspielen. Ein hochgeladenes ZIP wird nicht gegen das Manifest geprüft; die Prüfsumme vorher selbst mit der Datei `creationell-captcha.zip.sha256` des Releases vergleichen. Das ist auch der Weg zurück auf eine ältere Version. (3) Per WP-CLI: `wp plugin install --activate <release-url>` mit der URL aus den GitHub-Releases; ist dabei ein Creationell-Plugin aktiv, prüft der Updater auch dieses Paket gegen die Prüfsumme im Manifest. Das geht nur für die aktuelle Version; die Release-URL einer anderen Version wird abgelehnt.
 
 ---
 
 ## Changelog
+
+### 1.3.0
+
+Ein gemeinsamer Update-Prüfer für alle Creationell-Plugins, eine neue
+Diagnose-Schnittstelle für KI-Assistenten und Automatisierung, das
+Captcha-Widget 3.8.0 und WordPress 7.2. Keine neuen Einstellungen, keine
+Datenbank-Migration; laufende Sicherheitsabfragen bleiben über das Update
+hinweg gültig.
+
+**Bitte beachten — das Widget kann anders aussehen:** Ohne gewähltes Theme
+und mit dem Theme „wireframe" waren der Hintergrund des Widgets und das
+Fenster der Bild-Code-Abfrage (bei der Anzeige „Standard") bisher durchsichtig.
+Die Einstellung „Akzentfarbe" hatte auf keiner Installation eine Wirkung.
+Beides ist behoben. Das Widget hat jetzt den normalen Hintergrund aus dem
+ALTCHA-Stylesheet bzw. dem gewählten Theme; mit einem der übrigen sechs Themes
+bleibt der Hintergrund, wie er war. Eine gesetzte Akzentfarbe färbt
+Häkchen, Schalter, Fokusrahmen, die native Checkbox und die Schaltflächen der
+Bild-Code-Abfrage, auch zusammen mit einem Theme; ohne Akzentfarbe bleiben die
+Farben des Themes. Wer das Aussehen bisher über „Eigenes CSS" ausgeglichen hat,
+sollte das Widget nach dem Update einmal ansehen.
+
+**Updates (Update-Prüfer 2.0.0):**
+
+- Alle Plugins von creationell bringen jetzt denselben Update-Prüfer mit. Die
+  neueste geladene Fassung übernimmt die Updates aller installierten
+  Creationell-Plugins — **auch der deaktivierten**, solange mindestens ein
+  Creationell-Plugin mit diesem Update-Prüfer aktiv ist. Ein deaktiviertes
+  Creationell-Plugin im Ordner `<slug>/` bekommt damit Updates angeboten und
+  wird, wo automatische Plugin-Updates eingeschaltet sind, auch automatisch
+  aktualisiert. Ebenso bedient werden aktive Creationell-Plugins, die ohne
+  eigenen Update-Prüfer ausgeliefert wurden (CreaBootstrapBlocks 1.0.0 bis
+  1.0.3).
+- Arbeitskopien bleiben unberührt: Liegt ein Plugin als Git-, SVN-,
+  Mercurial- oder Bazaar-Checkout vor oder aktiv in einem umbenannten Ordner,
+  zeigt WordPress die neue Version an, bietet aber kein Ein-Klick-Update an.
+  Ein inaktives Plugin in einem umbenannten Ordner wird nicht erkannt.
+- Der Update-Prüfer startet jetzt vor der Umgebungsprüfung des Plugins. Eine
+  Installation, der die gebündelte Bibliothek (`lib/`) fehlt, bekommt das
+  reparierende Update damit trotzdem angeboten (ab PHP 8.3 und WordPress 6.9).
+  Bisher stieg das Plugin vorher aus.
+- Jedes Paket muss über HTTPS kommen und zur SHA-256-Prüfsumme im Manifest
+  passen. Das gilt jetzt auch für die Installation per URL
+  (`wp plugin install <url>`), wenn die Datei `creationell-captcha.zip` bzw.
+  `crea-bootstrap-blocks.zip` heißt oder ein Release-Asset von
+  `github.com/creationell-dev` ist — vorausgesetzt, ein Creationell-Plugin mit
+  diesem Update-Prüfer ist aktiv. Geprüft wird gegen ein frisch geladenes
+  Manifest; es nennt die Prüfsumme nur der aktuellen Version, deshalb lässt
+  sich per URL nur diese installieren. Die Release-URL einer anderen Version
+  (etwa für einen Rollback) wird mit einer eigenen Meldung abgelehnt. Ein über
+  „Plugin hochladen" oder als lokale Datei eingespieltes ZIP wird nicht gegen
+  das Manifest geprüft. Paketadressen, die ein anderes Plugin in die
+  Update-Daten eines Creationell-Plugins schreibt, werden vor dem Speichern
+  entfernt.
+- Ist das Update-Manifest nicht erreichbar, zeigt das Fenster „Details
+  ansehen" eine Fehlermeldung, statt bei wordpress.org nach einem
+  gleichnamigen Plugin zu fragen.
+- Schonendere Abrufe: Manifeste werden beim Anzeigen von Update-Daten nur für
+  Benutzer, die Plugins aktualisieren dürfen, per Cron oder per WP-CLI
+  abgerufen, höchstens fünf ungecachte je Seitenaufruf. Ist der Manifest-Host
+  gestört oder antwortet er langsamer als drei Sekunden, pausieren diese Abrufe
+  für alle Creationell-Plugins 15 Minuten. Ist der Abruf eines Plugins
+  fehlgeschlagen, wird dessen Manifest beim Anzeigen eine Stunde lang nicht
+  erneut geladen. Ein angeklicktes Update, eine Installation per URL und
+  „Details ansehen" versuchen es in beiden Fällen trotzdem.
+- Der Update-Cache hat neue Namen. Die Einträge der Vorversion werden nicht
+  mehr gelesen und laufen nach spätestens 24 Stunden ab; die Deinstallation
+  entfernt alte und neue Einträge.
+- Wird ein anderes Creationell-Plugin gelöscht, entfernt der Update-Prüfer
+  dessen Update-Cache gleich mit, auch wenn das Plugin keinen eigenen
+  Update-Prüfer dieser Fassung mitbringt (etwa CreaBootstrapBlocks bis 1.0.5).
+- Multisite: Mindestens ein Creationell-Plugin muss netzwerkweit oder auf der
+  Hauptseite aktiv sein. Ein nur auf einer Unterseite aktives Plugin kann keine
+  Updates anbieten; installiert wird dann auch nichts Ungeprüftes.
+
+**Diagnose für KI-Assistenten und Automatisierung (ab WordPress 6.9):**
+
+- Neue Ability `creationell-captcha/diagnose`. Sie führt dieselben 24
+  Prüfungen aus wie `wp creacaptcha doctor` und liefert je Prüfung Kennung,
+  Name, Status und Meldung — über die REST-API und an KI-Assistenten, die über
+  MCP mit der Website verbunden sind. Sie liest nur und ändert nichts.
+- Das Ergebnis ist geschwärzt: keine Dateipfade, keine Listeneinträge (nur
+  Listenname und Anzahl), keine IP-Adressen, keine Secrets, die PHP-Version
+  nur als Haupt- und Nebenversion.
+- Ausführen dürfen nur Benutzer mit `manage_options` (Administratoren); ab
+  WordPress 7.2 prüft WordPress diese Berechtigung selbst, bevor das Plugin
+  gefragt wird. Beschreibung und Feldnamen der Ability sind englisch, die
+  Meldungen deutsch wie bei `doctor`.
+- Abschalten mit `add_filter( 'creationell_captcha_register_abilities',
+  '__return_false' );`. Der Kill-Switch `CREATIONELL_CAPTCHA_DISABLE` schaltet
+  die Ability bewusst nicht ab. Details im Abschnitt „Diagnose für
+  KI-Assistenten und Automatisierung".
+
+**Fehlerbehebungen:**
+
+- `wp creacaptcha info` zeigt bei „HMAC-Secrets vorhanden" jetzt auch dann
+  „ja", wenn die Secrets per Konstante in der `wp-config.php` gesetzt sind.
+- `wp creacaptcha log clear` und `log prune` enden bei einem Datenbankfehler
+  mit Exit-Code 1. Bisher meldeten sie Erfolg („0 Einträge gelöscht.").
+- Die Hilfe der Listen-Befehle zeigt keine Unterbefehle mehr, die es gar nicht
+  gibt (`normalise`, `reject_reason`).
+- `wp help creacaptcha` und die Hilfe der Listen-, `cloudflare`-, `repair`- und
+  `test-bypass`-Befehle zeigen die Kurzbeschreibung vollständig; bisher brach
+  sie mitten im Satz ab, und die Hilfe der Listen-Befehle enthielt einen
+  internen Entwicklerhinweis.
+- Die README nennt für `enable`/`disable` die Feature-Schlüssel, die die CLI
+  tatsächlich annimmt (`interceptor`, `underattack` usw.). Bisher standen dort
+  `captcha`, `under-attack` und `analytics`, die mit „Unbekanntes Feature"
+  abgelehnt werden.
+- WP-CLI 3: Hilfetexte und Dokumentation nennen, dass Einträge, die WP-CLI 3
+  als Option liest (`--x`, `-x`, `-x=…`), nach `--` stehen müssen (nur unter
+  WP-CLI 3; unter 2.x wäre `--` selbst ein Eintrag), dass WP-CLI 3 Werte über
+  2048 Bytes in Tabellen- und CSV-Ausgabe kürzt (`--format=json` zeigt sie
+  ganz) und dass Skripte bestätigungspflichtige Befehle mit `--yes` aufrufen
+  sollten.
+- Die Hilfetexte zu „Eigenes CSS" und „Übersetzungen überschreiben" verweisen
+  auf die aktuelle ALTCHA-Dokumentation; die bisherigen Links führten ins
+  Leere.
+
+**Captcha-Widget 3.8.0 (bisher 3.5.0):**
+
+- Ein falsch eingegebener Bild-Code ließ das Widget bisher dauerhaft auf „Wird
+  überprüft…" stehen. Jetzt schließt sich das Fenster, eine Meldung erscheint,
+  und ein Klick startet eine neue Prüfung.
+- Fehlermeldungen sind deutsch: „Der eingegebene Code ist nicht korrekt. Bitte
+  starten Sie die Sicherheitsabfrage erneut." bei einem falschen Bild-Code,
+  „Die Sicherheitsabfrage ist abgelaufen. Bitte starten Sie sie erneut." bei
+  einer abgelaufenen Abfrage. Alle anderen Fehler zeigen wie bisher den
+  Fehlertext des Widgets bzw. den eigenen Text aus „Übersetzungen
+  überschreiben". Ohne diese Anpassung hätte die neue Widget-Version eine
+  englische technische Meldung angezeigt.
+- Checkbox und Schalter behalten nach einem Mausklick den Fokus; die
+  Eingabetaste schickt das Formular danach ab.
+
+**Bibliothek, Kompatibilität, Sicherheit:**
+
+- Die Proof-of-Work-Bibliothek wurde von 2.3.0 auf 2.4.0 gehoben (neue
+  Funktionen, die das Plugin nicht verwendet), Strauss auf 0.32.0. Signatur
+  und Format der Abfragen sind unverändert.
+- WordPress 7.2: „Tested up to" steht jetzt auf 7.2.
+- Sicherheitsmeldung GHSA-82w8-65qw-gch6 (CVE-2026-71481) zur Bibliothek
+  `altcha-org/altcha`: Sie betrifft nur die Bibliotheksversionen 2.0.0 bis
+  2.0.2. CreaCaptcha lehnt eine fehlende Signatur seit 1.1.0 auf allen Wegen
+  selbst ab und liefert seit 1.1.1 keine betroffene Bibliotheksversion mehr
+  aus. Installationen ab 1.1.0 sind nicht betroffen; wer noch eine ältere
+  Version betreibt, sollte aktualisieren.
+
+**Für Entwickler:**
+
+- Die Zeilen, die der Filter `creationell_captcha_doctor_checks` erhält,
+  tragen zusätzlich den Schlüssel `id` (stabile Kennung der Prüfung). Die
+  Ausgabe von `wp creacaptcha doctor` ist unverändert.
+- Neue Filter `creationell_captcha_register_abilities` (Ability an/aus) und
+  `creationell_captcha_ability_capability` (Berechtigung, Standard
+  `manage_options`; ein leerer Wert sperrt die Ability für alle, auch für
+  Super-Admins einer Multisite).
+- `Analytics::clear_events()` und `prune_events()` geben bei einem
+  Datenbankfehler `null` zurück statt `0`.
+- Build und Release-Pipeline: action-gh-release 3.0.5, die Tests laufen jetzt
+  auch bei jedem Push auf `main` — ohne Auswirkung auf das ausgelieferte
+  Plugin.
 
 ### 1.2.3
 

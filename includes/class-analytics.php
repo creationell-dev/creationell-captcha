@@ -372,18 +372,27 @@ class Analytics {
     /**
      * Deletes event-log rows older than the configured retention period.
      *
-     * @return int Number of rows deleted.
+     * Null bei einem Datenbankfehler. `$wpdb->query()` liefert dann `false`;
+     * bis 1.2.3 machte ein `(int)` daraus 0, und `wp creacaptcha log prune`
+     * meldete „0 abgelaufene Einträge entfernt." mit Exit 0 — ein
+     * fehlgeschlagenes Löschen sah aus wie ein Lauf, bei dem nichts abgelaufen
+     * war. Bei einem Event-Log mit IP-Adressen ist das die Aussage, auf die
+     * sich ein Betreiber für die Aufbewahrungsfrist verlässt.
+     *
+     * @return int|null Number of rows deleted, or null on a database error.
      */
-    public function prune_events(): int {
+    public function prune_events(): ?int {
         global $wpdb;
         $settings = creationell_captcha_get_settings();
         $days     = max( 1, min( 365, (int) ( $settings['analytics_log_retention'] ?? 30 ) ) );
         $cutoff   = gmdate( 'Y-m-d H:i:s', time() - $days * 86400 );
         $table    = $this->table_name();
 
-        return (int) $wpdb->query(
+        $result = $wpdb->query(
             $wpdb->prepare( "DELETE FROM `{$table}` WHERE created_at < %s", $cutoff )
         );
+
+        return false === $result ? null : (int) $result;
     }
 
     /**
@@ -498,13 +507,19 @@ class Analytics {
     /**
      * Deletes every row from the event-log table.
      *
-     * @return int Number of rows deleted.
+     * Null bei einem Datenbankfehler — aus demselben Grund wie bei
+     * prune_events(): ein `(int) false` meldete „0 Einträge gelöscht." mit
+     * Exit 0, obwohl nichts gelöscht wurde.
+     *
+     * @return int|null Number of rows deleted, or null on a database error.
      */
-    public function clear_events(): int {
+    public function clear_events(): ?int {
         global $wpdb;
         $table = $this->table_name();
 
-        return (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $table ) );
+        $result = $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $table ) );
+
+        return false === $result ? null : (int) $result;
     }
 
     /**

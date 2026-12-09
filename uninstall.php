@@ -153,16 +153,71 @@ if ( is_multisite() ) {
 creationell_captcha_uninstall_user_meta();
 
 /*
- * The self-hosted updater keeps three SITE transients: the cached manifest,
- * the marker of a failed fetch and the fetch lock. Site transients belong to
- * the whole installation (on multisite `wp_sitemeta`, otherwise
+ * The self-hosted updater keeps three SITE transients per plugin: the cached
+ * manifest, the marker of a failed fetch and the fetch lock. Site transients
+ * belong to the whole installation (on multisite `wp_sitemeta`, otherwise
  * `_site_transient_*` rows that the per-site LIKE sweep above does not match),
- * so they are deleted exactly once and not in the site walk. The key mirrors
- * `includes/class-plugin-updater.php`: prefix plus md5 of the plugin folder
- * name — read from WP_UNINSTALL_PLUGIN so a renamed folder loses its entries
- * as well.
+ * so they are deleted exactly once and not in the site walk.
+ *
+ * Updater 2.0.0 (Creationell family) keys them as
+ * `creationell_git_update_` + md5 of the plugin SLUG, which is the main file's
+ * name: a copy in a renamed folder still caches under its slug. Copies before
+ * 2.0.0 used `creationell_captcha_git_update_` + md5 of the FOLDER name; those
+ * keys may still be there from before the update and go as well. Both mirror
+ * `includes/class-plugin-updater.php`.
+ *
+ * Neither is taken from WP_UNINSTALL_PLUGIN alone: core defines that constant
+ * in uninstall_plugin() for every plugin it removes, so when several plugins
+ * are uninstalled in one request (`wp plugin uninstall a b`, the bulk action
+ * without JavaScript) it keeps naming the FIRST one. The slug is this file's
+ * own; the folder comes from the constant only when it names this plugin's
+ * main file (it carries the folder as WordPress sees it, also through a
+ * symlink), otherwise from this file's directory.
  */
-$creationell_captcha_update_key = 'creationell_captcha_git_update_' . md5( dirname( (string) WP_UNINSTALL_PLUGIN ) );
-delete_site_transient( $creationell_captcha_update_key );
-delete_site_transient( $creationell_captcha_update_key . '_fail' );
-delete_site_transient( $creationell_captcha_update_key . '_lock' );
+$creationell_captcha_folder = basename( (string) WP_UNINSTALL_PLUGIN, '.php' ) === 'creationell-captcha'
+    ? dirname( (string) WP_UNINSTALL_PLUGIN )
+    : basename( __DIR__ );
+
+$creationell_captcha_update_keys = [
+    'creationell_git_update_' . md5( 'creationell-captcha' ),
+    'creationell_captcha_git_update_' . md5( $creationell_captcha_folder ),
+];
+foreach ( $creationell_captcha_update_keys as $creationell_captcha_update_key ) {
+    delete_site_transient( $creationell_captcha_update_key );
+    delete_site_transient( $creationell_captcha_update_key . '_fail' );
+    delete_site_transient( $creationell_captcha_update_key . '_lock' );
+}
+
+/*
+ * The host breaker (`creationell_git_update_host_fail`, at most 15 minutes)
+ * is shared by every Creationell plugin: it stops further manifest reads after
+ * the manifest host failed or answered slowly. It is deleted only when no
+ * other Creationell plugin is installed. While one is, the breaker is still
+ * doing its job for that plugin's updater (which may serve this whole family):
+ * deleting it would buy the remaining plugins one more blocking fetch against
+ * a host that is known to be failing. Left in place it expires on its own
+ * within 15 minutes. A plugin counts as Creationell by its Plugin URI, the
+ * same identity the updater uses. When the plugin list cannot be read, the
+ * breaker is kept for the same reason. This plugin itself is recognised by the
+ * folder determined above, not by WP_UNINSTALL_PLUGIN (see there).
+ */
+if ( ! function_exists( 'get_plugins' ) && is_readable( ABSPATH . 'wp-admin/includes/plugin.php' ) ) {
+    require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+$creationell_captcha_family_left = true;
+if ( function_exists( 'get_plugins' ) ) {
+    $creationell_captcha_family_left = false;
+    foreach ( get_plugins() as $creationell_captcha_plugin_file => $creationell_captcha_plugin_data ) {
+        if ( $creationell_captcha_folder . '/creationell-captcha.php' === $creationell_captcha_plugin_file || ! is_array( $creationell_captcha_plugin_data ) ) {
+            continue;
+        }
+        $creationell_captcha_plugin_uri = $creationell_captcha_plugin_data['PluginURI'] ?? '';
+        if ( is_string( $creationell_captcha_plugin_uri ) && str_starts_with( $creationell_captcha_plugin_uri, 'https://github.com/creationell-dev/' ) ) {
+            $creationell_captcha_family_left = true;
+            break;
+        }
+    }
+}
+if ( ! $creationell_captcha_family_left ) {
+    delete_site_transient( 'creationell_git_update_host_fail' );
+}

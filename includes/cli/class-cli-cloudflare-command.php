@@ -16,8 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WP_CLI;
 
 /**
- * `wp creacaptcha cloudflare …` — refresh, clear and status for the cached
- * Cloudflare IP-range list.
+ * Refreshes, clears and shows the cached Cloudflare IP-range list.
  */
 class Cloudflare_Command {
 
@@ -59,8 +58,9 @@ class Cloudflare_Command {
     }
 
     /**
-     * Deletes the cached Cloudflare-range option. The next read falls back to
-     * the bundled snapshot until a refresh runs.
+     * Deletes the cached Cloudflare-range option.
+     *
+     * The next read falls back to the bundled snapshot until a refresh runs.
      *
      * ## OPTIONS
      *

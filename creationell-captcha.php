@@ -3,15 +3,15 @@
 Plugin Name: CreaCaptcha
 Plugin URI: https://github.com/creationell-dev/creationell-captcha
 Description: Datenschutzfreundlicher Proof-of-Work-Captcha, Firewall, Rate-Limiter, Under-Attack-Modus, E-Mail-Obfuskation und Bild-Code-Challenge — vollständig selbst-gehostet ohne externe Dienste.
-Version: 1.2.3
+Version: 1.3.0
 Author: creationell® – die Werbeagentur
 Author URI: https://www.creationell.de/
 Contributors: creationell-dev
 Tags: captcha, spam, anti-spam, anti-bot, proof of work
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.2.3
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: creationell-captcha
@@ -31,7 +31,7 @@ if ( ! defined( 'WPINC' ) ) {
     die;
 }
 
-define( 'CREATIONELL_CAPTCHA_VERSION', '1.2.3' );
+define( 'CREATIONELL_CAPTCHA_VERSION', '1.3.0' );
 define( 'CREATIONELL_CAPTCHA_FILE', __FILE__ );
 define( 'CREATIONELL_CAPTCHA_BASENAME', plugin_basename( __FILE__ ) );
 define( 'CREATIONELL_CAPTCHA_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -39,6 +39,35 @@ define( 'CREATIONELL_CAPTCHA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CREATIONELL_CAPTCHA_MIN_PHP', '8.3' );
 define( 'CREATIONELL_CAPTCHA_MIN_WP', '6.9' );
 define( 'CREATIONELL_CAPTCHA_DEBUG', defined( 'WP_DEBUG' ) && WP_DEBUG );
+
+/*
+ * Self-Hosted-GitHub-Updater (Creationell-Familie) — bewusst VOR dem
+ * Umgebungs-Check. Fehlt `lib/`, steigt das Plugin unten mit einer
+ * Admin-Notice aus; der Updater muss trotzdem laufen, sonst erreicht ein
+ * reparierendes Update genau die Installationen nicht, die es brauchen. Er
+ * bedient ausserdem die anderen installierten Creationell-Plugins, auch
+ * inaktive (Leader-Wahl in der Klasse). Die Klasse selbst setzt PHP 8.3
+ * voraus und prüft WordPress 6.9 in ihrem Konstruktor (unter 6.9 läuft also
+ * auch kein Updater); dieser Block bleibt versionstolerant wie der Rest bis
+ * zum Umgebungs-Check.
+ */
+if ( version_compare( PHP_VERSION, '8.3', '>=' ) && file_exists( CREATIONELL_CAPTCHA_PLUGIN_PATH . 'includes/class-plugin-updater.php' ) ) {
+    require_once CREATIONELL_CAPTCHA_PLUGIN_PATH . 'includes/class-plugin-updater.php';
+
+    add_action(
+        'init',
+        static function () {
+            if ( class_exists( 'Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater' ) ) {
+                new \Creationell\Captcha\GitUpdate\CreationellCaptchaGitPluginUpdater(
+                    CREATIONELL_CAPTCHA_FILE,
+                    CREATIONELL_CAPTCHA_VERSION,
+                    'https://creationell-dev.github.io/creationell-captcha/plugin_creationell-captcha.json'
+                );
+            }
+        },
+        5
+    );
+}
 
 /*
  * Umgebungs-Check: PHP-Version, WP-Version, geprefixte Bibliothek.
@@ -94,7 +123,6 @@ $creationell_captcha_includes = [
     'includes/helpers.php',
     'includes/argon2id-budget.php',
     'includes/rest-context.php',
-    'includes/class-plugin-updater.php',
     'includes/class-engine.php',
     'includes/class-interceptor.php',
     'includes/class-firewall.php',
@@ -125,6 +153,8 @@ $creationell_captcha_includes = [
     'includes/upgrade.php',
     'includes/analytics-page.php',
     'includes/analytics-export.php',
+    'includes/class-diagnostics.php',
+    'includes/abilities.php',
     'includes/cli/bootstrap.php',
     'includes/email-obfuscation.php',
     'includes/forms/comments.php',
@@ -166,23 +196,6 @@ add_action(
             dirname( CREATIONELL_CAPTCHA_BASENAME ) . '/languages'
         );
     }
-);
-
-/*
- * Self-Hosted-GitHub-Updater initialisieren.
- */
-add_action(
-    'init',
-    static function (): void {
-        if ( class_exists( 'Creationell\\Captcha\\GitUpdate\\CreationellCaptchaGitPluginUpdater' ) ) {
-            new \Creationell\Captcha\GitUpdate\CreationellCaptchaGitPluginUpdater(
-                CREATIONELL_CAPTCHA_FILE,
-                CREATIONELL_CAPTCHA_VERSION,
-                'https://creationell-dev.github.io/creationell-captcha/plugin_creationell-captcha.json'
-            );
-        }
-    },
-    5
 );
 
 /**

@@ -15,10 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WP_CLI;
 
+// One instance per list: includes/cli/bootstrap.php registers this class for
+// all ten list command groups (blocklist, allowlist, ua-blocklist, paths,
+// trusted-proxies, bypass-ua, bypass-cookies, actions, inject-paths,
+// watchlist). Kept out of the docblock below: WP-CLI prints a class docblock
+// as the group's help, its first line as the short description.
+
 /**
- * Manages one list-type setting — IP block/allow list, UA block list or the
- * interceptor path list. The same class backs the blocklist, allowlist,
- * ua-blocklist and paths command namespaces.
+ * Manages the entries of one CreaCaptcha list setting.
  */
 class List_Command {
 
@@ -46,20 +50,25 @@ class List_Command {
     /**
      * Adds one or more entries to the list.
      *
-     * Nach dem Schreiben wird die Liste erneut gelesen und mit der Absicht
-     * verglichen. Exit-Code 1, wenn mindestens ein Eingabewert abgelehnt wurde
-     * (ungültig oder Liste voll) oder wenn ein Eintrag beim Speichern verworfen
-     * wurde; Exit-Code 0 nur, wenn jeder angenommene Eintrag danach wirklich in
-     * der Liste steht.
+     * After saving, the list is read back and compared with the request.
+     * Exits with code 1 if at least one entry was rejected (invalid or list
+     * full) or was dropped while saving; exits with code 0 only if every
+     * accepted entry is actually in the list afterwards.
      *
      * ## OPTIONS
      *
      * <entry>...
-     * : One or more entries to add.
+     * : One or more entries to add. WP-CLI reads an entry that starts with
+     *   "-" as an option instead of an entry: "--x" always, "-x" and "-x=..."
+     *   (one hyphen, one letter) since WP-CLI 3. With WP-CLI 3, put such
+     *   entries after "--", which ends the options. WP-CLI 2.x has no such
+     *   separator: there "--" would itself be an entry, and "-x" arrives as an
+     *   entry anyway.
      *
      * ## EXAMPLES
      *
      *     wp creacaptcha blocklist add 203.0.113.4 203.0.113.0/24
+     *     wp creacaptcha ua-blocklist add -- -x
      *
      * @param array<int, string>    $args       Positional arguments.
      * @param array<string, string> $assoc_args Associative arguments.
@@ -76,9 +85,9 @@ class List_Command {
                 ++$rejected;
                 continue;
             }
-            $entry = $this->normalise( (string) $raw );
+            $entry = self::normalise_entry( $this->validation, (string) $raw );
             if ( null === $entry ) {
-                WP_CLI::warning( sprintf( '„%s" wurde nicht hinzugefügt — %s', $raw, $this->reject_reason( (string) $raw ) ) );
+                WP_CLI::warning( sprintf( '„%s" wurde nicht hinzugefügt — %s', $raw, self::entry_reject_reason( $this->key, $this->validation, (string) $raw ) ) );
                 ++$rejected;
                 continue;
             }
@@ -145,18 +154,19 @@ class List_Command {
     /**
      * Removes one or more entries from the list.
      *
-     * Exit-Code 1, wenn ein zu entfernender Eintrag nach dem Schreiben noch in
-     * der Liste steht. Ein Eintrag, der gar nicht in der Liste war, ist kein
-     * Fehler (unverändertes Verhalten).
+     * Exits with code 1 if an entry to be removed is still in the list after
+     * saving. An entry that was not in the list is not an error.
      *
      * ## OPTIONS
      *
      * <entry>...
-     * : One or more entries to remove.
+     * : One or more entries to remove. With WP-CLI 3, an entry that starts
+     *   with "-" goes after "--" (see `add`).
      *
      * ## EXAMPLES
      *
      *     wp creacaptcha blocklist remove 203.0.113.4
+     *     wp creacaptcha ua-blocklist remove -- -x
      *
      * @param array<int, string>    $args       Positional arguments.
      * @param array<string, string> $assoc_args Associative arguments.
@@ -346,15 +356,26 @@ class List_Command {
      * Ebene-2-Test genau sie prüfen muss (CLI-1). Kein Aufrufer außerhalb
      * dieser Klasse und der Tests benutzt sie.
      *
-     * @param string $raw Raw entry value.
+     * STATISCH, und das ist tragend: WP-CLI macht aus JEDER öffentlichen,
+     * nicht statischen Methode einer Befehlsklasse, deren Name nicht mit „__"
+     * beginnt, einen Unterbefehl (`CommandFactory::is_good_method()`, in
+     * WP-CLI 2.12 und 3.0.1 gleich). Bis 1.2.3 hieß diese Methode
+     * `normalise()` und war eine Instanzmethode — `wp creacaptcha blocklist
+     * normalise <wert>` war damit ein aufrufbarer, undokumentierter
+     * Unterbefehl (ebenso `reject-reason`) in jeder der Listen-Gruppen.
+     * `tests/test-cli-subcommand-surface.php` hält die Menge der Unterbefehle
+     * je Klasse fest.
+     *
+     * @param string $validation Validierungstyp der Liste (`ip`, `action`, `cookie`, `text`).
+     * @param string $raw        Raw entry value.
      */
-    public function normalise( string $raw ): ?string {
+    public static function normalise_entry( string $validation, string $raw ): ?string {
         $entry = trim( $raw );
         if ( '' === $entry || strlen( $entry ) > 255 ) {
             return null;
         }
 
-        switch ( $this->validation ) {
+        switch ( $validation ) {
             case 'ip':
                 // CLI-1: Die CLI hielt bis Modul 27 eine eigene Kopie dieser
                 // Prüfung, die `bits >= 0` erlaubte — `0.0.0.0/0` kam damit
@@ -375,15 +396,18 @@ class List_Command {
     }
 
     /**
-     * A human-readable reason why normalise() refused this value.
+     * A human-readable reason why normalise_entry() refused this value.
      *
      * Die Begründungen benennen jeweils die Regel, an der die Prüfung
      * scheitert — „ist kein gültiger Eintrag" sagte dem Aufrufer nichts.
-     * Öffentlich aus demselben Grund wie normalise().
+     * Öffentlich und statisch aus demselben Grund wie normalise_entry().
      *
-     * @param string $raw Raw entry value.
+     * @param string $key        Settings-Schlüssel der Liste (die Begründung für
+     *                           Präfixlänge 0 hängt von der Liste ab).
+     * @param string $validation Validierungstyp der Liste.
+     * @param string $raw        Raw entry value.
      */
-    public function reject_reason( string $raw ): string {
+    public static function entry_reject_reason( string $key, string $validation, string $raw ): string {
         $entry = trim( $raw );
         if ( '' === $entry ) {
             return 'leerer Wert.';
@@ -392,7 +416,7 @@ class List_Command {
             return sprintf( 'länger als 255 Zeichen (%d).', strlen( $entry ) );
         }
 
-        switch ( $this->validation ) {
+        switch ( $validation ) {
             case 'ip':
                 $slash = strpos( $entry, '/' );
                 if ( false !== $slash ) {
@@ -414,7 +438,7 @@ class List_Command {
                         // weil "0.0.0.0/0 sperren" ein legitimes Whitelist-only-
                         // Muster ist). Für code_challenge_watchlist bedeutet es
                         // "jeder bekommt die Bild-Eingabe" statt "Liste wirkungslos".
-                        return $this->prefix_zero_reject_reason();
+                        return self::prefix_zero_reject_reason( $key );
                     }
                 }
                 return 'keine gültige IP-Adresse und kein gültiger CIDR-Bereich (Präfixlänge 1–32 bzw. 1–128).';
@@ -424,7 +448,7 @@ class List_Command {
                 return 'kein gültiges „name=wert"-Paar — der Name darf nur A–Z, a–z, 0–9, „_" und „-" enthalten, der Wert höchstens 200 Byte und darf nach der Sanitisierung nicht leer sein.';
             case 'text':
             default:
-                // Für 'text' lehnt normalise() nur leere und zu lange Werte ab;
+                // Für 'text' lehnt normalise_entry() nur leere und zu lange Werte ab;
                 // beide sind oben abgefangen. Dieser Zweig ist der Fallback für
                 // einen künftigen Validierungstyp ohne eigene Begründung.
                 return 'wird von der Validierung dieser Liste nicht angenommen.';
@@ -436,16 +460,18 @@ class List_Command {
      * (`0.0.0.0/0`, `::/0`) — B-M22.
      *
      * `creationell_captcha_is_valid_ip_or_cidr()` (die Wurzelfunktion, die
-     * `normalise()` für den Typ 'ip' aufruft) lehnt Präfixlänge 0 für jede
+     * `normalise_entry()` für den Typ 'ip' aufruft) lehnt Präfixlänge 0 für jede
      * 'ip'-Liste einheitlich ab; nur der ERKLÄRENDE TEXT muss zur jeweiligen
      * Liste passen, sonst behauptet die Meldung eine Wirkung, die für diese
      * Liste gar nicht zutrifft.
+     *
+     * @param string $key Settings-Schlüssel der Liste.
      */
-    private function prefix_zero_reject_reason(): string {
-        if ( 'firewall_ip_block' === $this->key ) {
+    private static function prefix_zero_reject_reason( string $key ): string {
+        if ( 'firewall_ip_block' === $key ) {
             return 'Präfixlänge 0 trifft jede Adresse — als Blockliste-Eintrag würde das jeden Besucher aussperren (inklusive Ihnen selbst), nicht die Liste außer Kraft setzen. Wer wirklich den gesamten IPv4-Raum sperren will, schreibt ihn als 0.0.0.0/1 und 128.0.0.0/1 aus.';
         }
-        if ( 'code_challenge_watchlist' === $this->key ) {
+        if ( 'code_challenge_watchlist' === $key ) {
             return 'Präfixlänge 0 trifft jede Adresse — als Watch-Liste-Eintrag bekäme jeder Besucher zusätzlich die Bild-Eingabe vorgelegt, statt dass die Liste als Auswahl wirkt. Wer wirklich alle Besucher meint, schreibt es als 0.0.0.0/1 und 128.0.0.0/1 aus.';
         }
 

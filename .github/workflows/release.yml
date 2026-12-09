@@ -196,7 +196,7 @@ jobs:
 
       # 8. Upload ZIP and checksum to GitHub release
       - name: Upload ZIP and checksum to GitHub release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             ${{ env.ZIP_FILE }}
@@ -248,7 +248,7 @@ jobs:
               "download_url": os.environ.get("DOWNLOAD_URL"),
               "checksum_sha256": os.environ.get("SHA256_HASH", ""),
               "requires": clean_meta_value(meta.get("Requiresatleast", "6.9")),
-              "tested": clean_meta_value(meta.get("Testedupto", "6.9")),
+              "tested": clean_meta_value(meta.get("Testedupto", "7.2")),
               "requires_php": clean_meta_value(meta.get("RequiresPHP", "8.3")),
               "author": clean_meta_value(meta.get("Author", "")),
               "author_profile": clean_meta_value(meta.get("AuthorURI", "")),
