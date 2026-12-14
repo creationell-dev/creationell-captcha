@@ -62,6 +62,31 @@ function creationell_captcha_forminator_inject( $html, $form_id ): string {
 add_filter( 'forminator_render_form_submit_markup', 'creationell_captcha_forminator_inject', 10, 2 );
 
 /**
+ * Enqueues the widget assets while the page renders a Forminator custom form.
+ *
+ * With Forminator's "Load form using AJAX" (`use_ajax_load`) the page only
+ * holds a placeholder; the form, including the widget injected above, arrives
+ * in the response to the `forminator_load_form` AJAX action. The enqueue that
+ * creationell_captcha_build_widget_markup() does there never reaches the page:
+ * the widget would stay an unknown element, the `altcha` field would be
+ * missing and every submission would fail verification. Forminator fires
+ * `forminator_custom_forms_enqueue_scripts` for custom forms in both modes,
+ * during the page render, so the assets are queued here up front.
+ *
+ * Deliberately not tied to `creationell_captcha_forminator_autoinject`: with
+ * auto-injection off the site places the widget itself, and the submission is
+ * verified all the same, so the script is needed either way.
+ */
+function creationell_captcha_forminator_enqueue_assets(): void {
+    if ( ! creationell_captcha_forminator_active() ) {
+        return;
+    }
+
+    creationell_captcha_enqueue_widget_assets();
+}
+add_action( 'forminator_custom_forms_enqueue_scripts', 'creationell_captcha_forminator_enqueue_assets', 10, 0 );
+
+/**
  * Verifies the captcha on a Forminator custom-form submission.
  *
  * Hooked on `forminator_custom_form_submit_errors` (custom forms only): a

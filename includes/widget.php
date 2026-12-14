@@ -163,21 +163,22 @@ function creationell_captcha_safe_inline_css( string $css ): string {
 }
 
 /**
- * Builds the ALTCHA widget markup as a plain string. Enqueues the widget
- * script as a side effect.
+ * Enqueues everything the ALTCHA widget needs in the browser: the widget
+ * script, the locale bundle matching the site language, and the base, theme
+ * and plugin stylesheets. Prints nothing.
  *
- * Safe to call from inside an `ob_start` callback because it does not use
- * output-buffering itself — unlike the legacy `creationell_captcha_get_widget_markup`
- * wrapper that this function now powers.
+ * Called by creationell_captcha_build_widget_markup() and — ahead of any
+ * markup — by integrations whose forms arrive later over AJAX (Forminator's
+ * "Load form using AJAX"): an enqueue inside that AJAX request never reaches
+ * the page, so the assets have to be queued while the page itself renders.
+ * Enqueuing twice is harmless; WordPress prints each handle once.
  *
- * Reads eight widget-customization settings (display, type, auto_trigger,
- * theme, hide_branding, primary_color, custom_css, strings_override) and
- * maps them to the corresponding v3 attributes. Boolean attributes are
- * emitted as empty-string values per HTML5 convention.
+ * @return string|null The widget language code whose bundle was enqueued, or
+ *                     null when the site locale has no vendored bundle.
  */
-function creationell_captcha_build_widget_markup(): string {
+function creationell_captcha_enqueue_widget_assets(): ?string {
     if ( creationell_captcha_is_disabled() ) {
-        return '';
+        return null;
     }
 
     wp_enqueue_script( 'creationell-captcha-altcha' );
@@ -209,9 +210,9 @@ function creationell_captcha_build_widget_markup(): string {
 
     // Auto-detect widget language from get_locale(). When the WP locale is
     // mapped to a vendored ALTCHA bundle, register that bundle on demand
-    // (analogous to the theme stylesheet pattern above) and remember the
-    // resolved code so it can be set as the widget's `language` HTML
-    // attribute below. Locales without a mapping skip both steps — the
+    // (analogous to the theme stylesheet pattern above) and return the
+    // resolved code so the widget builder can set it as the `language` HTML
+    // attribute. Locales without a mapping skip both steps — the
     // widget then runs ALTCHA's own detection from <html lang> /
     // navigator.languages and ultimately falls back to its built-in EN.
     //
@@ -238,6 +239,31 @@ function creationell_captcha_build_widget_markup(): string {
         wp_enqueue_script( $i18n_handle );
     }
 
+    return $locale;
+}
+
+/**
+ * Builds the ALTCHA widget markup as a plain string. Enqueues the widget
+ * assets as a side effect (creationell_captcha_enqueue_widget_assets()).
+ *
+ * Safe to call from inside an `ob_start` callback because it does not use
+ * output-buffering itself — unlike the legacy `creationell_captcha_get_widget_markup`
+ * wrapper that this function now powers.
+ *
+ * Reads eight widget-customization settings (display, type, auto_trigger,
+ * theme, hide_branding, primary_color, custom_css, strings_override) and
+ * maps them to the corresponding v3 attributes. Boolean attributes are
+ * emitted as empty-string values per HTML5 convention.
+ */
+function creationell_captcha_build_widget_markup(): string {
+    if ( creationell_captcha_is_disabled() ) {
+        return '';
+    }
+
+    $locale   = creationell_captcha_enqueue_widget_assets();
+    $settings = creationell_captcha_get_settings();
+    $theme    = (string) ( $settings['widget_theme'] ?? 'default' );
+
     // The <altcha-widget> custom element (npm `altcha` v3) only recognises a
     // fixed set of HTML attributes: auto, challenge, configuration, display,
     // language, name, theme, type, workers. Everything else (verifyUrl,
@@ -258,9 +284,9 @@ function creationell_captcha_build_widget_markup(): string {
         'type'      => (string) ( $settings['widget_type'] ?? 'checkbox' ),
     ];
 
-    // Set language only when we actually enqueued a matching locale bundle
-    // above. The widget treats `language` as an authoritative override of
-    // its own auto-detection.
+    // Set language only when a matching locale bundle was actually enqueued
+    // (creationell_captcha_enqueue_widget_assets()). The widget treats
+    // `language` as an authoritative override of its own auto-detection.
     if ( null !== $locale ) {
         $attrs['language'] = $locale;
     }

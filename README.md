@@ -3,7 +3,7 @@
 **Plugin Name:** CreaCaptcha  
 **Plugin URI:** https://github.com/creationell-dev/creationell-captcha  
 **Description:** Datenschutzfreundlicher Proof-of-Work-Captcha, Firewall, Rate-Limiter, Under-Attack-Modus, E-Mail-Obfuskation und Bild-Code-Challenge — vollständig selbst-gehostet ohne externe Dienste.  
-**Version:** 1.3.1  
+**Version:** 1.3.2  
 **Author:** creationell® – die Werbeagentur <marketing@creationell.de>  
 **Author URI:** https://www.creationell.de/  
 **Contributors:** JPKCom  
@@ -11,7 +11,7 @@
 **Requires at least:** 6.9  
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
-**Stable tag:** 1.3.1  
+**Stable tag:** 1.3.2  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Text Domain:** creationell-captcha  
@@ -193,7 +193,7 @@ Vier Toggles für die WordPress-Kernformulare (siehe Captcha-Tab — werden hier
 | → Registrierung schützen | Auto-Inject auf `woocommerce_register_form`, Verify auf `woocommerce_registration_errors` |
 | → Lost-Password schützen | Render-only — Server-Verify läuft über das Kern-Modul `protect_password_reset` |
 
-CF7 bietet zusätzlich einen Form-Tag `[creationell_captcha]`, mit dem die Position der Sicherheitsabfrage frei wählbar ist. Forminator/WPForms nutzen Auto-Inject standardmäßig vor dem Submit-Button — der Filter `creationell_captcha_forminator_autoinject` (bzw. `creationell_captcha_wpforms_autoinject`) erlaubt das Deaktivieren je Formular.
+CF7 bietet zusätzlich einen Form-Tag `[creationell_captcha]`, mit dem die Position der Sicherheitsabfrage frei wählbar ist. Forminator/WPForms nutzen Auto-Inject standardmäßig vor dem Submit-Button — der Filter `creationell_captcha_forminator_autoinject` (bzw. `creationell_captcha_wpforms_autoinject`) erlaubt das Deaktivieren je Formular. Forminator-Formulare mit „Formular per AJAX laden" sind abgedeckt: Das Skript der Sicherheitsabfrage wird bereits beim Seitenaufbau geladen, das Widget kommt mit dem nachgeladenen Formular.
 
 > **Hinweis:** WooCommerce-Produktbewertungen sind WordPress-Kommentare und werden bereits durch **WordPress-Kommentare schützen** abgedeckt. Es gibt absichtlich keinen separaten Sub-Toggle.
 
@@ -666,7 +666,7 @@ Die wichtigsten Konstanten, Hooks und Filter im Überblick:
 
 | Konstante | Default | Zweck |
 |-----------|---------|-------|
-| `CREATIONELL_CAPTCHA_VERSION` | `'1.3.1'` | Plugin-Version |
+| `CREATIONELL_CAPTCHA_VERSION` | `'1.3.2'` | Plugin-Version |
 | `CREATIONELL_CAPTCHA_FILE` | `__FILE__` | Plugin-Hauptdatei |
 | `CREATIONELL_CAPTCHA_PLUGIN_PATH` | `plugin_dir_path(...)` | Plugin-Ordner |
 | `CREATIONELL_CAPTCHA_PLUGIN_URL` | `plugin_dir_url(...)` | Plugin-URL |
@@ -825,6 +825,10 @@ Drei Wege: (1) Der eingebaute Self-Hosted-Updater zeigt neue Versionen automatis
 ---
 
 ## Changelog
+
+### 1.3.2
+
+- Forminator: Formulare mit der Einstellung „Formular per AJAX laden" ließen sich nicht mehr absenden („Nicht alle Felder wurden richtig ausgefüllt"). Das Formular kommt bei dieser Einstellung erst nachträglich auf die Seite, das Skript der Sicherheitsabfrage wurde dabei nicht mitgeladen, und die Abfrage blieb leer. Das Skript wird jetzt schon beim Aufbau der Seite geladen, sobald sie ein Forminator-Formular enthält.
 
 ### 1.3.1
 
