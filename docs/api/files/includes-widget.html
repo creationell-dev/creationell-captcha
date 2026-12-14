@@ -162,12 +162,21 @@
 `&lt;style&gt;`-Element.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_enqueue_widget_assets">creationell_captcha_enqueue_widget_assets()</a>
+    <span>
+                                &nbsp;: string|null    </span>
+</dt>
+<dd>Enqueues everything the ALTCHA widget needs in the browser: the widget
+script, the locale bundle matching the site language, and the base, theme
+and plugin stylesheets. Prints nothing.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_creationell_captcha_build_widget_markup">creationell_captcha_build_widget_markup()</a>
     <span>
                                 &nbsp;: string    </span>
 </dt>
 <dd>Builds the ALTCHA widget markup as a plain string. Enqueues the widget
-script as a side effect.</dd>
+assets as a side effect (creationell_captcha_enqueue_widget_assets()).</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_creationell_captcha_render_widget">creationell_captcha_render_widget()</a>
@@ -362,6 +371,49 @@ davon sicher sein.</p>
 
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_enqueue_widget_assets">
+        creationell_captcha_enqueue_widget_assets()
+        <a href="namespaces/default.html#function_creationell_captcha_enqueue_widget_assets" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">179</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Enqueues everything the ALTCHA widget needs in the browser: the widget
+script, the locale bundle matching the site language, and the base, theme
+and plugin stylesheets. Prints nothing.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_enqueue_widget_assets</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
+
+        <section class="phpdocumentor-description"><p>Called by creationell_captcha_build_widget_markup() and — ahead of any
+markup — by integrations whose forms arrive later over AJAX (Forminator's
+&quot;Load form using AJAX&quot;): an enqueue inside that AJAX request never reaches
+the page, so the assets have to be queued while the page itself renders.
+Enqueuing twice is harmless; WordPress prints each handle once.</p>
+</section>
+
+    
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string|null</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The widget language code whose bundle was enqueued, or
+null when the site locale has no vendored bundle.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_build_widget_markup">
         creationell_captcha_build_widget_markup()
         <a href="namespaces/default.html#function_creationell_captcha_build_widget_markup" class="headerlink"><i class="fas fa-link"></i></a>
@@ -370,12 +422,12 @@ davon sicher sein.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">178</span>
+    <span class="phpdocumentor-element-found-in__line">258</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Builds the ALTCHA widget markup as a plain string. Enqueues the widget
-script as a side effect.</p>
+assets as a side effect (creationell_captcha_enqueue_widget_assets()).</p>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
@@ -409,7 +461,7 @@ emitted as empty-string values per HTML5 convention.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">395</span>
+    <span class="phpdocumentor-element-found-in__line">421</span>
 
     </aside>
 
@@ -435,7 +487,7 @@ emitted as empty-string values per HTML5 convention.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">407</span>
+    <span class="phpdocumentor-element-found-in__line">433</span>
 
     </aside>
 
@@ -480,7 +532,7 @@ integrations, which read the payload from their plugin's submission data.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">430</span>
+    <span class="phpdocumentor-element-found-in__line">456</span>
 
     </aside>
 
@@ -513,7 +565,7 @@ nonce applies here.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">443</span>
+    <span class="phpdocumentor-element-found-in__line">469</span>
 
     </aside>
 
@@ -542,7 +594,7 @@ the <form> element so the hidden <code class="prettyprint">altcha</code> field i
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">458</span>
+    <span class="phpdocumentor-element-found-in__line">484</span>
 
     </aside>
 
@@ -582,7 +634,7 @@ auto-inject buffer).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/widget.php"><a href="files/includes-widget.html"><abbr title="includes/widget.php">widget.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">470</span>
+    <span class="phpdocumentor-element-found-in__line">496</span>
 
     </aside>
 
@@ -633,6 +685,7 @@ submitted with the form.</p>
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_build_widget_markup">creationell_captcha_build_widget_markup()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_creationell_captcha_enqueue_widget_assets">creationell_captcha_enqueue_widget_assets()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_get_widget_markup">creationell_captcha_get_widget_markup()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_register_assets">creationell_captcha_register_assets()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_render_widget">creationell_captcha_render_widget()</a></li>

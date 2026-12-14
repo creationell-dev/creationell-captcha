@@ -2076,6 +2076,11 @@ Search.appendIndex(
             "summary": "Auto\u002Dinjects\u0020the\u0020widget\u0020before\u0020the\u0020submit\u0020button\u0020of\u0020a\u0020Forminator\u0020custom\u0020form.",
             "url": "namespaces/default.html#function_creationell_captcha_forminator_inject"
         },                {
+            "fqsen": "\\creationell_captcha_forminator_enqueue_assets\u0028\u0029",
+            "name": "creationell_captcha_forminator_enqueue_assets",
+            "summary": "Enqueues\u0020the\u0020widget\u0020assets\u0020while\u0020the\u0020page\u0020renders\u0020a\u0020Forminator\u0020custom\u0020form.",
+            "url": "namespaces/default.html#function_creationell_captcha_forminator_enqueue_assets"
+        },                {
             "fqsen": "\\creationell_captcha_forminator_verify\u0028\u0029",
             "name": "creationell_captcha_forminator_verify",
             "summary": "Verifies\u0020the\u0020captcha\u0020on\u0020a\u0020Forminator\u0020custom\u002Dform\u0020submission.",
@@ -2566,9 +2571,14 @@ Search.appendIndex(
             "summary": "Macht\u0020eine\u0020gespeicherte\u0020CSS\u002DZeichenkette\u0020sicher\u0020f\u00FCr\u0020die\u0020Ausgabe\u0020in\u0020einem\n\u0060\u003Cstyle\u003E\u0060\u002DElement.",
             "url": "namespaces/default.html#function_creationell_captcha_safe_inline_css"
         },                {
+            "fqsen": "\\creationell_captcha_enqueue_widget_assets\u0028\u0029",
+            "name": "creationell_captcha_enqueue_widget_assets",
+            "summary": "Enqueues\u0020everything\u0020the\u0020ALTCHA\u0020widget\u0020needs\u0020in\u0020the\u0020browser\u003A\u0020the\u0020widget\nscript,\u0020the\u0020locale\u0020bundle\u0020matching\u0020the\u0020site\u0020language,\u0020and\u0020the\u0020base,\u0020theme\nand\u0020plugin\u0020stylesheets.\u0020Prints\u0020nothing.",
+            "url": "namespaces/default.html#function_creationell_captcha_enqueue_widget_assets"
+        },                {
             "fqsen": "\\creationell_captcha_build_widget_markup\u0028\u0029",
             "name": "creationell_captcha_build_widget_markup",
-            "summary": "Builds\u0020the\u0020ALTCHA\u0020widget\u0020markup\u0020as\u0020a\u0020plain\u0020string.\u0020Enqueues\u0020the\u0020widget\nscript\u0020as\u0020a\u0020side\u0020effect.",
+            "summary": "Builds\u0020the\u0020ALTCHA\u0020widget\u0020markup\u0020as\u0020a\u0020plain\u0020string.\u0020Enqueues\u0020the\u0020widget\nassets\u0020as\u0020a\u0020side\u0020effect\u0020\u0028creationell_captcha_enqueue_widget_assets\u0028\u0029\u0029.",
             "url": "namespaces/default.html#function_creationell_captcha_build_widget_markup"
         },                {
             "fqsen": "\\creationell_captcha_render_widget\u0028\u0029",

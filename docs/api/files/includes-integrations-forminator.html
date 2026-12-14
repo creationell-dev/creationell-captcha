@@ -154,6 +154,13 @@
 <dd>Auto-injects the widget before the submit button of a Forminator custom form.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_creationell_captcha_forminator_enqueue_assets">creationell_captcha_forminator_enqueue_assets()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Enqueues the widget assets while the page renders a Forminator custom form.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_creationell_captcha_forminator_verify">creationell_captcha_forminator_verify()</a>
     <span>
                                 &nbsp;: array&lt;int, array&lt;string, string&gt;&gt;    </span>
@@ -256,6 +263,44 @@ quizzes; injection is restricted to the <code class="prettyprint">forminator_for
 
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_forminator_enqueue_assets">
+        creationell_captcha_forminator_enqueue_assets()
+        <a href="namespaces/default.html#function_creationell_captcha_forminator_enqueue_assets" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/integrations/forminator.php"><a href="files/includes-integrations-forminator.html"><abbr title="includes/integrations/forminator.php">forminator.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">80</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Enqueues the widget assets while the page renders a Forminator custom form.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">creationell_captcha_forminator_enqueue_assets</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+        <section class="phpdocumentor-description"><p>With Forminator's &quot;Load form using AJAX&quot; (<code class="prettyprint">use_ajax_load</code>) the page only
+holds a placeholder; the form, including the widget injected above, arrives
+in the response to the <code class="prettyprint">forminator_load_form</code> AJAX action. The enqueue that
+creationell_captcha_build_widget_markup() does there never reaches the page:
+the widget would stay an unknown element, the <code class="prettyprint">altcha</code> field would be
+missing and every submission would fail verification. Forminator fires
+<code class="prettyprint">forminator_custom_forms_enqueue_scripts</code> for custom forms in both modes,
+during the page render, so the assets are queued here up front.</p>
+<p>Deliberately not tied to <code class="prettyprint">creationell_captcha_forminator_autoinject</code>: with
+auto-injection off the site places the widget itself, and the submission is
+verified all the same, so the script is needed either way.</p>
+</section>
+
+    
+    
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationell_captcha_forminator_verify">
         creationell_captcha_forminator_verify()
         <a href="namespaces/default.html#function_creationell_captcha_forminator_verify" class="headerlink"><i class="fas fa-link"></i></a>
@@ -264,7 +309,7 @@ quizzes; injection is restricted to the <code class="prettyprint">forminator_for
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/integrations/forminator.php"><a href="files/includes-integrations-forminator.html"><abbr title="includes/integrations/forminator.php">forminator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">73</span>
+    <span class="phpdocumentor-element-found-in__line">98</span>
 
     </aside>
 
@@ -323,6 +368,7 @@ non-empty errors array makes Forminator reject the submission.</p>
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_forminator_active">creationell_captcha_forminator_active()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_creationell_captcha_forminator_enqueue_assets">creationell_captcha_forminator_enqueue_assets()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_forminator_inject">creationell_captcha_forminator_inject()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_creationell_captcha_forminator_verify">creationell_captcha_forminator_verify()</a></li>
                                             </ul>
