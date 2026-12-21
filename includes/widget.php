@@ -13,9 +13,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Registers the widget script and — for Argon2id — its worker registration.
+ *
+ * Runs on `init` and on demand from creationell_captcha_enqueue_widget_assets();
+ * whichever comes second does nothing.
  */
 function creationell_captcha_register_assets(): void {
     if ( creationell_captcha_is_disabled() ) {
+        return;
+    }
+
+    // wp_add_inline_script() below appends on every call: a second run would
+    // print both inline scripts twice.
+    if ( wp_script_is( 'creationell-captcha-altcha', 'registered' ) ) {
         return;
     }
 
@@ -180,6 +189,11 @@ function creationell_captcha_enqueue_widget_assets(): ?string {
     if ( creationell_captcha_is_disabled() ) {
         return null;
     }
+
+    // Plugins that move the login page may serve it early on `init` and exit
+    // (JPKCom Hide Login: priority 1), so the registration on `init` 10 never
+    // runs there. Without the script nobody could log in.
+    creationell_captcha_register_assets();
 
     wp_enqueue_script( 'creationell-captcha-altcha' );
     wp_enqueue_style( 'creationell-captcha-altcha-base' );
